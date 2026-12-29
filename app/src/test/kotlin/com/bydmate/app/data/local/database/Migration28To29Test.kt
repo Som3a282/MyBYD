@@ -29,8 +29,8 @@ class Migration28To29Test {
     )
 
     @Test
-    fun `schema version is 29`() {
-        assertEquals(29, AppDatabase.SCHEMA_VERSION)
+    fun `schema version is at least 29`() {
+        assertTrue(AppDatabase.SCHEMA_VERSION >= 29)
     }
 
     @Test

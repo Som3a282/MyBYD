@@ -177,6 +177,8 @@ class SetupPresetCodecTest {
             "battery_capacity_kwh",
             "home_tariff",
             "dc_tariff",
+            "public_ac_tariff",
+            "car_model",
             "trip_cost_tariff",
             "auto_backup_period",
             "auto_backup_parts",

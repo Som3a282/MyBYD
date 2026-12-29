@@ -21,6 +21,8 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.LocaleList
 import io.mockk.coVerify
+import com.bydmate.app.domain.cost.TariffSchedule
+import io.mockk.coEvery
 import io.mockk.every
 import java.util.Locale
 import kotlinx.coroutines.flow.Flow
@@ -28,11 +30,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -205,6 +209,21 @@ class ChargesViewModelTest {
         return ChargesViewModel(
             ctx, chargeRepo, snapshotDao, settingsRepo, batteryStateRepo, costCalculator, testDispatcher
         ) to chargeDao
+    }
+
+    @Test
+    fun `prices changed in Settings reach the charge editor on the next visit`() = runTest(testDispatcher) {
+        val period = com.bydmate.app.data.local.entity.TariffPeriodEntity(startTs = 0L, homeRate = 0.2, dcRate = 0.73)
+        coEvery { costCalculator.schedule() } returns TariffSchedule(listOf(period))
+        val vm = buildViewModel()
+        advanceUntilIdle()
+        assertNull(vm.uiState.value.tariffSchedule.periodAt(1L)?.publicAcRate)
+
+        coEvery { costCalculator.schedule() } returns TariffSchedule(listOf(period.copy(publicAcRate = 3.97)))
+        vm.refreshPricing()
+        advanceUntilIdle()
+
+        assertEquals(3.97, vm.uiState.value.tariffSchedule.periodAt(1L)?.publicAcRate)
     }
 
     // ─── Helper ───────────────────────────────────────────────────────────────

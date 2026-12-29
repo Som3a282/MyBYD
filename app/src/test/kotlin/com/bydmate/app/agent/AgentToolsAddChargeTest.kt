@@ -73,6 +73,7 @@ class AgentToolsAddChargeTest {
         coEvery { periodDao.getAllAsc() } answers { stored.toList() }
         coEvery { periodDao.insert(any()) } answers { stored.add(firstArg()); 1L }
         coEvery { settingsRepository.getTripCostTariffKey() } returns "home"
+        coEvery { settingsRepository.getPublicAcTariff() } returns null
         return CostCalculator(periodDao, chargeDao, tripDao, settingsRepository)
     }
 

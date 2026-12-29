@@ -2918,4 +2918,18 @@
     <string name="dashboard_fuel_approx_liters">~%1$d L</string>
     <string name="dashboard_fuel_tank_with_liters">%1$d %% (~%2$d L)</string>
     <string name="dashboard_fuel_compact_with_liters">%1$d%% · ~%2$d L</string>
+    <string name="car_model_label">Tu coche</string>
+    <string name="car_model_choose">Elige tu coche</string>
+    <string name="car_model_hint">Al elegir un coche se rellena la capacidad de la batería. Puedes cambiarla abajo.</string>
+    <string name="car_model_group_official">Vendidos en Egipto por el agente de BYD</string>
+    <string name="car_model_group_imported">Importados</string>
+    <string name="settings_tariff_public_ac_label">Tarifa AC pública (%1$s/kWh)</string>
+    <string name="settings_tariff_public_ac_hint">Para carga AC fuera de casa. Si está vacía, cuesta como en casa.</string>
+    <string name="settings_tariff_public_ac_suffix">, AC pública %1$s</string>
+    <string name="welcome_tariff_public_ac_label">Carga AC fuera de casa (%1$s/kWh)</string>
+    <string name="egypt_home_tiers_label">Precio en casa según consumo mensual (kWh · EGP)</string>
+    <string name="egypt_home_tiers_hint">Precios de Egipto revisados en diciembre de 2026. Elige el tramo de tu factura. Cargar el coche puede subirte de tramo.</string>
+    <string name="egypt_fill_public_prices">Usar precios públicos de Egipto: AC %1$s, DC %2$s</string>
+    <string name="charge_type_ac_home">AC en casa</string>
+    <string name="charge_type_ac_public">AC pública</string>
 </resources>

@@ -38,9 +38,15 @@ class TariffSchedule(periods: List<TariffPeriodEntity>) {
     }
 
     /** Cost of a charge under the period covering its start; null when the kWh is unknown. */
-    fun chargeCost(startTs: Long, type: String?, kwhCharged: Double?, meterKwh: Double?): Double? {
+    fun chargeCost(
+        startTs: Long,
+        type: String?,
+        kwhCharged: Double?,
+        meterKwh: Double?,
+        acPublic: Boolean = false,
+    ): Double? {
         val period = periodAt(startTs) ?: return null
-        return chargeCost(period, type, kwhCharged, meterKwh)
+        return chargeCost(period, type, kwhCharged, meterKwh, acPublic)
     }
 
     companion object {
@@ -52,8 +58,12 @@ class TariffSchedule(periods: List<TariffPeriodEntity>) {
         fun lossPctFor(period: TariffPeriodEntity, type: String?): Double =
             (if (isDc(type)) period.dcLossPct else period.acLossPct).coerceIn(0.0, 90.0)
 
-        fun rateFor(period: TariffPeriodEntity, type: String?): Double =
-            if (isDc(type)) period.dcRate else period.homeRate
+        /** [acPublic] marks an AC session away from home; without a public price it costs as at home. */
+        fun rateFor(period: TariffPeriodEntity, type: String?, acPublic: Boolean = false): Double = when {
+            isDc(type) -> period.dcRate
+            acPublic -> period.publicAcRate ?: period.homeRate
+            else -> period.homeRate
+        }
 
         /**
          * Energy actually paid for: the meter reading when the driver typed one in, otherwise
@@ -71,7 +81,8 @@ class TariffSchedule(periods: List<TariffPeriodEntity>) {
             type: String?,
             kwhCharged: Double?,
             meterKwh: Double?,
-        ): Double? = energyPaid(period, type, kwhCharged, meterKwh)?.let { it * rateFor(period, type) }
+            acPublic: Boolean = false,
+        ): Double? = energyPaid(period, type, kwhCharged, meterKwh)?.let { it * rateFor(period, type, acPublic) }
 
         /**
          * Trip price per kWh for the fixed rules. `charges` is not decided here — it needs the

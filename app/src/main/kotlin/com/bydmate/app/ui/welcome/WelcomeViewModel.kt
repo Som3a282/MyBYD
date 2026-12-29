@@ -8,7 +8,9 @@ import com.bydmate.app.R
 import com.bydmate.app.data.autoservice.AdbOnDeviceClient
 import com.bydmate.app.data.local.HistoryImporter
 import com.bydmate.app.data.local.LocalePreferences
+import com.bydmate.app.data.car.EgyptCar
 import com.bydmate.app.data.repository.SettingsRepository
+import com.bydmate.app.domain.cost.EgyptTariffs
 import com.bydmate.app.data.repository.TripRepository
 import com.bydmate.app.service.TrackingService
 import com.bydmate.app.util.appLocalizedContext
@@ -28,11 +30,13 @@ data class WelcomeUiState(
     val language: String = "ru",
     val batteryCapacity: String = SettingsRepository.DEFAULT_BATTERY_CAPACITY,
     val currency: String = SettingsRepository.DEFAULT_CURRENCY,
-    val currencySymbol: String = "BYN",
+    val currencySymbol: String = SettingsRepository.DEFAULT_CURRENCY,
     /** True once the user picked a currency; language changes stop overriding it. */
     val currencyTouched: Boolean = false,
     val homeTariff: String = SettingsRepository.DEFAULT_HOME_TARIFF,
     val dcTariff: String = SettingsRepository.DEFAULT_DC_TARIFF,
+    val publicAcTariff: String = EgyptTariffs.PUBLIC_AC,
+    val carModelId: String? = null,
     val isLoading: Boolean = false,
     val importStatus: String? = null,
     val isComplete: Boolean = false,
@@ -44,6 +48,7 @@ data class WelcomeUiState(
 /** State of the wizard's advisory ADB check. */
 enum class AdbCheck { NotChecked, Checking, Failed, Ok }
 
+@Suppress("TooManyFunctions") // one setter per wizard field
 @HiltViewModel
 class WelcomeViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
@@ -63,6 +68,9 @@ class WelcomeViewModel @Inject constructor(
     val uiState: StateFlow<WelcomeUiState> = _uiState.asStateFlow()
 
     fun setBatteryCapacity(value: String) = _uiState.update { it.copy(batteryCapacity = value) }
+    /** Picks a car from the list and takes over its battery size. */
+    fun setCar(car: EgyptCar) = _uiState.update { it.copy(carModelId = car.id, batteryCapacity = car.batteryKwh) }
+    fun setPublicAcTariff(value: String) = _uiState.update { it.copy(publicAcTariff = value) }
     fun setHomeTariff(value: String) = _uiState.update { it.copy(homeTariff = value) }
     fun setDcTariff(value: String) = _uiState.update { it.copy(dcTariff = value) }
 
@@ -135,6 +143,8 @@ class WelcomeViewModel @Inject constructor(
             }
             settingsRepository.setString(SettingsRepository.KEY_HOME_TARIFF, state.homeTariff)
             settingsRepository.setString(SettingsRepository.KEY_DC_TARIFF, state.dcTariff)
+            settingsRepository.setString(SettingsRepository.KEY_PUBLIC_AC_TARIFF, state.publicAcTariff)
+            state.carModelId?.let { settingsRepository.setString(SettingsRepository.KEY_CAR_MODEL, it) }
 
             // Detect upgrade vs fresh install
             val tripCount = tripRepository.getTripCount()

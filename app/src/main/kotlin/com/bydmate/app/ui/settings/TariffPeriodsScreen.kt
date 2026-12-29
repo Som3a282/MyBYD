@@ -61,6 +61,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import com.bydmate.app.domain.cost.EgyptTariffs
 import com.bydmate.app.ui.theme.ScaledDialogContent
 
 /** Width of the period column; the form takes the rest of the screen. */
@@ -150,7 +151,9 @@ fun TariffPeriodsScreen(
                             period = current,
                             formKey = formKey,
                             currencySymbol = state.currencySymbol,
+                            egypt = state.currency == EgyptTariffs.CURRENCY,
                             hybrid = hybrid,
+                            onFill = { draft = it; formKey++ },
                             onChange = { draft = it },
                             onPickDate = { showDatePicker = true },
                         )
@@ -291,7 +294,7 @@ private fun PeriodList(
                             R.string.settings_tariff_periods_summary,
                             "%.2f".format(period.homeRate), "%.2f".format(period.dcRate), currencySymbol,
                             "%.0f".format(period.acLossPct), "%.0f".format(period.dcLossPct),
-                        ) + fuelPriceSuffix(
+                        ) + publicAcSuffix(period.publicAcRate) + fuelPriceSuffix(
                             period.fuelPricePerLiter, hybrid, stringResource(R.string.dashboard_unit_liters),
                         ),
                         color = colors.textMuted,
@@ -327,7 +330,9 @@ private fun PeriodForm(
     period: TariffPeriodEntity,
     formKey: Int,
     currencySymbol: String,
+    egypt: Boolean,
     hybrid: Boolean,
+    onFill: (TariffPeriodEntity) -> Unit,
     onChange: (TariffPeriodEntity) -> Unit,
     onPickDate: () -> Unit,
 ) {
@@ -374,6 +379,51 @@ private fun PeriodForm(
                 onValue = { onChange(period.copy(dcRate = it)) },
                 modifier = Modifier.weight(1f),
             )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            NumberField(
+                formKey = formKey,
+                label = stringResource(R.string.settings_tariff_public_ac_label, currencySymbol),
+                value = period.publicAcRate,
+                decimals = RATE_DECIMALS,
+                onValue = { onChange(period.copy(publicAcRate = it)) },
+                modifier = Modifier.weight(1f),
+                onBlank = { onChange(period.copy(publicAcRate = null)) },
+            )
+            Text(
+                stringResource(R.string.settings_tariff_public_ac_hint),
+                color = colors.textMuted,
+                fontSize = 11.sp,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (egypt) {
+            EgyptHomeTierChips(
+                currentRate = period.homeRate,
+                onSelect = { onFill(period.copy(homeRate = it.toDouble())) },
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            TextButton(
+                onClick = {
+                    onFill(
+                        period.copy(
+                            publicAcRate = EgyptTariffs.PUBLIC_AC.toDouble(),
+                            dcRate = EgyptTariffs.PUBLIC_DC.toDouble(),
+                        )
+                    )
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(
+                    stringResource(R.string.egypt_fill_public_prices, EgyptTariffs.PUBLIC_AC, EgyptTariffs.PUBLIC_DC),
+                    color = colors.accentGreen,
+                    fontSize = 13.sp,
+                )
+            }
         }
         if (hybrid) {
             Row(
@@ -539,12 +589,13 @@ private fun newPeriodDraft(existing: List<TariffPeriodEntity>): TariffPeriodEnti
     val latest = existing.firstOrNull()
     return TariffPeriodEntity(
         startTs = todayLocalMidnight(),
-        homeRate = latest?.homeRate ?: 0.20,
-        dcRate = latest?.dcRate ?: 0.73,
+        homeRate = latest?.homeRate ?: EgyptTariffs.DEFAULT_HOME.toDouble(),
+        dcRate = latest?.dcRate ?: EgyptTariffs.PUBLIC_DC.toDouble(),
         acLossPct = latest?.acLossPct ?: TariffPeriodEntity.DEFAULT_AC_LOSS_PCT,
         dcLossPct = latest?.dcLossPct ?: TariffPeriodEntity.DEFAULT_DC_LOSS_PCT,
         tripRule = latest?.tripRule ?: TRIP_RULE_HOME,
         fuelPricePerLiter = latest?.fuelPricePerLiter,
+        publicAcRate = latest?.publicAcRate,
     )
 }
 

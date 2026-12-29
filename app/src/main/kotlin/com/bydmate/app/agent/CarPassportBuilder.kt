@@ -28,7 +28,7 @@ data class CarPassportInput(
     val missingOptions: List<String> = emptyList(),
     val distanceUnit: String = "км",
     val pressureUnit: String = "бар",
-    val currency: String = "BYN",
+    val currency: String = SettingsRepository.DEFAULT_CURRENCY,
     val placeNames: List<String> = emptyList(),
     val enabledAutomationNames: List<String> = emptyList(),
 )
@@ -178,7 +178,7 @@ class CarPassportStore @Inject constructor(
     @Volatile private var modelName: String? = null
     @Volatile private var distanceUnit: String = "км"
     @Volatile private var pressureUnit: String = "бар"
-    @Volatile private var currency: String = "BYN"
+    @Volatile private var currency: String = SettingsRepository.DEFAULT_CURRENCY
     @Volatile private var placeNames: List<String> = emptyList()
     @Volatile private var enabledRuleNames: List<String> = emptyList()
     @Volatile private var stickyMotorCount: Int? = null

@@ -322,6 +322,7 @@ internal suspend fun buildTariffsJson(
         .put("mode", "tariffs")
         .putOpt("ac_tariff", acRate)
         .putOpt("dc_tariff", dcRate)
+        .putOpt("public_ac_tariff", active?.publicAcRate)
         .putOpt("fuel_price", active?.fuelPricePerLiter)
         .putOpt("currency", currency?.let { it.symbol.ifBlank { it.code } })
         .putOpt("since_ts", active?.startTs)

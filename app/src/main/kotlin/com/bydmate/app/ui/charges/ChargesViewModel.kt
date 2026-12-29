@@ -69,7 +69,7 @@ data class ChargesUiState(
     val expandedMonths: Set<String> = emptySet(),
     val expandedDays: Set<String> = emptySet(),
     val periodSummary: ChargeSummary = ChargeSummary(0, 0.0, 0.0),
-    val currencySymbol: String = "BYN",
+    val currencySymbol: String = SettingsRepository.DEFAULT_CURRENCY,
     val initialAutoserviceCheckDone: Boolean = false,
     val autoserviceConnected: Boolean = false,
     val autoserviceAllSentinel: Boolean = false,
@@ -473,6 +473,15 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
     private var loadJob: Job? = null
 
     init {
+        refreshPricing()
+        loadAutoserviceState()
+        loadAll()
+        loadLifetimeStats()
+        loadHealthSeries()
+    }
+
+    /** Reads currency, battery size and prices again: Settings may have changed them meanwhile. */
+    fun refreshPricing() {
         viewModelScope.launch {
             val symbol = settingsRepository.getCurrencySymbol()
             val nominal = settingsRepository.getBatteryCapacity()
@@ -485,10 +494,6 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
                 )
             }
         }
-        loadAutoserviceState()
-        loadAll()
-        loadLifetimeStats()
-        loadHealthSeries()
     }
 
     fun setPeriod(period: ChargesPeriod) {

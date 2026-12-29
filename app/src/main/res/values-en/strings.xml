@@ -598,7 +598,7 @@
     <string name="welcome_language_title">App language</string>
     <string name="welcome_next_button">Next</string>
     <string name="welcome_battery_section_title">Battery</string>
-    <string name="welcome_battery_capacity_hint">Check your car\'s specifications. Leopard 3: 72.9 kWh (BEV) or 31.8 kWh (PHEV)</string>
+    <string name="welcome_battery_capacity_hint">Check your car\'s specifications. Example: Sealion 06 EV, 78.72 kWh</string>
     <string name="welcome_tariff_section_title">Tariffs</string>
     <string name="welcome_tariff_home_label">Home AC charge (%1$s/kWh)</string>
     <string name="welcome_tariff_dc_label">Fast DC charge (%1$s/kWh)</string>
@@ -2932,4 +2932,18 @@
     <string name="dashboard_fuel_approx_liters">~%1$d L</string>
     <string name="dashboard_fuel_tank_with_liters">%1$d %% (~%2$d L)</string>
     <string name="dashboard_fuel_compact_with_liters">%1$d%% · ~%2$d L</string>
+    <string name="car_model_label">Your car</string>
+    <string name="car_model_choose">Choose your car</string>
+    <string name="car_model_hint">Choosing a car fills in its battery size. You can still change it below.</string>
+    <string name="car_model_group_official">Sold in Egypt by the BYD agent</string>
+    <string name="car_model_group_imported">Imported</string>
+    <string name="settings_tariff_public_ac_label">Public AC tariff (%1$s/kWh)</string>
+    <string name="settings_tariff_public_ac_hint">For AC charging away from home. If empty, it costs the same as home.</string>
+    <string name="settings_tariff_public_ac_suffix">, public AC %1$s</string>
+    <string name="welcome_tariff_public_ac_label">AC charge away from home (%1$s/kWh)</string>
+    <string name="egypt_home_tiers_label">Home price by monthly use (kWh · EGP)</string>
+    <string name="egypt_home_tiers_hint">Egyptian prices checked in December 2026. Pick the tier on your electricity bill. Charging the car can move you up a tier.</string>
+    <string name="egypt_fill_public_prices">Use Egypt public prices: AC %1$s, DC %2$s</string>
+    <string name="charge_type_ac_home">AC home</string>
+    <string name="charge_type_ac_public">AC public</string>
 </resources>

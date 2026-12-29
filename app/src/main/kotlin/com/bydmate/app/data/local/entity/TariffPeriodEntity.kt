@@ -32,6 +32,8 @@ data class TariffPeriodEntity(
     @ColumnInfo(name = "trip_rule") val tripRule: String = TRIP_RULE_HOME,
     /** DM-i: price of one litre of fuel; null when the period has none. */
     @ColumnInfo(name = "fuel_price_per_liter") val fuelPricePerLiter: Double? = null,
+    /** Price of 1 kWh at a public AC charger; null prices it like home. */
+    @ColumnInfo(name = "public_ac_rate") val publicAcRate: Double? = null,
 ) {
     companion object {
         /** Typical on-board-charger + cable loss on AC (ADAC/DLR measurements: 8-15%). */

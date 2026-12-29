@@ -71,7 +71,7 @@ data class DashboardUiState(
     val tripCount: Int = 0,
     val recentTrips: List<TripEntity> = emptyList(),
     val isServiceRunning: Boolean = false,
-    val currencySymbol: String = "BYN",
+    val currencySymbol: String = SettingsRepository.DEFAULT_CURRENCY,
     val avgBatTemp: Int? = null,
     val cellVoltageMin: Double? = null,
     val cellVoltageMax: Double? = null,
@@ -381,11 +381,8 @@ class DashboardViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Load today's trip summary (total km, total kWh, trip count)
-     * using Calendar to compute start/end of the current day in millis.
-     */
-    private fun loadCurrency() {
+    /** Reads the currency; called again on every visit, since Settings may have changed it. */
+    fun loadCurrency() {
         viewModelScope.launch {
             val symbol = settingsRepository.getCurrencySymbol()
             _uiState.update {

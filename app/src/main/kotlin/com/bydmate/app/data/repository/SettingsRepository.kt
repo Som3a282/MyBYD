@@ -1,5 +1,6 @@
 package com.bydmate.app.data.repository
 
+import com.bydmate.app.domain.cost.EgyptTariffs
 import com.bydmate.app.data.backup.AutoBackupPeriod
 import com.bydmate.app.data.backup.BackupPart
 import com.bydmate.app.data.backup.TgBackupConfig
@@ -48,6 +49,10 @@ open class SettingsRepository @Inject constructor(
         const val KEY_FUEL_TANK_LITERS = "fuel_tank_liters"
         const val KEY_HOME_TARIFF = "home_tariff"
         const val KEY_DC_TARIFF = "dc_tariff"
+        /** AC away from home; only seeds the first tariff period, which then holds the price. */
+        const val KEY_PUBLIC_AC_TARIFF = "public_ac_tariff"
+        /** Id of the car picked from [com.bydmate.app.data.car.EgyptCars]. */
+        const val KEY_CAR_MODEL = "car_model"
         const val KEY_UNITS = "units" // "km" or "miles"
         const val KEY_PRESSURE_UNIT = "pressure_unit" // "bar" or "psi"
         const val KEY_CURRENCY = "currency" // "BYN", "RUB", ..., or CUSTOM_CURRENCY_CODE
@@ -216,11 +221,11 @@ open class SettingsRepository @Inject constructor(
         const val KEY_AGENT_ENABLED = "agent_enabled"
 
         const val DEFAULT_BATTERY_CAPACITY = "72.9"
-        const val DEFAULT_HOME_TARIFF = "0.20"
-        const val DEFAULT_DC_TARIFF = "0.73"
+        const val DEFAULT_HOME_TARIFF = EgyptTariffs.DEFAULT_HOME
+        const val DEFAULT_DC_TARIFF = EgyptTariffs.PUBLIC_DC
         const val DEFAULT_UNITS = "km"
         const val DEFAULT_PRESSURE_UNIT = "bar"
-        const val DEFAULT_CURRENCY = "BYN"
+        const val DEFAULT_CURRENCY = EgyptTariffs.CURRENCY
         const val DEFAULT_CONSUMPTION_GOOD = "20"
         const val DEFAULT_CONSUMPTION_BAD = "30"
         const val DEFAULT_MAP_TILE_SOURCE = "osm" // "osm" or "amap"
@@ -242,6 +247,7 @@ open class SettingsRepository @Inject constructor(
         )
 
         val CURRENCIES = listOf(
+            Currency("EGP", "EGP"),
             Currency("BYN", "BYN"),
             Currency("RUB", "₽"),
             Currency("UAH", "₴"),
@@ -402,10 +408,14 @@ open class SettingsRepository @Inject constructor(
             }
 
     suspend fun getHomeTariff(): Double =
-        getString(KEY_HOME_TARIFF, DEFAULT_HOME_TARIFF).parseNumericSetting() ?: 0.20
+        getString(KEY_HOME_TARIFF, DEFAULT_HOME_TARIFF).parseNumericSetting() ?: DEFAULT_HOME_TARIFF.toDouble()
 
     suspend fun getDcTariff(): Double =
-        getString(KEY_DC_TARIFF, DEFAULT_DC_TARIFF).parseNumericSetting() ?: 0.73
+        getString(KEY_DC_TARIFF, DEFAULT_DC_TARIFF).parseNumericSetting() ?: DEFAULT_DC_TARIFF.toDouble()
+
+    /** Price of AC away from home, or null when it was never set. */
+    suspend fun getPublicAcTariff(): Double? =
+        getString(KEY_PUBLIC_AC_TARIFF, "").parseNumericSetting()
 
     suspend fun getCurrency(): Currency {
         val code = getString(KEY_CURRENCY, DEFAULT_CURRENCY)

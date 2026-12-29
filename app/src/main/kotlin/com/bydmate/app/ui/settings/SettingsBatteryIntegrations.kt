@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.bydmate.app.R
+import com.bydmate.app.data.car.EgyptCars
 import com.bydmate.app.data.repository.SettingsRepository
 import com.bydmate.app.ui.theme.BydTheme
 import java.text.SimpleDateFormat
@@ -42,7 +43,7 @@ private fun currentTariffPeriodSummary(state: SettingsUiState, hybrid: Boolean):
         R.string.settings_tariff_periods_summary,
         "%.2f".format(current.homeRate), "%.2f".format(current.dcRate), state.currencySymbol,
         "%.0f".format(current.acLossPct), "%.0f".format(current.dcLossPct),
-    ) + fuelPriceSuffix(current.fuelPricePerLiter, hybrid, stringResource(R.string.dashboard_unit_liters))
+    ) + publicAcSuffix(current.publicAcRate) + fuelPriceSuffix(current.fuelPricePerLiter, hybrid, stringResource(R.string.dashboard_unit_liters))
     return if (date == null) rates
     else stringResource(R.string.settings_tariff_periods_summary_since, date, rates)
 }
@@ -66,6 +67,14 @@ internal fun BatterySection(
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Text(stringResource(R.string.car_model_label), color = colors.textPrimary, fontSize = 15.sp)
+            CarModelPicker(
+                selected = EgyptCars.selected(state.carModelId, state.batteryCapacity),
+                onSelect = { viewModel.saveCar(it) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SettingHint(stringResource(R.string.car_model_hint))
+            SettingDivider()
             SettingsTextField(
                 label = stringResource(R.string.settings_battery_capacity_label),
                 value = state.batteryCapacity,

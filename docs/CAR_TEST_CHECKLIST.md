@@ -33,14 +33,14 @@ Only if the official app is installed, and only when you have that file:
 ```
 
 ```bash
-~/Library/Android/sdk/platform-tools/adb install -r "$HOME/Downloads/BYD App/apk/MyBYD-v1.0.0.apk"
+~/Library/Android/sdk/platform-tools/adb install -r "$HOME/Downloads/BYD App/apk/MyBYD-v1.1.0.apk"
 ```
 
 Later builds only need the last command: they are signed with the same key and keep the data.
 
 ## 2. First start
 
-1. Choose English or العربية in the first screen. Allow location, storage and microphone. Set the battery to **78.7** kWh (the app suggests 72.9) and your tariffs. Egyptian pounds are not in the currency list: choose **Custom currency…** and type EGP.
+1. Choose English or العربية in the first screen. Allow location, storage and microphone. Choose your car, **Sealion 06 EV · 78.72 kWh** under Imported: the battery fills in by itself. The currency is already EGP. Tap the home price tier printed on your electricity bill, and check the public AC and DC prices.
 2. On the car's "Allow ADB debugging" window tick **Always allow** and tap **Allow**.
 3. DiLink *Settings > General > Disable background Apps > MyBYD = **OFF***. Otherwise the car closes the app.
 4. On the last first-run screen tap **Set up assistant** (later: *Settings > Assistant*). With internet on:

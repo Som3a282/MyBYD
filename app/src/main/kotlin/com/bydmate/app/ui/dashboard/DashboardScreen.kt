@@ -124,6 +124,7 @@ fun DashboardScreen(
     var openAdbVerdict by remember { mutableStateOf<AdbVerdict?>(null) }
     var fuelExpanded by remember { mutableStateOf(false) }
     var confirmResetTrip by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(Unit) { viewModel.loadCurrency() }
     LaunchedEffect(state.adbVerdict) {
         if (state.adbVerdict == null || state.adbVerdict == AdbVerdict.OK) openAdbVerdict = null
     }

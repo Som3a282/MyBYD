@@ -195,6 +195,23 @@ class WelcomeViewModelTest {
         assertTrue(vm.uiState.value.isComplete)
     }
 
+    @Test
+    fun `a fresh start offers EGP with Egyptian prices, and a picked car fills in its battery`() = runTest(testDispatcher) {
+        val vm = viewModel()
+        with(vm.uiState.value) {
+            assertEquals(listOf("EGP", "2.18", "3.97", "7.67"), listOf(currency, homeTariff, publicAcTariff, dcTariff))
+        }
+        vm.setCar(com.bydmate.app.data.car.EgyptCars.byId("sealion_06_ev_78")!!)
+        vm.setPublicAcTariff("4.10")
+        vm.startBydMate()
+        advanceUntilIdle()
+
+        coVerify { settingsRepository.setString(SettingsRepository.KEY_CURRENCY, "EGP") }
+        coVerify { settingsRepository.setString(SettingsRepository.KEY_BATTERY_CAPACITY, "78.72") }
+        coVerify { settingsRepository.setString(SettingsRepository.KEY_CAR_MODEL, "sealion_06_ev_78") }
+        coVerify { settingsRepository.setString(SettingsRepository.KEY_PUBLIC_AC_TARIFF, "4.10") }
+    }
+
     // --- Step 4c: custom currency ---
 
     @Test

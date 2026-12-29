@@ -79,6 +79,7 @@ fun ChargesScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = BydTheme.colors
 
+    LaunchedEffect(Unit) { viewModel.refreshPricing() }
     LaunchedEffect(pendingPeriod) {
         if (pendingPeriod != null) {
             viewModel.setPeriod(pendingPeriod)
@@ -542,7 +543,7 @@ private fun ChargeRow(
                         .padding(horizontal = 4.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        typeLabel,
+                        if (charge.acPublic && typeLabel == "AC") stringResource(R.string.charge_type_ac_public) else typeLabel,
                         color = typeColor,
                         fontSize = 10.sp,
                         fontFamily = FontFamily.Monospace,

@@ -83,6 +83,7 @@ class CostCalculator(
             homeRate = settingsRepository.getHomeTariff(),
             dcRate = settingsRepository.getDcTariff(),
             tripRule = settingsRepository.getTripCostTariffKey(),
+            publicAcRate = settingsRepository.getPublicAcTariff(),
         )
         tariffPeriodDao.insert(seed)
         Log.i(TAG, "period seeded start=0 home=${seed.homeRate} dc=${seed.dcRate} " +
@@ -148,7 +149,7 @@ class CostCalculator(
                 continue
             }
             val cost = schedule.periodAt(charge.startTs)?.let { period ->
-                TariffSchedule.chargeCost(period, charge.type, charge.kwhCharged, charge.meterKwh)
+                TariffSchedule.chargeCost(period, charge.type, charge.kwhCharged, charge.meterKwh, charge.acPublic)
             }
             if (cost != null && charge.cost != cost) {
                 chargeDao.updateCost(charge.id, cost)

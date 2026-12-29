@@ -95,6 +95,7 @@ fun TripsScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = BydTheme.colors
 
+    LaunchedEffect(Unit) { viewModel.refreshCurrency() }
     LaunchedEffect(pendingPeriod) {
         if (pendingPeriod != null) {
             viewModel.setPeriod(pendingPeriod)

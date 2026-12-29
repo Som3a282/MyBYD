@@ -44,5 +44,7 @@ data class ChargeEntity(
     /** Meter/receipt reading in kWh, entered by hand. Wins over the loss estimate. */
     @ColumnInfo(name = "meter_kwh") val meterKwh: Double? = null,
     /** True once the user set the price by hand — such a row is never recalculated. */
-    @ColumnInfo(name = "cost_manual") val costManual: Boolean = false
+    @ColumnInfo(name = "cost_manual") val costManual: Boolean = false,
+    /** AC session away from home, priced by the public AC rate. */
+    @ColumnInfo(name = "ac_public", defaultValue = "0") val acPublic: Boolean = false
 )

@@ -3094,4 +3094,18 @@
     <string name="dashboard_fuel_approx_liters">~%1$d L</string>
     <string name="dashboard_fuel_tank_with_liters">%1$d %% (~%2$d L)</string>
     <string name="dashboard_fuel_compact_with_liters">%1$d%% · ~%2$d L</string>
+    <string name="car_model_label">Twój samochód</string>
+    <string name="car_model_choose">Wybierz samochód</string>
+    <string name="car_model_hint">Wybór samochodu uzupełnia pojemność baterii. Możesz ją zmienić poniżej.</string>
+    <string name="car_model_group_official">Sprzedawane w Egipcie przez przedstawiciela BYD</string>
+    <string name="car_model_group_imported">Z importu</string>
+    <string name="settings_tariff_public_ac_label">Taryfa AC poza domem (%1$s/kWh)</string>
+    <string name="settings_tariff_public_ac_hint">Dla ładowania AC poza domem. Puste pole oznacza cenę domową.</string>
+    <string name="settings_tariff_public_ac_suffix">, AC poza domem %1$s</string>
+    <string name="welcome_tariff_public_ac_label">Ładowanie AC poza domem (%1$s/kWh)</string>
+    <string name="egypt_home_tiers_label">Cena w domu według zużycia miesięcznego (kWh · EGP)</string>
+    <string name="egypt_home_tiers_hint">Ceny w Egipcie sprawdzone w grudniu 2026. Wybierz próg z rachunku za prąd. Ładowanie auta może podnieść próg.</string>
+    <string name="egypt_fill_public_prices">Użyj cen publicznych w Egipcie: AC %1$s, DC %2$s</string>
+    <string name="charge_type_ac_home">AC w domu</string>
+    <string name="charge_type_ac_public">AC poza domem</string>
 </resources>

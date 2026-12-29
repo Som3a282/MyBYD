@@ -65,7 +65,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bydmate.app.data.autoservice.AdbRestoreManager
 import com.bydmate.app.ui.components.AdbEnableSteps
+import com.bydmate.app.data.car.EgyptCars
+import com.bydmate.app.data.repository.parseNumericSetting
+import com.bydmate.app.domain.cost.EgyptTariffs
+import com.bydmate.app.ui.settings.CarModelPicker
 import com.bydmate.app.ui.settings.CurrencyPicker
+import com.bydmate.app.ui.settings.EgyptHomeTierChips
 import com.bydmate.app.ui.theme.BydTheme
 import com.bydmate.app.util.APP_LANGUAGES
 
@@ -190,6 +195,15 @@ private fun TariffStep(state: WelcomeUiState, viewModel: WelcomeViewModel) {
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            SectionCard(stringResource(R.string.car_model_label)) {
+                CarModelPicker(
+                    selected = EgyptCars.selected(state.carModelId, state.batteryCapacity),
+                    onSelect = { viewModel.setCar(it) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(stringResource(R.string.car_model_hint), color = colors.textMuted, fontSize = 11.sp)
+            }
+
             SectionCard(stringResource(R.string.welcome_battery_section_title)) {
                 WelcomeTextField(
                     label = stringResource(R.string.settings_battery_capacity_label),
@@ -230,6 +244,17 @@ private fun TariffStep(state: WelcomeUiState, viewModel: WelcomeViewModel) {
                         label = stringResource(R.string.welcome_tariff_home_label, state.currencySymbol),
                         value = state.homeTariff,
                         onValueChange = { viewModel.setHomeTariff(it) }
+                    )
+                    if (state.currency == EgyptTariffs.CURRENCY) {
+                        EgyptHomeTierChips(
+                            currentRate = state.homeTariff.parseNumericSetting(),
+                            onSelect = { viewModel.setHomeTariff(it) },
+                        )
+                    }
+                    WelcomeTextField(
+                        label = stringResource(R.string.welcome_tariff_public_ac_label, state.currencySymbol),
+                        value = state.publicAcTariff,
+                        onValueChange = { viewModel.setPublicAcTariff(it) }
                     )
                     WelcomeTextField(
                         label = stringResource(R.string.welcome_tariff_dc_label, state.currencySymbol),

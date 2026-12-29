@@ -137,13 +137,14 @@ data class SpaceShortfall(val requiredMb: Long, val availableMb: Long) {
 
 data class SettingsUiState(
     val batteryCapacity: String = SettingsRepository.DEFAULT_BATTERY_CAPACITY,
+    val carModelId: String? = null,
     val fuelTankLiters: String = "",
     val homeTariff: String = SettingsRepository.DEFAULT_HOME_TARIFF,
     val dcTariff: String = SettingsRepository.DEFAULT_DC_TARIFF,
     val units: String = SettingsRepository.DEFAULT_UNITS,
     val pressureUnit: String = SettingsRepository.DEFAULT_PRESSURE_UNIT,
     val currency: String = SettingsRepository.DEFAULT_CURRENCY,
-    val currencySymbol: String = "BYN",
+    val currencySymbol: String = SettingsRepository.DEFAULT_CURRENCY,
     val chargeConnector: ChargeConnector = ChargeConnector.GBT,
     val appVersion: String = "0.0.0",
     val updateDialogState: UpdateState = UpdateState.Idle,
@@ -551,6 +552,7 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
                 SettingsRepository.KEY_BATTERY_CAPACITY,
                 SettingsRepository.DEFAULT_BATTERY_CAPACITY
             )
+            val carModelId = settingsRepository.getString(SettingsRepository.KEY_CAR_MODEL, "")
             val homeTariff = settingsRepository.getString(
                 SettingsRepository.KEY_HOME_TARIFF,
                 SettingsRepository.DEFAULT_HOME_TARIFF
@@ -669,6 +671,7 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
             _uiState.update {
                 it.copy(
                     batteryCapacity = capacity,
+                    carModelId = carModelId.ifBlank { null },
                     homeTariff = homeTariff,
                     dcTariff = dcTariff,
                     units = units,
@@ -864,6 +867,13 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
 
     fun dismissDisableNativeAssistantDialog() {
         _uiState.update { it.copy(showDisableNativeAssistantDialog = false) }
+    }
+
+    /** Picks a car from the list and saves its battery size. */
+    fun saveCar(car: com.bydmate.app.data.car.EgyptCar) {
+        _uiState.update { it.copy(carModelId = car.id) }
+        viewModelScope.launch { settingsRepository.setString(SettingsRepository.KEY_CAR_MODEL, car.id) }
+        saveBatteryCapacity(car.batteryKwh)
     }
 
     /** Save battery capacity setting. */

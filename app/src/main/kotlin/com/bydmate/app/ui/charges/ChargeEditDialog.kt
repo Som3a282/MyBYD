@@ -6,6 +6,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -74,7 +76,7 @@ import java.util.TimeZone
  * in, otherwise the pack intake grossed up by the period's losses. Touching the tariff or
  * the meter marks the row as priced by hand, and a recalculation then skips it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ChargeEditDialog(
     charge: ChargeEntity,
@@ -85,6 +87,7 @@ fun ChargeEditDialog(
     onSave: (ChargeEntity) -> Unit,
 ) {
     var type by remember(charge.id) { mutableStateOf(charge.type ?: "AC") }
+    var acPublic by remember(charge.id) { mutableStateOf(charge.acPublic) }
     var socStartText by remember(charge.id) { mutableStateOf(charge.socStart?.toString() ?: "") }
     var socEndText by remember(charge.id) { mutableStateOf(charge.socEnd?.toString() ?: "") }
     var kwhText by remember(charge.id) {
@@ -100,7 +103,7 @@ fun ChargeEditDialog(
     // Rates follow the period covering the edited date, so backdating a session re-reads
     // the price that was in force then.
     val period = schedule.periodAt(startTs)
-    val periodRate = period?.let { TariffSchedule.rateFor(it, type) } ?: 0.0
+    val periodRate = period?.let { TariffSchedule.rateFor(it, type, acPublic) } ?: 0.0
     val lossPct = period?.let { TariffSchedule.lossPctFor(it, type) } ?: 0.0
 
     // tariff_per_kwh = cost / paid energy (hand-priced record), or the period rate
@@ -116,7 +119,7 @@ fun ChargeEditDialog(
 
     // Auto-fill tariff on AC↔DC switch and on a date change — only while the row still
     // follows its period.
-    LaunchedEffect(type, startTs) {
+    LaunchedEffect(type, acPublic, startTs) {
         if (!costManual) tariffText = "%.3f".format(periodRate)
     }
 
@@ -195,10 +198,14 @@ fun ChargeEditDialog(
                                 stacked = largeFont,
                                 colors = colors,
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    TypeRadio("AC", type == "AC", colors) { type = "AC" }
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    TypeRadio("DC", type == "DC", colors) { type = "DC" }
+                                FlowRow {
+                                    TypeRadio(
+                                        stringResource(R.string.charge_type_ac_home), type == "AC" && !acPublic, colors,
+                                    ) { type = "AC"; acPublic = false }
+                                    TypeRadio(
+                                        stringResource(R.string.charge_type_ac_public), type == "AC" && acPublic, colors,
+                                    ) { type = "AC"; acPublic = true }
+                                    TypeRadio("DC", type == "DC", colors) { type = "DC"; acPublic = false }
                                 }
                             }
 
@@ -420,6 +427,7 @@ fun ChargeEditDialog(
                                                 cost = computedCost,
                                                 meterKwh = meterKwh,
                                                 costManual = costManual,
+                                                acPublic = acPublic,
                                                 detectionSource = resolution.detectionSource,
                                             )
                                         )

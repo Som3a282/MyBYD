@@ -94,7 +94,7 @@ data class TripsUiState(
     val selectedTripDetail: PreparedTripDetail? = null,
     val selectedTripForAction: TripEntity? = null,
     val deleteConfirmTrip: TripEntity? = null,
-    val currencySymbol: String = "BYN",
+    val currencySymbol: String = SettingsRepository.DEFAULT_CURRENCY,
     val chartMetric: ChartMetric = ChartMetric.PER_100,
     val chartBars: List<ChartBar> = emptyList(),
     /** Metric used to calculate [chartBars], or null while a newer chart is being computed. */
@@ -154,14 +154,21 @@ class TripsViewModel @Suppress("LongParameterList") constructor(
     init {
         localePrefs.registerOnSharedPreferenceChangeListener(localeListener)
         viewModelScope.launch {
-            val symbol = settingsRepository.getCurrencySymbol()
             val tileSource = settingsRepository.getMapTileSource()
-            _uiState.update { it.copy(currencySymbol = symbol) }
             updateMapTileSource(tileSource)
         }
+        refreshCurrency()
         loadTrips()
         viewModelScope.launch {
             vehicleKindMonitor.kind.collect { kind -> _uiState.update { it.copy(vehicleKind = kind) } }
+        }
+    }
+
+    /** Reads the currency again: Settings may have changed it meanwhile. */
+    fun refreshCurrency() {
+        viewModelScope.launch {
+            val symbol = settingsRepository.getCurrencySymbol()
+            _uiState.update { it.copy(currencySymbol = symbol) }
         }
     }
 
