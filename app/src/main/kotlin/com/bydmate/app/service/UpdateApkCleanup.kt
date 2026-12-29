@@ -12,7 +12,7 @@ import java.io.File
  */
 object UpdateApkCleanup {
     private const val TAG = "UpdateApkCleanup"
-    private val NAME_PATTERN = Regex("^BYDMate-v?(\\d+(?:\\.\\d+)*)\\.apk$", RegexOption.IGNORE_CASE)
+    private val NAME_PATTERN = Regex("^MyBYD-v?(\\d+(?:\\.\\d+)*)\\.apk$", RegexOption.IGNORE_CASE)
     /** Numeric head of the installed version: "3.17.5-test" compares as 3.17.5. */
     private val CURRENT_PATTERN = Regex("^v?(\\d+(?:\\.\\d+)*)")
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BYDMate</string>
+    <string name="app_name">MyBYD</string>
     <string name="cluster_a11y_description">Перахоп кнопак руля для праекцыі навігацыі на прыборную панэль. Уключаецца ўручную, працуе толькі пры ўключанай функцыі.</string>
     <string name="settings_language_title">Мова</string>
     <string name="settings_font_scale_title">Памер тэксту</string>
@@ -90,7 +90,7 @@
     <string name="settings_adb_restore_title">Аднаўляць ADB пасля перазагрузкі</string>
     <string name="settings_adb_restore_desc">Толькі для прашывак, дзе ADB выключаецца пасля кожнай перазагрузкі магнітолы (зборкі 2606 і навейшыя). Калі кіраванне машынай пасля перазагрузкі працуе, не ўключайце. Праграма сама падкажа, калі гэта трэба.</string>
     <string name="settings_adb_restore_help_title">Як працуе аднаўленне ADB</string>
-    <string name="settings_adb_restore_help_body">На новых прашыўках DiLink (з лета 2026) порт ADB зачыняецца пры кожнай перазагрузцы, і BYDMate губляе доступ да функцый кіравання машынай.\n\nПраграма ўмее падымаць ADB нанова праз убудаваную ў Android бесправадную адладку. Для гэтага:\n\n1. Wi-Fi у машыне мусіць быць уключаны і падлучаны да сеткі: хатняй, да раздачы з тэлефона ці любой іншай. Без Wi-Fi Android не дазваляе ўключыць бесправадную адладку, гэта абмежаванне сістэмы.\n\n2. Пасля доўгай стаянкі Android зноў паказвае акно «Allow wireless debugging on this network?». Адзначце «Always allow on this network» і націсніце ALLOW: праз 10–30 секунд кіраванне машынай вернецца. Запамінаць гэты адказ паміж перазагрузкамі Android 12 не ўмее, у наладах мяняць нічога не трэба.\n\n3. Адзін раз, пакуль ADB яшчэ працуе, праграма выдае сабе патрэбны сістэмны дазвол. Калі радок стану паказвае «Патрэбна актывацыя», падключыце ADB звычайным спосабам і перазапусціце праграму.\n\nКалі ADB на вашай прашыўцы і так працуе пасля перазагрузкі, уключаць не трэба: радок стану пакажа «Не патрабуецца».</string>
+    <string name="settings_adb_restore_help_body">На новых прашыўках DiLink (з лета 2026) порт ADB зачыняецца пры кожнай перазагрузцы, і MyBYD губляе доступ да функцый кіравання машынай.\n\nПраграма ўмее падымаць ADB нанова праз убудаваную ў Android бесправадную адладку. Для гэтага:\n\n1. Wi-Fi у машыне мусіць быць уключаны і падлучаны да сеткі: хатняй, да раздачы з тэлефона ці любой іншай. Без Wi-Fi Android не дазваляе ўключыць бесправадную адладку, гэта абмежаванне сістэмы.\n\n2. Пасля доўгай стаянкі Android зноў паказвае акно «Allow wireless debugging on this network?». Адзначце «Always allow on this network» і націсніце ALLOW: праз 10–30 секунд кіраванне машынай вернецца. Запамінаць гэты адказ паміж перазагрузкамі Android 12 не ўмее, у наладах мяняць нічога не трэба.\n\n3. Адзін раз, пакуль ADB яшчэ працуе, праграма выдае сабе патрэбны сістэмны дазвол. Калі радок стану паказвае «Патрэбна актывацыя», падключыце ADB звычайным спосабам і перазапусціце праграму.\n\nКалі ADB на вашай прашыўцы і так працуе пасля перазагрузкі, уключаць не трэба: радок стану пакажа «Не патрабуецца».</string>
     <string name="settings_adb_restore_status_not_needed">Не патрабуецца: ADB ужо працуе</string>
     <string name="settings_adb_restore_status_needs_activation">Патрэбна актывацыя: падключыце ADB адзін раз і перазапусціце праграму</string>
     <string name="settings_adb_restore_status_waiting_wifi">Чаканне Wi-Fi</string>
@@ -103,7 +103,7 @@
     <string name="settings_cloud_wifi_title">Воблака BYD праз Wi-Fi</string>
     <string name="settings_cloud_wifi_desc">Праграма BYD на тэлефоне бачыць машыну, калі яна ў Wi-Fi. На новых серверах BYD патрэбны кітайскі VPN.</string>
     <string name="settings_cloud_wifi_help_title">Як працуе воблака BYD праз Wi-Fi</string>
-    <string name="settings_cloud_wifi_help_body">Без сувязі з воблакам BYD не прыходзяць абнаўленні па паветры, не працуюць NFC-ключ і кіраванне машынай з праграмы BYD на тэлефоне.\n\nЗ гэтай наладай BYDMate падключае машыну да воблака праз Wi-Fi: хатні, раздачу з тэлефона ці любы іншы з інтэрнэтам.\n\nУмовы:\n\n1. Машынам на новых серверах BYD патрэбны кітайскі VPN: сервер пускае толькі з кітайскага адраса. Надзейней за ўсё VPN на роўтары, да якога падключана машына: ён не залежыць ад магнітолы. VPN-праграма на самой магнітоле працуе, толькі пакуль яна ўключана.\n\n2. Калі ў машыны ўжо ёсць свая мабільная сувязь, нічога не мяняецца: воблака і так працуе.\n\nКалі вы выключаеце наладу, праграма вяртае ранейшыя налады сувязі машыны.</string>
+    <string name="settings_cloud_wifi_help_body">Без сувязі з воблакам BYD не прыходзяць абнаўленні па паветры, не працуюць NFC-ключ і кіраванне машынай з праграмы BYD на тэлефоне.\n\nЗ гэтай наладай MyBYD падключае машыну да воблака праз Wi-Fi: хатні, раздачу з тэлефона ці любы іншы з інтэрнэтам.\n\nУмовы:\n\n1. Машынам на новых серверах BYD патрэбны кітайскі VPN: сервер пускае толькі з кітайскага адраса. Надзейней за ўсё VPN на роўтары, да якога падключана машына: ён не залежыць ад магнітолы. VPN-праграма на самой магнітоле працуе, толькі пакуль яна ўключана.\n\n2. Калі ў машыны ўжо ёсць свая мабільная сувязь, нічога не мяняецца: воблака і так працуе.\n\nКалі вы выключаеце наладу, праграма вяртае ранейшыя налады сувязі машыны.</string>
     <string name="settings_cloud_wifi_status_connected">Падключана да воблака BYD</string>
     <string name="settings_cloud_wifi_status_own_cellular">У машыны свая мабільная сувязь, воблака працуе і так</string>
     <string name="settings_cloud_wifi_status_waiting">Чакаем Wi-Fi з інтэрнэтам</string>
@@ -123,14 +123,14 @@
     <string name="adb_verdict_link_more">Падрабязней</string>
     <string name="adb_dialog_not_enabled_title">ADB не ўключаны</string>
     <string name="adb_dialog_not_enabled_body">Без ADB не працуюць жывыя даныя, кіраванне машынай, падзел экрана, прыборная панэль і кнопка руля. Гісторыя паездак даступная.</string>
-    <string name="adb_enable_step_1">1. Уключыце ADB па інструкцыі: GitHub BYDMate, раздзел «Активация ADB»</string>
-    <string name="adb_enable_step_2">2. Вярніцеся ў BYDMate і націсніце «Праверыць»</string>
+    <string name="adb_enable_step_1">1. Уключыце ADB па інструкцыі: GitHub MyBYD, раздзел «Активация ADB»</string>
+    <string name="adb_enable_step_2">2. Вярніцеся ў MyBYD і націсніце «Праверыць»</string>
     <string name="adb_dialog_off_after_reboot_title">ADB адключыўся пасля перазагрузкі</string>
-    <string name="adb_dialog_off_after_reboot_body">На гэтай прашыўцы ADB выключаецца пры кожнай перазагрузцы. BYDMate умее ўключаць яго сам, патрэбны Wi-Fi.</string>
+    <string name="adb_dialog_off_after_reboot_body">На гэтай прашыўцы ADB выключаецца пры кожнай перазагрузцы. MyBYD умее ўключаць яго сам, патрэбны Wi-Fi.</string>
     <string name="adb_dialog_off_after_reboot_body_unsupported">На гэтай прашыўцы ADB выключаецца пры кожнай перазагрузцы. Уключыце яго зноў па інструкцыі на GitHub, раздзел «Активация ADB».</string>
     <string name="adb_dialog_no_access_title">Няма доступу да ADB</string>
     <string name="adb_dialog_no_access_body">Пацвердзіце запыт на экране або падключыце ADB нанава, потым націсніце «Праверыць».</string>
-    <string name="adb_dialog_helper_down_title">Памочнік BYDMate не запусціўся</string>
+    <string name="adb_dialog_helper_down_title">Памочнік MyBYD не запусціўся</string>
     <string name="adb_dialog_helper_down_body">ADB працуе, але памочнік не адказвае. Уключыце запіс логаў (Налады, «Даныя і сэрвісы», «Запіс логаў»), пачакайце хвіліну, спыніце і адпраўце файл распрацоўшчыку.</string>
     <string name="adb_dialog_close">Закрыць</string>
     <string name="adb_dialog_check">Праверыць</string>
@@ -250,7 +250,7 @@
     <!-- Settings: Widget section -->
     <string name="settings_widget_section_header">Плаваючы віджэт</string>
     <string name="settings_widget_show_soc_label">Паказваць віджэт SOC</string>
-    <string name="settings_widget_hints">• Доўгі тап па віджэце - схаваць да наступнага адкрыцця BYDMate.\n• Перацягнуць у сметніцу ўнізе - выключыць зусім.\n• Звычайны тап - адкрыць BYDMate.</string>
+    <string name="settings_widget_hints">• Доўгі тап па віджэце - схаваць да наступнага адкрыцця MyBYD.\n• Перацягнуць у сметніцу ўнізе - выключыць зусім.\n• Звычайны тап - адкрыць MyBYD.</string>
     <string name="settings_widget_hide_youtube_label">Хаваць пры YouTube</string>
     <string name="settings_widget_hide_youtube_description">Віджэт хаваецца, пакуль YouTube на экране</string>
     <string name="settings_widget_home_only_label">Паказваць толькі на галоўным экране</string>
@@ -276,9 +276,9 @@
     <string name="orb_agent">Агент:</string>
     <string name="settings_voice_native_assistant_header">Штатны галасавы памочнік BYD</string>
     <string name="settings_voice_disable_native_label">Адключыць штатны галасавы памочнік</string>
-    <string name="settings_voice_disable_native_description">Хавае ўбудаваны галасавы асістэнт BYD, каб ён не перабіваў. Разам з ім знікае і праграма Shortcuts (хуткія каманды), гэта яго частка. Зваротна: выключыце тумблер і перазагрузіце мультымедыя, абодва вернуцца. Перад выдаленнем BYDMate выключыце гэты тумблер, інакш штатны памочнік застанецца адключаным.</string>
+    <string name="settings_voice_disable_native_description">Хавае ўбудаваны галасавы асістэнт BYD, каб ён не перабіваў. Разам з ім знікае і праграма Shortcuts (хуткія каманды), гэта яго частка. Зваротна: выключыце тумблер і перазагрузіце мультымедыя, абодва вернуцца. Перад выдаленнем MyBYD выключыце гэты тумблер, інакш штатны памочнік застанецца адключаным.</string>
     <string name="settings_voice_disable_native_confirm_title">Адключыць штатны памочнік?</string>
-    <string name="settings_voice_disable_native_confirm_body">Штатны памочнік BYD будзе адключаны ў сістэме машыны. Разам з ім знікне праграма Shortcuts (хуткія каманды). Перад выдаленнем BYDMate выключыце гэты тумблер, інакш штатны памочнік застанецца адключаным. Калі праграма ўжо выдалена: усталюйце BYDMate зноў, выключыце тумблер і перазагрузіце мультымедыя.</string>
+    <string name="settings_voice_disable_native_confirm_body">Штатны памочнік BYD будзе адключаны ў сістэме машыны. Разам з ім знікне праграма Shortcuts (хуткія каманды). Перад выдаленнем MyBYD выключыце гэты тумблер, інакш штатны памочнік застанецца адключаным. Калі праграма ўжо выдалена: усталюйце MyBYD зноў, выключыце тумблер і перазагрузіце мультымедыя.</string>
     <string name="settings_voice_disable_native_confirm_button">Адключыць</string>
     <string name="settings_voice_native_assistant_reboot_note">Змена набудзе сілу пасля перазагрузкі галаўной прылады.</string>
     <string name="settings_widget_theme_label">Тэма віджэта</string>
@@ -288,11 +288,11 @@
     <string name="settings_widget_scale_label">Памер</string>
     <string name="settings_widget_tap_section_header">Тап па віджэце</string>
     <string name="settings_widget_left_tap_zoning_label">Занаванне тапаў</string>
-    <string name="settings_widget_left_tap_zoning_description">Левая 1/3 - адкрывае выбраную праграму; астатняе - BYDMate.</string>
+    <string name="settings_widget_left_tap_zoning_description">Левая 1/3 - адкрывае выбраную праграму; астатняе - MyBYD.</string>
     <string name="settings_widget_left_tap_label">Праграма для левага тапа</string>
     <string name="settings_widget_left_tap_description">Па змаўчанні Яндэкс.Навігатар; калі ён не ўсталяваны, адкрыецца іншы ўсталяваны навігатар.</string>
     <string name="settings_widget_buttons_label">Кнопкі на віджэце</string>
-    <string name="settings_widget_buttons_description">Адзін тап па віджэце высоўвае 4 кнопкі, двайны тап адкрывае BYDMate. Кнопка запускае правіла з трыгерам «Націсканне кнопкі».</string>
+    <string name="settings_widget_buttons_description">Адзін тап па віджэце высоўвае 4 кнопкі, двайны тап адкрывае MyBYD. Кнопка запускае правіла з трыгерам «Націсканне кнопкі».</string>
 
     <!-- Settings: Application section -->
     <string name="settings_app_units_header">Адзінкі і валюта</string>
@@ -306,7 +306,7 @@
     <string name="settings_log_recording_start_button">Запіс логаў</string>
     <string name="settings_log_recording_stop_button">Спыніць запіс</string>
     <string name="settings_about_header">Пра праграму</string>
-    <string name="settings_copyright">© 2026 AndyShaman</string>
+    <string name="settings_copyright">MyBYD is unofficial and not made by BYD. Based on BYDMate © 2026 AndyShaman · GPL-3.0</string>
     <string name="settings_weather_attribution">Даныя пра надвор\'е: Open-Meteo.com</string>
     <string name="settings_autostart_recorded">Аўтазапуск: %1$s</string>
     <string name="settings_autostart_not_recorded">Аўтазапуск: не зафіксаваны</string>
@@ -503,7 +503,7 @@
     <string name="automation_trigger_night">Ноч</string>
     <string name="automation_trigger_dawn">Світанак</string>
     <string name="automation_trigger_dusk">Захад</string>
-    <string name="automation_trigger_service_start">Запуск BYDMate</string>
+    <string name="automation_trigger_service_start">Запуск MyBYD</string>
     <string name="automation_trigger_internet">Даступны інтэрнэт</string>
 
     <!-- Add trigger button -->
@@ -513,7 +513,7 @@
     <string name="automation_trigger_type_place_empty_hint">Спачатку дадайце месца кнопкай «Месцы» уверсе экрана</string>
     <string name="automation_trigger_type_time_of_day">Час сутак</string>
     <string name="automation_trigger_type_schedule">Час / расклад</string>
-    <string name="automation_trigger_type_service_start">Запуск BYDMate</string>
+    <string name="automation_trigger_type_service_start">Запуск MyBYD</string>
     <string name="automation_trigger_type_internet">Даступны інтэрнэт</string>
     <string name="automation_trigger_type_button_press">Націсканне кнопкі</string>
     <string name="automation_trigger_button_label">Кнопка %1$d</string>
@@ -523,7 +523,7 @@
     <string name="automation_trigger_steering_key_single">адно націсканне</string>
     <string name="automation_trigger_steering_key_double">падвойнае націсканне</string>
     <string name="automation_steering_key_occupied_projection">Гэтая клавіша ўключае навігацыю на прыборнай панэлі. Вызваліце яе ў Наладах, раздзел Дысплей, або выберыце іншую.</string>
-    <string name="automation_steering_key_occupied_voice">Гэтая клавіша выклікае галасавога памочніка BYDMate. Змяніце клавішу ў Наладах, раздзел Памочнік, або выберыце іншую.</string>
+    <string name="automation_steering_key_occupied_voice">Гэтая клавіша выклікае галасавога памочніка MyBYD. Змяніце клавішу ў Наладах, раздзел Памочнік, або выберыце іншую.</string>
     <string name="automation_steering_key_occupied_knob">Націсканне кола занята функцыяй play/pause. Выключыце яе ў Наладах, раздзел Дысплей, або выберыце іншую клавішу.</string>
     <string name="automation_steering_key_occupied_split">Гэтая клавіша пераключае падзел экрана. Вызваліце яе ў Наладах, раздзел Падзел экрана, або выберыце іншую.</string>
     <string name="automation_trigger_type_voice">Голас</string>
@@ -607,7 +607,7 @@
 
     <!-- Overlay permission dialog -->
     <string name="automation_overlay_permission_title">Патрэбны дазвол</string>
-    <string name="automation_overlay_permission_text">Гукавыя апавяшчэнні паказваюцца як усплывальнае акно паверх іншых праграм. Адкрыйце сістэмныя налады і ўключыце \"Паверх іншых вокнаў\" для BYDMate.</string>
+    <string name="automation_overlay_permission_text">Гукавыя апавяшчэнні паказваюцца як усплывальнае акно паверх іншых праграм. Адкрыйце сістэмныя налады і ўключыце \"Паверх іншых вокнаў\" для MyBYD.</string>
     <string name="automation_overlay_open_settings">Адкрыць налады</string>
     <string name="automation_overlay_later">Пазней</string>
 
@@ -679,9 +679,9 @@
     <string name="welcome_tariff_home_label">Хатняя зарадка (%1$s/кВт·гадз)</string>
     <string name="welcome_tariff_dc_label">Хуткая зарадка DC (%1$s/кВт·гадз)</string>
     <string name="welcome_autostart_step_title">Аўтазапуск на DiLink</string>
-    <string name="welcome_autostart_step_description">Каб BYDMate запускаўся аўтаматычна пры ўключэнні магнітолы:</string>
+    <string name="welcome_autostart_step_description">Каб MyBYD запускаўся аўтаматычна пры ўключэнні магнітолы:</string>
     <string name="welcome_autostart_instruction_1">1. Націсніце кнопку справа</string>
-    <string name="welcome_autostart_instruction_2">2. Знайдзіце BYDMate у спісе</string>
+    <string name="welcome_autostart_instruction_2">2. Знайдзіце MyBYD у спісе</string>
     <string name="welcome_autostart_instruction_3">3. Пераключальнік павінен быць ВЫКЛЮЧАНЫ (OFF)</string>
     <string name="welcome_autostart_off_note">OFF = аўтазапуск ДАЗВОЛЕНЫ. Гэта чорны спіс: адключаныя ў ім праграмы МОГУЦЬ запускацца самі.</string>
     <string name="welcome_autostart_apk_update_warning">Пасля абнаўлення APK праверце гэту наладу!</string>
@@ -725,7 +725,7 @@
     <!-- Voltage value with unit: %.1f V -->
     <string name="widget_voltage_value">%1$.1f В</string>
     <!-- Long-press toast -->
-    <string name="widget_toast_hidden">Віджэт схаваны. Адкрыйце BYDMate - вернецца.</string>
+    <string name="widget_toast_hidden">Віджэт схаваны. Адкрыйце MyBYD - вернецца.</string>
     <string name="widget_button_no_rules">Няма правілаў для кнопкі %1$d</string>
     <!-- Trash zone labels -->
     <string name="widget_trash_release">адпусціць - віджэт схаваны</string>
@@ -810,8 +810,8 @@
     <string name="nav_tab_settings">Налады</string>
 
     <!-- Post-install autostart hint dialog -->
-    <string name="nav_autostart_dialog_title">BYDMate абноўлены да v%1$s</string>
-    <string name="nav_autostart_dialog_body">Праверце, што фонавая праца не заблакаваная:\n\nНалады DiLink - General - Disable background Apps - BYDMate - OFF\n\nКалі пераключальнік уключаны (ON), DiLink можа забіць сэрвіс BYDMate - тады паездкі і GPS не будуць запісвацца.</string>
+    <string name="nav_autostart_dialog_title">MyBYD абноўлены да v%1$s</string>
+    <string name="nav_autostart_dialog_body">Праверце, што фонавая праца не заблакаваная:\n\nНалады DiLink - General - Disable background Apps - MyBYD - OFF\n\nКалі пераключальнік уключаны (ON), DiLink можа забіць сэрвіс MyBYD - тады паездкі і GPS не будуць запісвацца.</string>
     <string name="nav_autostart_dialog_button">Зразумела</string>
     <string name="nav_autostart_open_settings_error">Не ўдалося адкрыць налады аўтазапуску DiLink. Адкрыты налады праграмы.</string>
 
@@ -841,7 +841,7 @@
     <string name="battery_health_pumped_value">%1$.0f кВт·гадз</string>
     <string name="battery_health_avg_since_charge_label">з апошняй зарадкі</string>
     <string name="battery_health_avg_all_time_label">за ўвесь час</string>
-    <string name="battery_health_avg_soc_hint" formatted="false">Сярэднеўзважаны ўзровень зараду: чым даўжэй батарэя стаіць зараджанай, тым вышэйшае значэнне. Для LFP-батарэі BYD карысна трымаць яго ніжэй: захоўванне на высокім зарадзе паскарае старэнне. Арыенцір: да 65% выдатна, 65-85% нармальна, вышэй 85% лепш зараджаць пазней ці радзей. Зарад да 100% раз у 1-2 тыдні ўсё роўна патрэбны для балансіроўкі ячэек. Лічыцца па гісторыі паездак і зарадак BYDMate.</string>
+    <string name="battery_health_avg_soc_hint" formatted="false">Сярэднеўзважаны ўзровень зараду: чым даўжэй батарэя стаіць зараджанай, тым вышэйшае значэнне. Для LFP-батарэі BYD карысна трымаць яго ніжэй: захоўванне на высокім зарадзе паскарае старэнне. Арыенцір: да 65% выдатна, 65-85% нармальна, вышэй 85% лепш зараджаць пазней ці радзей. Зарад да 100% раз у 1-2 тыдні ўсё роўна патрэбны для балансіроўкі ячэек. Лічыцца па гісторыі паездак і зарадак MyBYD.</string>
 
     <!-- Settings: unit chips and language labels -->
     <string name="settings_tariff_trip_custom_chip">Свой</string>
@@ -877,7 +877,7 @@
     <string name="update_downloading_paused">Паўза...</string>
     <!-- %1$d = DownloadManager error code -->
     <string name="update_download_error">Памылка спампоўвання (код %1$d)</string>
-    <string name="update_download_notification_description">Абнаўленне BYDMate</string>
+    <string name="update_download_notification_description">Абнаўленне MyBYD</string>
     <!-- Initial 0% progress string -->
     <string name="update_downloading_start" formatted="false">Спампоўванне: 0%</string>
 
@@ -1000,7 +1000,7 @@
     <string name="settings_tg_backup_disconnect">Адключыць</string>
     <string name="settings_tg_backup_hint">Стварыце бота ў @BotFather, устаўце яго токен і націсніце «Праверыць». Архіў не зашыфраваны, бот і чат павінны быць толькі вашымі.</string>
     <string name="settings_tg_backup_checking">Правяраю…</string>
-    <string name="settings_tg_backup_greeting">BYDMate падключаны. Сюды будуць прыходзіць бэкапы.</string>
+    <string name="settings_tg_backup_greeting">MyBYD падключаны. Сюды будуць прыходзіць бэкапы.</string>
     <string name="settings_backup_share">Падзяліцца</string>
     <string name="settings_backup_close">Закрыць</string>
     <string name="settings_backup_share_hint">У архіве ключы і гісторыя паездак, дзяліцеся толькі з тым, каму давяраеце.</string>
@@ -1022,7 +1022,7 @@
     <string name="settings_backup_part_keys_desc">OpenRouter, ABRP, Telegram-бот. Зніміце, калі аддаяце файл іншаму чалавеку.</string>
     <string name="settings_backup_part_absent">У архіве няма</string>
     <string name="backup_error_newer_archive">Бэкап створаны больш новай версіяй праграмы (схема %1$d, бягучая %2$d). Абнавіце праграму перад аднаўленнем.</string>
-    <string name="backup_error_not_bydmate_db">Файл базы даных у бэкапе не з’яўляецца базай BYDMate</string>
+    <string name="backup_error_not_bydmate_db">Файл базы даных у бэкапе не з’яўляецца базай MyBYD</string>
     <string name="backup_error_merge_integrity">База пасля зліцця з бэкапам не прайшла праверку цэласнасці</string>
     <string name="backup_error_export_integrity">Здымак базы для экспарту не прайшоў праверку цэласнасці</string>
     <string name="backup_error_parts_mismatch">Файл бэкапа пашкоджаны: склад архіва не супадае з яго апісаннем</string>
@@ -1358,7 +1358,7 @@
     <string name="auto_msg_media_volume_missing">Дзеянне #%1$d: узровень гучнасці не зададзены</string>
     <!-- automation special triggers/actions -->
     <string name="auto_trig_place_enter">Уезд у «%1$s»</string>
-    <string name="auto_trig_service_start">Запуск BYDMate</string>
+    <string name="auto_trig_service_start">Запуск MyBYD</string>
     <string name="auto_trig_network_available">Даступны інтэрнэт</string>
     <string name="auto_act_media_volume">Гучнасць медыя: 2</string>
     <string name="auto_trig_time_of_day_night">Ноч</string>
@@ -1561,34 +1561,14 @@
     <string name="settings_fid_recorder_file">Файл: %1$s</string>
     <string name="settings_fid_recorder_error">Не запісвае: %1$s</string>
     <string name="settings_quiet_notification_title">Ціхае апавяшчэнне ў шторцы</string>
-    <string name="settings_quiet_notification_desc">Апавяшчэнне BYDMate пераходзіць у згорнуты спіс без значка ў радку стану. Зусім прыбраць яго нельга: Android патрабуе апавяшчэнне для працы ў фоне</string>
+    <string name="settings_quiet_notification_desc">Апавяшчэнне MyBYD пераходзіць у згорнуты спіс без значка ў радку стану. Зусім прыбраць яго нельга: Android патрабуе апавяшчэнне для працы ў фоне</string>
     <string name="settings_config_restore_desc">Бягучыя даныя будуць заменены змесцівам архіва.</string>
     <string name="settings_autostart_header">Аўтазапуск</string>
-    <string name="settings_autostart_desc">BYDMate стартуе разам з машынай. Калі пасля абнаўлення прашыўкі аўтазапуск зляцеў, уключыце яго ў сістэмнай наладзе</string>
+    <string name="settings_autostart_desc">MyBYD стартуе разам з машынай. Калі пасля абнаўлення прашыўкі аўтазапуск зляцеў, уключыце яго ў сістэмнай наладзе</string>
     <string name="settings_places_inline_hint">Пункт дадаецца па карце ці па бягучым становішчы машыны</string>
     <string name="settings_agent_debug_row_title">Праверка і адладка</string>
     <string name="settings_agent_debug_row_desc">Тэст мадэлі правярае падключэнне, чат паказвае дыялог з агентам тэкстам</string>
 
-    <!-- Donation dialog + support card -->
-    <string name="donate_auto_title">Дзякуй, што вы з BYDMate</string>
-    <string name="donate_auto_body">Праект некамерцыйны і цалкам бясплатны, развіваецца на чыстым энтузіязме. Калі BYDMate аказаўся вам карысным і вы хочаце сказаць дзякуй, падтрымайце распрацоўку: карткай, Apple Pay, PayPal або СБП праз Lava.top, пераводам USDT у сетках EVM або праз ЮMoney.</string>
-    <string name="donate_settings_title">Падтрымаць праект</string>
-    <string name="donate_settings_body">BYDMate некамерцыйны і бясплатны. Калі хочаце падтрымаць распрацоўку, аплаціце карткай, Apple Pay, PayPal або СБП праз Lava.top, перавядзіце USDT у сетках EVM або скарыстайцеся ЮMoney ніжэй.</string>
-    <string name="donate_qr_hint">Навядзіце камеру тэлефона на код</string>
-    <string name="donate_address_label">Адрас USDT · сеткі EVM</string>
-    <string name="donate_copy_button">Скапіраваць адрас</string>
-    <string name="donate_card_label">Картай · ЮMoney</string>
-    <string name="donate_card_body">Аплата картай або кашальком ЮMoney. Адкрыйце спасылку на тэлефоне і ўкажыце любую суму.</string>
-    <string name="donate_copy_link_button">Скапіраваць спасылку</string>
-    <string name="donate_copied_toast">Адрас скапіраваны</string>
-    <string name="donate_networks">Сеткі: Arbitrum One, Optimism, Polygon, BNB Smart Chain, Avalanche, Ethereum</string>
-    <string name="donate_warning">Не адпраўляйце праз TON, TRON (TRC-20) ці Solana. Сродкі будуць страчаны.</string>
-    <string name="donate_later_button">Пазней</string>
-    <string name="donate_already_button">Я ўжо падтрымаў</string>
-    <string name="donate_close_button">Закрыць</string>
-    <string name="settings_donate_header">Падтрымка</string>
-    <string name="settings_donate_card_body">BYDMate бясплатны і некамерцыйны. Калі ён вам карысны, вы можаце падтрымаць распрацоўку.</string>
-    <string name="settings_donate_button">Падтрымаць праект</string>
 
     <!-- HUD navigation -->
     <string name="settings_hud_speed_sign_title">Знак хуткасці пад стрэлкай</string>
@@ -1658,7 +1638,7 @@
     <string name="split_picker_title_narrow">Выберыце праграму для вузкай панэлі (1/3)</string>
     <string name="split_freeform_reboot_hint">Падзел экрана ўключыцца пасля перазагрузкі машыны</string>
     <string name="split_freeform_unsupported_hint">Падзел экрана недаступны на прашыўцы гэтай машыны</string>
-    <string name="navigate_maps_shortcut_failed">Карты не прынялі маршрут: дадайце Месца «Дом» або «Праца» ў BYDMate</string>
+    <string name="navigate_maps_shortcut_failed">Карты не прынялі маршрут: дадайце Месца «Дом» або «Праца» ў MyBYD</string>
     <string name="split_launch_failed">Не ўдалося запусціць падзел экрана</string>
     <string name="split_launch_failed_adb">Не ўдалося запусціць падзел экрана: патрэбны разблакаваны ADB</string>
     <!-- Automation action: split_screen -->
@@ -1721,10 +1701,10 @@
     <string name="settings_split_app_not_selected">не выбрана</string>
     <string name="settings_split_howto_body">Выберыце дзве праграмы і спосаб запуску ў блоку «Як запускаць».</string>
     <string name="settings_split_mechanism_title">Механізм падзелу</string>
-    <string name="settings_split_mechanism_freeform">Вокны BYDMate</string>
+    <string name="settings_split_mechanism_freeform">Вокны MyBYD</string>
     <string name="settings_split_mechanism_native">Родны падзел</string>
     <string name="settings_split_mechanism_native_hint">Падзел выконвае прашыўка машыны. Выгляд залежыць ад прашыўкі: дзве панэлі 1/3 і 2/3 або папалам з выбарам другой праграмы на экране.</string>
-    <string name="settings_split_mechanism_platformized_hint">На гэтай прашыўцы экран дзеліць сама машына: панэлі 1/3 і 2/3, падзяляльнік і жэст абмену родныя. BYDMate толькі запускае абраную пару і вяртае праграму ў яе панэль.</string>
+    <string name="settings_split_mechanism_platformized_hint">На гэтай прашыўцы экран дзеліць сама машына: панэлі 1/3 і 2/3, падзяляльнік і жэст абмену родныя. MyBYD толькі запускае абраную пару і вяртае праграму ў яе панэль.</string>
     <string name="settings_split_try_native_hint">Паспрабуйце рэжым Родны падзел.</string>
     <string name="settings_split_launch_header">Як запускаць</string>
     <string name="settings_split_key_title">Кнопка на рулі</string>
@@ -1849,9 +1829,9 @@
     <string name="post_restore_download_asr">Спампаваць %1$d МБ</string>
     <string name="post_restore_download">Спампаваць</string>
     <string name="post_restore_close">Закрыць</string>
-    <string name="notif_channel_tracking_name">BYDMate: улік паездак</string>
+    <string name="notif_channel_tracking_name">MyBYD: улік паездак</string>
     <string name="notif_channel_tracking_desc">Улік паездак і зарадак</string>
-    <string name="notif_channel_tracking_quiet_name">BYDMate: улік паездак (ціха)</string>
+    <string name="notif_channel_tracking_quiet_name">MyBYD: улік паездак (ціха)</string>
     <string name="notif_channel_tracking_quiet_desc">Улік паездак і зарадак, згорнута ў шторцы</string>
     <string name="notif_channel_auto_silent_name">Аўтаматызацыі без гуку</string>
     <string name="notif_channel_auto_silent_desc">Апавяшчэнні аўтаматызацый без гуку</string>
@@ -1876,7 +1856,7 @@
     <string name="automation_import_save_failed">Не ўдалося дадаць аўтаматызацыю: %1$s</string>
     <string name="automation_import_pick_title">Файлы аўтаматызацый у Download</string>
     <string name="automation_import_pick_empty">У папцы Download няма файлаў bydmate_rule_*.json</string>
-    <string name="automation_import_invalid">Не ўдалося прачытаць файл: гэта не аўтаматызацыя BYDMate</string>
+    <string name="automation_import_invalid">Не ўдалося прачытаць файл: гэта не аўтаматызацыя MyBYD</string>
     <string name="automation_import_bad_condition">Умова %1$d у файле запісана няправільна, такую аўтаматызацыю не дадаць</string>
     <string name="automation_import_bad_action">Дзеянне %1$d у файле запісана няправільна, такую аўтаматызацыю не дадаць</string>
     <string name="automation_import_too_many_actions">У файле больш за %1$d дзеянняў, такую аўтаматызацыю не дадаць</string>
@@ -1939,7 +1919,7 @@
     <string name="dispatch_volume_invalid">Некарэктны ўзровень гучнасці: %1$s</string>
     <string name="dispatch_package_missing">packageName не зададзены</string>
     <string name="dispatch_app_not_installed">Праграма не ўсталявана: %1$s</string>
-    <string name="dispatch_app_close_self">BYDMate не закрывае сам сябе</string>
+    <string name="dispatch_app_close_self">MyBYD не закрывае сам сябе</string>
     <string name="dispatch_app_close_failed">Не ўдалося закрыць праграму: %1$s</string>
     <string name="dispatch_media_no_session">Няма запушчанага плэера</string>
     <string name="dispatch_media_key_invalid">Невядомая каманда плэера</string>
@@ -1952,7 +1932,7 @@
     <string name="dispatch_mapsme_route_note">Пункт прызначэння адкрыты ў Maps.me: маршрут пабудуй кнопкай на экране</string>
     <string name="dispatch_mapsme_search_unsupported">Maps.me не ўмее адкрываць пошук звонку: адкрыйце праграму і ўвядзіце запыт уручную</string>
     <string name="dispatch_shortcut_unknown">невядомы shortcut: %1$s</string>
-    <string name="dispatch_shortcut_unsupported">%1$s не захоўвае Дом/Працу, дадай Месца «Дом» або «Праца» ў BYDMate</string>
+    <string name="dispatch_shortcut_unsupported">%1$s не захоўвае Дом/Працу, дадай Месца «Дом» або «Праца» ў MyBYD</string>
     <string name="dispatch_coords_missing">lat/lon не зададзены</string>
     <string name="dispatch_url_missing">url не зададзены</string>
     <string name="dispatch_query_missing">query не зададзены</string>
@@ -2001,7 +1981,7 @@
     <string name="tg_report_field_tires">Ціск у шынах</string>
     <string name="tg_report_field_battery_counter">Лічыльнік энергіі батарэі</string>
     <string name="tg_report_field_sentry">Рэжым аховы</string>
-    <string name="tg_report_header_off">BYDMate: машына выключана %1$s у %2$s</string>
+    <string name="tg_report_header_off">MyBYD: машына выключана %1$s у %2$s</string>
     <string name="tg_report_map_link">Адкрыць на карце</string>
     <string name="tg_report_soc">зарад %1$s</string>
     <string name="tg_report_soc_value">%1$d%%</string>
@@ -2277,7 +2257,7 @@
     <string name="tech_dtc_tg_sent">Адпраўлена ў Telegram</string>
     <string name="tech_dtc_tg_failed">Не ўдалося адправіць: %1$s</string>
     <string name="tech_dtc_tg_no_bot">Бот Telegram не падключаны</string>
-    <string name="tech_dtc_tg_title">BYDMate · памылкі ў блоках</string>
+    <string name="tech_dtc_tg_title">MyBYD · памылкі ў блоках</string>
     <string name="tech_dtc_tg_now">Ёсць зараз:</string>
     <string name="tech_dtc_tg_old">Старыя:</string>
     <string name="tech_dtc_tg_checked">Праверана %1$s, %2$s</string>
@@ -2302,7 +2282,7 @@
     <string name="tech_dtc_full_body">Кузаўны блок 0x%1$X</string>
     <string name="tech_dtc_full_unknown">Блок 0x%1$X</string>
     <string name="tech_dtc_no_diag_service">Недаступна: у прашыўцы гэтай машыны няма дыягнастычнага сэрвісу</string>
-    <string name="tech_dtc_read_only_firmware">На гэтай прашыўцы BYDMate можа толькі чытаць коды і датчыкі, сціраць і прапісваць нельга</string>
+    <string name="tech_dtc_read_only_firmware">На гэтай прашыўцы MyBYD можа толькі чытаць коды і датчыкі, сціраць і прапісваць нельга</string>
     <string name="tech_fw_row_title">Прашыўкі блокаў</string>
     <string name="tech_fw_row_never">не правяралі</string>
     <string name="tech_fw_row_unchanged">без змен</string>
@@ -2325,7 +2305,7 @@
     <string name="tech_fw_first">Прачытаныя ўпершыню (%1$d)</string>
     <string name="tech_fw_silent">Не адказалі (%1$d)</string>
     <string name="tech_fw_more">… яшчэ %1$d</string>
-    <string name="tech_fw_tg_title">BYDMate · прашыўкі блокаў</string>
+    <string name="tech_fw_tg_title">MyBYD · прашыўкі блокаў</string>
     <string name="tech_fw_tg_checked">Праверана %1$s</string>
     <string name="tech_fw_tg_previous">Мінулая праверка: %1$s</string>
     <string name="tech_dtc_firmware_hint">Абнавіце магнітолу да прашыўкі 1.6.0 або навейшай</string>
@@ -2380,8 +2360,6 @@
     <string name="tech_dtc_src_exact">па мануале BYD для гэтай мадэлі</string>
     <string name="tech_dtc_src_similar">па даных падобных мадэляў BYD</string>
     <string name="tech_dtc_no_desc">Апісання гэтага кода няма ў базе</string>
-    <string name="tech_dtc_support_text">Праграмы для дыягностыкі звычайна платныя, а BYDMate бясплатны і некамерцыйны. Падтрымка дапамагае дадаваць у яго новыя карысныя функцыі.</string>
-    <string name="tech_dtc_support_button">Падтрымаць</string>
     <plurals name="tech_dtc_codes">
         <item quantity="one">%1$d код</item>
         <item quantity="few">%1$d коды</item>
@@ -2713,7 +2691,7 @@
     <string name="settings_preset_pick_empty">У папцы Спампоўкі няма файлаў bydmate_setup_*.json</string>
     <string name="settings_preset_error_too_large">Файл занадта вялікі: прэсет налад не можа перавышаць 64 КБ</string>
     <string name="settings_preset_error_invalid">Не ўдалося прачытаць прэсет: файл пашкоджаны або мае няправільны фармат</string>
-    <string name="settings_preset_error_newer_version">Гэты прэсет створаны ў больш новай версіі BYDMate. Абнавіце праграму</string>
+    <string name="settings_preset_error_newer_version">Гэты прэсет створаны ў больш новай версіі MyBYD. Абнавіце праграму</string>
     <string name="settings_preset_preview_title_fallback">Ужыць прэсет</string>
     <string name="settings_preset_preview_summary">Зменіцца налад: %1$d (без змен: %2$d)</string>
     <string name="settings_preset_preview_nothing">Усе налады з гэтага прэсета ўжо супадаюць з бягучымі або прапушчаны.</string>
@@ -2744,9 +2722,6 @@
     <string name="settings_search_placeholder">Пошук налад…</string>
     <string name="settings_search_clear">Ачысціць пошук</string>
     <string name="settings_search_empty">Нічога не знойдзена</string>
-    <string name="donate_lava_label">Карткай · Lava.top (свет і СНД)</string>
-    <string name="donate_lava_body">Карткі свету ($/€), Apple Pay, PayPal, карткі РФ і СБП. Адкрыйце спасылку на тэлефоне і пазначце любую суму.</string>
-    <string name="donate_link_copied_toast">Спасылка скапіявана</string>
     <string name="keypage_title_telegram">Токен бота Telegram</string>
     <string name="keypage_title_abrp">Токен ABRP</string>
     <string name="keypage_title_webhook">URL вэбхука</string>
@@ -2775,7 +2750,7 @@
     <string name="settings_hu_cpu_label">Працэсар</string>
     <string name="settings_hu_temp_label">Тэмпература</string>
     <string name="settings_hu_ram_label">Памяць (АЗП)</string>
-    <string name="settings_hu_app_pss_label">BYDMate (PSS)</string>
+    <string name="settings_hu_app_pss_label">MyBYD (PSS)</string>
     <string name="settings_hu_ram_value">%1$d / %2$d МБ (%3$d%%)</string>
     <string name="settings_hu_mb_value">%1$d МБ</string>
     <string name="settings_hu_thermal_none">Норма</string>
@@ -2866,7 +2841,6 @@
     <string name="docs_action_open_settings">Адкрыць у Наладах</string>
     <string name="docs_action_open_screen">Адкрыць раздзел</string>
     <string name="docs_action_open_tariffs">Адкрыць тарыфы</string>
-    <string name="docs_action_open_donate">Падтрымаць праект</string>
     <string name="docs_group_other">Іншае</string>
 
     <!-- Year in Review 2026 -->
@@ -2875,7 +2849,7 @@
     <string name="yir_brand_slogan">Другі мозг вашага BYD</string>
 
     <string name="yir_role_first_miles_title">ПЕРШЫЯ КІЛАМЕТРЫ</string>
-    <string name="yir_role_first_miles_subtitle">Толькі падключыўся да BYDMate, рэкорды наперадзе</string>
+    <string name="yir_role_first_miles_subtitle">Толькі падключыўся да MyBYD, рэкорды наперадзе</string>
     <string name="yir_role_hybrid_trickster_title">ГІБРЫДНЫ ХІТРЭЦ</string>
     <string name="yir_role_hybrid_trickster_subtitle">Купіў гібрыд, ездзіць як на электрычцы</string>
     <string name="yir_role_all_range_tank_title">АЎТАНОМНЫ ТАНК</string>
@@ -3000,7 +2974,7 @@
     <string name="yir_badge_cd">Адкрыць вынікі 2026 года</string>
     <string name="yir_unlock_badge">Сакрэтны падарунак · 2026</string>
     <string name="yir_unlock_title">Адкрыты 2 навагоднія ролі памочніка!</string>
-    <string name="yir_unlock_subtitle">Дзякуй, што правялі 2026 год з BYDMate! Добрых святаў і выдатных дарог. Паспрабуйце новыя ролі прама зараз:</string>
+    <string name="yir_unlock_subtitle">Дзякуй, што правялі 2026 год з MyBYD! Добрых святаў і выдатных дарог. Паспрабуйце новыя ролі прама зараз:</string>
     <string name="yir_unlock_santa_title">Дрэнны Санта</string>
     <string name="yir_unlock_santa_tag">18+</string>
     <string name="yir_unlock_santa_desc">Жорсткі чорны гумар і грубы мат у духу фільма Bad Santa. Каманды выконвае дакладна, лічбы не хлусіць.</string>
@@ -3029,7 +3003,7 @@
     <string name="cells_verdict_high_current">Вялікі ток батарэі · дакладная ацэнка ў спакоі</string>
     <string name="cells_verdict_soc_band">SOC %1$d%% · дакладная ацэнка пры 20..80%%</string>
     <string name="cells_verdict_collecting">Збіраю даныя ячэек…</string>
-    <string name="cells_unavailable">Напружанне кожнай ячэйкі зараз недаступнае: машына яго не аддае або служба BYDMate не запушчана. Агульныя min, max і разкід застаюцца на экране «Машына».</string>
+    <string name="cells_unavailable">Напружанне кожнай ячэйкі зараз недаступнае: машына яго не аддае або служба MyBYD не запушчана. Агульныя min, max і разкід застаюцца на экране «Машына».</string>
     <string name="cells_temp_range">%1$d..%2$d °C</string>
     <string name="cells_cell_detail">#%1$d · %2$.3f В (%3$+d мВ)</string>
     <string name="cells_trend_none">Гісторыя з\'явіцца пасля замераў на стаянцы</string>

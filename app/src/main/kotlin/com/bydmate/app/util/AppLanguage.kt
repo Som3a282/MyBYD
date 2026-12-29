@@ -11,13 +11,8 @@ import com.bydmate.app.ui.widget.WidgetController
 
 /** App UI languages as (code, native name); shared by the Settings picker and the first-run wizard. */
 val APP_LANGUAGES: List<Pair<String, String>> = listOf(
-    "ru" to "Русский",
     "en" to "English",
-    "zh" to "简体中文",
-    "pt" to "Português",
-    "es" to "Español",
-    "pl" to "Polski",
-    "be" to "Беларуская",
+    "ar" to "العربية",
 )
 
 /**
@@ -26,7 +21,7 @@ val APP_LANGUAGES: List<Pair<String, String>> = listOf(
  */
 fun applyAppLanguage(appContext: Context, localePreferences: LocalePreferences, lang: String) {
     localePreferences.setLanguage(lang)
-    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
+    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(appLocaleTag(lang)))
     // Force overlay teardown so the next attach picks up the new locale.
     // applicationContext keeps a stale Configuration after setApplicationLocales,
     // which leaves the floating widget rendering against the old language.

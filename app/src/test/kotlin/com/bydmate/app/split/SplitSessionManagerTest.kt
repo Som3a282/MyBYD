@@ -3577,7 +3577,7 @@ class SplitSessionManagerTest {
         // Three ticks — COVERED must not fire for our own package.
         repeat(3) { advanceTimeBy(60_001); runCurrent() }
 
-        assertTrue("session must stay Active when BYDMate is on top", mgr.state.value is SplitSessionState.Active)
+        assertTrue("session must stay Active when MyBYD is on top", mgr.state.value is SplitSessionState.Active)
         // Neither pane touched by setTaskWindowingMode (COVERED does not call it; session is Active).
         coVerify(exactly = 0) { helper.setTaskWindowingMode(any(), 1) }
     }

@@ -1,0 +1,326 @@
+# BYDMate built-in voice commands, Arabic (standard and Egyptian wording).
+#
+# File format: see the header of en_commands.txt. A phrase runs offline only when it equals one
+# phrase of this file, word for word.
+#
+# The phrase and the template words are normalized the same way (VoiceLangPack.AR): diacritics
+# out, أإآ -> ا, ى/ئ -> ي, ؤ -> و, ة -> ه, ء dropped, a leading "ال" dropped (الشباك = شباك),
+# "لل" split (للنص = ل نص), a joining "و" split before "ال" and before known verbs, "%" and
+# "في المية" -> "بالمية", number words -> digits (خمسة وعشرين -> 25, حداشر -> 11).
+# So write words naturally; both spellings of a word need not be listed.
+# Filler words (من فضلك, لو سمحت, يا, ممكن, عايز, اريد ...) are dropped and may not appear here.
+# Every phrase group is checked against app/src/test/resources/voice/ar_commands_golden.tsv.
+
+# ---- Verbs ---------------------------------------------------------------------------------
+
+rule open_win: افتح|فتح|نزل|انزل|اخفض
+rule close_win: اقفل|قفل|اغلق|اغلاق|سكر|ارفع|طلع
+rule open: افتح|فتح
+rule close: اقفل|قفل|اغلق|اغلاق|سكر
+rule ajar: وارب|هوي
+rule set: اضبط|ظبط|خلي|حط|اجعل|غير
+rule on: شغل|فعل|افتح|تشغيل
+rule off: اطفئ|طفي|وقف|اوقف|ايقاف|اقفل|قفل|اغلق|الغي|عطل
+
+# ---- How far an opening goes ---------------------------------------------------------------
+# A spoken share maps to the widest detent that does not exceed it: windows 10 (vent), 50, 100;
+# the sunroof 7 (tilt), 50, 100. Below the smallest detent nothing matches.
+
+rule prep: الي|علي|ل|لحد|بنسبة
+rule full: كله|كلها|بالكامل|كاملا|تماما|خالص|ل اخر|علي اخره|علي اخرها
+rule half: [<prep>] نص|[<prep>] نصف|لنص|لنصف
+rule half_of: نص|نصف
+rule little: شوية|شوي|شوية صغيرين|قليلا|حبة|حاجة بسيطة
+rule pct_word: بالمية
+list frac: [<prep>] ربع|[<prep>] تلت|[<prep>] ثلث => 通风 ; [<prep>] 3 ارباع|[<prep>] 3 ترباع => 半开
+list pct1: 10..49 => 通风 ; 50..99 => 半开 ; 100 => 打开100
+list pcts: 10..49 => 通风 ; 50..99 => 半开 ; 100 => 全开
+list set1: 0 => 打开0 ; 10..49 => 通风 ; 50..99 => 半开 ; 100 => 打开100
+list sets: 0 => 关闭 ; 10..49 => 通风 ; 50..99 => 半开 ; 100 => 全开
+list roof_pct: 7..49 => 天窗通风 ; 50..99 => 天窗打开50 ; 100 => 天窗打开100
+list roof_frac: [<prep>] ربع|[<prep>] تلت|[<prep>] ثلث => 天窗通风 ; [<prep>] 3 ارباع|[<prep>] 3 ترباع => 天窗打开50
+
+# ---- Windows -------------------------------------------------------------------------------
+# A bare singular window is the driver's. A window named only by left or right matches nothing:
+# it does not say front or rear. "الزجاج الامامي" with no side is the windshield, never a window.
+
+rule w: شباك|نافذة|ازاز|قزاز|زجاج
+rule ws: شبابيك|نوافذ
+rule car: عربية|سيارة
+rule driver: سواق|سائق
+rule fr: امامي|امامية|قدام|قدامي|قداماني|اللي قدام
+rule re: خلفي|خلفية|ورا|وراني|ورانية|اللي ورا
+rule le: شمال|يسار|ايسر|يسري|علي شمال|علي يسار
+rule ri: يمين|ايمن|يمني|علي يمين
+
+list win: <w>|شباكي|نافذتي|<w> <driver>|<w> <fr> <le>|<w> <le> <fr> => 主驾 ;
+    <w> راكب|<w> <fr> <ri>|<w> <ri> <fr> => 副驾 ;
+    <w> <re> <le>|<w> <le> <re> => 后左 ;
+    <w> <re> <ri>|<w> <ri> <re> => 后右
+list wins: <ws>|<ws> <car>|كل <ws>|جميع <ws>|<ws> كلها => 车窗 ;
+    <ws> <fr>|شباكين <fr>|نافذتين <fr> => 前排车窗 ;
+    <ws> <re>|شباكين <re>|نافذتين <re> => 后排车窗
+
+<open_win> {win} [<full>] => {win}打开100
+<open_win> {wins} [<full>] => {wins}全开
+<close_win> {win} [<full>] => {win}打开0
+<close_win> {wins} [<full>] => {wins}关闭
+
+(<open_win>|<close_win>|<ajar>|<set>) {win} <half> => {win}半开
+<open_win> <half_of> {win} => {win}半开
+(<open_win>|<close_win>|<ajar>|<set>) {wins} <half> => {wins}半开
+<open_win> <half_of> {wins} => {wins}半开
+
+<ajar> {win} [<little>] => {win}通风
+<open_win> {win} <little> => {win}通风
+<ajar> {wins} [<little>] => {wins}通风
+<open_win> {wins} <little> => {wins}通风
+
+<open_win> {win} [<prep>] {pct1} [<pct_word>] => {win}{pct1}
+<set> {win} <prep> {set1} [<pct_word>] => {win}{set1}
+<open_win> {win} {frac} => {win}{frac}
+<open_win> {wins} [<prep>] {pcts} [<pct_word>] => {wins}{pcts}
+<set> {wins} <prep> {sets} [<pct_word>] => {wins}{sets}
+<open_win> {wins} {frac} => {wins}{frac}
+
+# Every window but some: each door that is left gets its own command.
+rule all_wins: <ws>|كل <ws>|جميع <ws>
+rule except: ما عدا|ماعدا|الا|عدا
+list kept: [<w>] <driver>|شباكي => 副驾,后左,后右 ;
+    [<w>] راكب => 主驾,后左,后右 ;
+    [<w>] <re> <le> => 主驾,副驾,后右 ;
+    [<w>] <re> <ri> => 主驾,副驾,后左 ;
+    [<ws>] <re> => 主驾,副驾 ;
+    [<ws>] <fr> => 后左,后右
+<open_win> <all_wins> <except> {kept} => {kept}打开100
+<close_win> <all_wins> <except> {kept} => {kept}打开0
+<ajar> <all_wins> <except> {kept} => {kept}通风
+
+# ---- Sunroof and its shade -----------------------------------------------------------------
+
+rule roof: فتحة سقف|سقف|بانوراما|سقف بانوراما|سقف بانورامي
+<open> <roof> [<full>] => 天窗打开100
+<close> <roof> [<full>] => 天窗打开0
+(<open>|<close>|<ajar>|<set>) <roof> <half> => 天窗打开50
+<open> <half_of> <roof> => 天窗打开50
+(<ajar>|ميل) <roof> [<little>] => 天窗通风
+<open> <roof> <little> => 天窗通风
+<open> <roof> [<prep>] {roof_pct} [<pct_word>] => {roof_pct}
+<open> <roof> {roof_frac} => {roof_frac}
+
+rule shade: ستارة|ستاير|ستار|ستارة سقف|ستارة فتحة سقف|ستارة بانوراما|شمسية|مظلة|مظلة سقف
+<open> <shade> [<full>] => 遮阳帘打开
+<close> <shade> [<full>] => 遮阳帘关闭
+(<open>|<close>|<set>) <shade> <half> => 遮阳帘打开50
+<open> <half_of> <shade> => 遮阳帘打开50
+(وقف|اوقف) <shade> => 遮阳帘停止
+
+<open> <all_wins> و <roof> => 车窗全开 + 天窗打开100
+<open> <roof> و <all_wins> => 天窗打开100 + 车窗全开
+<close> <all_wins> و <roof> => 车窗关闭 + 天窗打开0
+<close> <roof> و <all_wins> => 天窗打开0 + 车窗关闭
+<close> <roof> و <shade> => 天窗打开0 + 遮阳帘关闭
+
+# ---- Seats ---------------------------------------------------------------------------------
+# A seat without a side is the driver's; left-hand drive: left is driver, right is passenger.
+
+rule s: كرسي|مقعد
+rule ss: كراسي|مقاعد|كرسيين|مقعدين
+rule heat_noun: تدفئة|تسخين|سخان|دفاية
+rule cool_noun: تهوية|تبريد|مروحة
+list seat: <s>|كرسيي|مقعدي|<s> <driver>|<s> <le>|<s> <fr> <le> => 主驾 ;
+    <s> راكب|<s> <ri>|<s> <fr> <ri> => 副驾 ;
+    <ss>|<ss> <fr>|كل <ss> => 主驾,副驾
+list seat_lvl: [علي] [درجة|مستوي] 1|[علي] (درجة|مستوي) اولي|[علي] (درجة|مستوي) اول|علي اقل [درجة]|[علي] واطي => 1 ;
+    [علي] [درجة|مستوي] 2|[علي] (درجة|مستوي) (ثانية|تانية|ثاني|تاني) => 2 ;
+    [علي] [درجة|مستوي] 3|[علي] (درجة|مستوي) (ثالثة|تالتة|ثالث|تالت)|علي اعلي [درجة]|علي اقصي [درجة]|علي اخره|[علي] عالي => 3
+
+<on> <heat_noun> {seat} => {seat}座椅加热1档
+(سخن|دفي) {seat} => {seat}座椅加热1档
+(<on>|<set>) <heat_noun> {seat} {seat_lvl} => {seat}座椅加热{seat_lvl}档
+solo <heat_noun> {seat} {seat_lvl} => {seat}座椅加热{seat_lvl}档
+<off> <heat_noun> {seat} => {seat}座椅加热关闭
+
+<on> <cool_noun> {seat} => {seat}座椅通风1档
+(برد|هوي) {seat} => {seat}座椅通风1档
+(<on>|<set>) <cool_noun> {seat} {seat_lvl} => {seat}座椅通风{seat_lvl}档
+solo <cool_noun> {seat} {seat_lvl} => {seat}座椅通风{seat_lvl}档
+<off> <cool_noun> {seat} => {seat}座椅通风关闭
+
+# ---- Steering wheel and mirrors ------------------------------------------------------------
+
+rule wheel: مقود|دركسيون|دريكسيون|طارة|عجلة قيادة
+<on> <heat_noun> <wheel> => 方向盘加热
+(سخن|دفي) <wheel> => 方向盘加热
+<off> <heat_noun> <wheel> => 关闭方向盘加热
+rule mirrors: مرايا|مرايات|مراية|مرايا جانبية
+<on> <heat_noun> <mirrors> => 后视镜加热
+(سخن|دفي) <mirrors> => 后视镜加热
+<off> <heat_noun> <mirrors> => 关闭后视镜加热
+
+# ---- Climate -------------------------------------------------------------------------------
+
+rule ac: تكييف|مكيف|كونديشن|تكييف <car>
+rule auto: تلقائي|تلقائيا|اوتوماتيك|اوتو|علي تلقائي|علي وضع تلقائي|علي اوتوماتيك
+<on> <ac> => 自动空调
+<off> <ac> => 关闭空调
+(<on>|<set>) <ac> <auto> => 自动空调 + 空调自动
+<on> تهوية [مقصورة|كابينة|<car>] => 打开空调通风
+rule recirc: تدوير هواء|تدوير داخلي|هواء داخلي|تدوير هواء داخلي
+<on> <recirc> => 内循环
+<off> <recirc> => 外循环
+<on> (هواء خارجي|هواء من برة|هواء برة) => 外循环
+rule glass: زجاج|زجاج امامي|ازاز|ازاز قدام|ازاز امامي
+rule fog: ضباب|شبورة
+<on> ازالة <fog> [[عن|من] <glass>] => 吹前挡
+<on> مزيل <fog> => 吹前挡
+(شيل|امسح|ازل) <fog> [[عن|من] <glass>] => 吹前挡
+<off> ازالة <fog> [[عن|من] <glass>] => 关闭吹前挡
+<off> مزيل <fog> => 关闭吹前挡
+
+# Blow direction (ac_wind_mode 1..5).
+rule face: وجه|وش|وشي|وجهي
+rule feet: قدمين|رجلين|رجلي|قدمي|ارضية
+list airflow: <face> => 吹面 ;
+    <face> و <feet>|<feet> و <face> => 吹面吹脚 ;
+    <feet> => 吹脚 ;
+    <feet> و <glass>|<glass> و <feet> => 吹脚除霜 ;
+    <glass> => 除霜
+(<set>|وجه|<on>) هواء (علي|الي|ل) {airflow} => {airflow}
+solo هواء علي {airflow} => {airflow}
+
+range temp: 16..33
+rule deg: درجة|درجات
+rule tobj: حرارة|درجة حرارة|<ac>
+rule up: ارفع|زود|علي
+rule down: اخفض|خفض|وطي|قلل|نزل
+<set> <tobj> [<prep>] {temp} [<deg>] => 设置温度{temp}
+<set> [<prep>] {temp} <deg> => 设置温度{temp}
+<on> <ac> علي {temp} [<deg>] => 设置温度{temp}
+(<up>|<down>) <tobj> (الي|ل|لحد) {temp} [<deg>] => 设置温度{temp}
+solo (حرارة|درجة حرارة) [<prep>] {temp} [<deg>] => 设置温度{temp}
+solo {temp} <deg> => 设置温度{temp}
+
+<up> (حرارة|درجة حرارة) [شوية|درجة|قليلا] => TEMP +1
+دفي <car> [شوية] => TEMP +1
+solo انا (بردان|بردانة|سقعان|سقعانة) => TEMP +1
+solo بردان|سقعان|جو برد|دنيا برد|اشعر ب برد|ادفي => TEMP +1
+<down> (حرارة|درجة حرارة) [شوية|درجة|قليلا] => TEMP -1
+برد <car> [شوية] => TEMP -1
+solo انا (حران|حرانة) => TEMP -1
+solo حران|جو حر|دنيا حر|اشعر ب حر|ابرد => TEMP -1
+
+# Fan speed 1..7.
+range fan: 1..7
+rule fan_obj: مروحة|سرعة مروحة|مروحة <ac>
+list fan_lvl: علي اقل [سرعة]|علي ادني [سرعة] => 1 ; علي اعلي [سرعة]|علي اقصي [سرعة]|علي اخرها => 7
+(<set>|<on>) <fan_obj> [<prep>] [درجة|سرعة|رقم] {fan} => 风量{fan}
+solo <fan_obj> [<prep>] [درجة|سرعة|رقم] {fan} => 风量{fan}
+(<set>|<on>) <fan_obj> {fan_lvl} => 风量{fan_lvl}
+
+# ---- Media volume --------------------------------------------------------------------------
+
+range vol: 0..100
+<up> صوت [شوية|قليلا] => VOL +1
+<down> صوت [شوية|قليلا] => VOL -1
+(اكتم|اقفل|اطفئ|طفي) صوت => VOL mute
+(رجع|افتح|شغل) صوت => VOL unmute
+الغي كتم [صوت] => VOL unmute
+(<set>|<up>|<down>) صوت (الي|علي|ل|لحد) {vol} [<pct_word>] => VOL {vol}
+solo صوت [<prep>] {vol} [<pct_word>] => VOL {vol}
+
+# ---- Navigation ----------------------------------------------------------------------------
+
+rule go: خدني|خذني|وديني|روح|نروح|اذهب|يلا|اتجه
+list home_work: [الي|ل|علي] (بيت|منزل) => home ; [الي|ل|علي] (شغل|عمل) => work
+<go> {home_work} => NAVIGATE {home_work}
+(ارسم|احسب|جهز) (طريق|مسار) {home_work} => ROUTE {home_work}
+<on> (ملاحة|خرائط|خريطة|تطبيق ملاحة|تطبيق خرائط) => OPEN_NAVIGATOR
+
+# ---- Locks and trunk -----------------------------------------------------------------------
+# Egyptian Arabic uses one verb for "close" and "lock"; the car has no powered doors, so with the
+# doors or the car it always means the lock. One single door matches nothing.
+
+rule doors: ابواب|بيبان|<car>|ابواب <car>
+(<close>|امن) <doors> => 车门上锁
+(<close>|شغل) قفل <doors> => 车门上锁
+<open> <doors> => 车门解锁
+(<open>|فك|الغي) قفل <doors> => 车门解锁
+rule trunk: شنطة|شنطة <car>|شنطة خلفية|شنطة ورا|صندوق|صندوق خلفي|صندوق امتعة
+<open> <trunk> => 开后备箱
+<close> <trunk> => 关后备箱
+# The front trunk opens only on a standing car: the dispatcher's speed gate holds it.
+rule frunk: شنطة <fr>|صندوق <fr>
+<open> <frunk> => 前备箱打开
+<close> <frunk> => 前备箱关闭
+
+# ---- Spoiler and wiper service position ----------------------------------------------------
+
+rule spoiler: جناح|جناح خلفي|سبويلر
+(ارفع|افتح|طلع) <spoiler> => 打开尾翼
+(نزل|اقفل|اغلق|اخفض) <spoiler> => 关闭尾翼
+<on> وضع صيانة مساحات => 雨刮维修模式
+<off> وضع صيانة مساحات => 退出雨刮维修模式
+
+# ---- Lights --------------------------------------------------------------------------------
+
+rule light_on: <on>|نور|ولع
+rule ambient: اضاءة محيطة|اضاءة محيطية|نور محيطي|امبينت
+<light_on> <ambient> => 氛围灯打开
+<off> <ambient> => 氛围灯关闭
+rule cabin_light: نور داخلي|اضاءة داخلية|نور صالون|نور كابينة|نور مقصورة|لمبة صالون|انوار داخلية
+<light_on> <cabin_light> => 打开车内灯
+<off> <cabin_light> => 关闭车内灯
+rule drl: انوار نهارية|انوار نهار|اضاءة نهارية|اضواء نهارية|نور نهار
+<light_on> <drl> => 打开日行灯
+<off> <drl> => 关闭日行灯
+
+# ---- HUD -----------------------------------------------------------------------------------
+
+rule hud: hud|هاد|عرض علي زجاج|شاشة زجاج|شاشة زجاج امامي
+<on> <hud> => 打开抬头显示
+<off> <hud> => 关闭抬头显示
+
+# ---- Drive mode ----------------------------------------------------------------------------
+# Terrain modes switch only up to 15 km/h: the dispatcher's gate, not the dictionary.
+
+list drive: وضع اقتصادي|وضع ايكو|وضع توفير|ايكو => ECO模式 ;
+    وضع عادي|وضع طبيعي|وضع نورمال|نورمال => 普通模式 ;
+    وضع رياضي|وضع سبورت|سبورت => 运动模式 ;
+    وضع ثلج|وضع ثلوج => 雪地模式 ;
+    وضع رمل|وضع رمال => 沙地模式 ;
+    وضع طين => 泥地模式 ;
+    وضع جبل|وضع جبال => 山地模式 ;
+    وضع ذكي => 智能模式
+(<on>|<set>|حول) [<prep>] {drive} => {drive}
+solo {drive} => {drive}
+
+# ---- Questions -----------------------------------------------------------------------------
+# Answered from the car's own readings; a question never takes part in "A and B".
+
+rule what: كم|كام|ما|ما هي|ما هو|ايه|قد ايه
+rule outside: خارجية|برة|خارج|في خارج|خارج <car>|برة <car>
+rule inside: داخلية|جوة|داخل|في داخل|داخل <car>|جوة <car>|مقصورة|في مقصورة
+rule heat: حرارة|درجة حرارة
+solo <what> <heat> <outside> => ASK outside_temp
+solo <heat> <outside> [<what>] => ASK outside_temp
+solo <heat> <what> <outside> => ASK outside_temp
+solo <what> <heat> <inside> => ASK cabin_temp
+solo <heat> <inside> [<what>] => ASK cabin_temp
+solo <heat> <what> <inside> => ASK cabin_temp
+
+rule charge: شحن|شحن بطارية|بطارية|نسبة بطارية|نسبة شحن|نسبة شحن بطارية|مستوي بطارية
+solo <what> <charge> => ASK soc
+solo <charge> <what> => ASK soc
+solo (فاضل|باقي) (كام|كم) في بطارية => ASK soc
+solo (كم|كام) (باقي|فاضل|متبقي) في بطارية => ASK soc
+
+rule left: فاضل|باقي|متبقي
+solo <what> مدي [قيادة|سيارة|عربية] [متبقي|باقي] => ASK range
+solo مدي [قيادة|سيارة|عربية] [متبقي|باقي] (كام|كم) => ASK range
+solo (كم|كام) (كيلو|كيلومتر) <left> => ASK range
+solo <left> (كم|كام) (كيلو|كيلومتر) => ASK range
+
+solo <ac> [مضبوط] علي (كم|كام) => ASK ac_temp
+solo <what> <heat> <ac> => ASK ac_temp
+solo <heat> <ac> <what> => ASK ac_temp

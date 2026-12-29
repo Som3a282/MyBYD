@@ -5,9 +5,11 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,6 +24,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.bydmate.app.data.local.LocalePreferences
@@ -35,6 +39,9 @@ import com.bydmate.app.ui.restore.PostRestoreDialog
 import com.bydmate.app.ui.restore.PostRestoreViewModel
 import com.bydmate.app.ui.theme.BYDMateTheme
 import com.bydmate.app.ui.theme.ThemeModeController
+import com.bydmate.app.util.appLanguageTag
+import com.bydmate.app.util.appLocaleFor
+import com.bydmate.app.util.switchLocale
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
 import javax.inject.Inject
@@ -54,16 +61,32 @@ class MainActivity : AppCompatActivity() {
         private const val DEFAULT_LANG = "ru"
     }
 
+    /** The language every text of this screen must be read in; null until the context is attached. */
+    private var uiLang: String? = null
+
+    /**
+     * The system rebuilds the activity's resources over the launch locale a moment after a language
+     * switch. A text composed in that gap would stay in the old language, so the locale is checked
+     * on every read.
+     */
+    override fun getResources(): Resources {
+        val res = super.getResources()
+        val lang = uiLang ?: return res
+        if (res.configuration.locales[0] != appLocaleFor(lang)) res.switchLocale(lang)
+        return res
+    }
+
     override fun attachBaseContext(newBase: Context) {
         // Cold-start: read stored language and wrap baseContext with a Configuration
         // that already has the right locale. Without this, initial layouts paint in
         // the system locale for one frame before AppCompat catches up.
         val lang = newBase.getSharedPreferences(LocalePreferences.FILE, Context.MODE_PRIVATE)
             .getString(LocalePreferences.KEY_LANG, null) ?: DEFAULT_LANG
-        val locale = Locale.forLanguageTag(lang)
+        val locale = appLocaleFor(lang)
         Locale.setDefault(locale)
         val cfg = Configuration(newBase.resources.configuration).apply { setLocale(locale) }
         super.attachBaseContext(newBase.createConfigurationContext(cfg))
+        uiLang = lang
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -105,12 +128,7 @@ class MainActivity : AppCompatActivity() {
                 if (key == LocalePreferences.KEY_LANG) {
                     val newLang = p.getString(key, DEFAULT_LANG) ?: DEFAULT_LANG
                     if (newLang != lang) {
-                        val locale = Locale.forLanguageTag(newLang)
-                        Locale.setDefault(locale)
-                        val res = resources
-                        val cfg = Configuration(res.configuration).apply { setLocale(locale) }
-                        @Suppress("DEPRECATION")
-                        res.updateConfiguration(cfg, res.displayMetrics)
+                        applyLocaleToResources(newLang)
                         lang = newLang
                     }
                 }
@@ -122,14 +140,20 @@ class MainActivity : AppCompatActivity() {
         val baseConfig = LocalConfiguration.current
         val localizedConfig = remember(lang, baseConfig.uiMode) {
             Configuration(baseConfig).apply {
-                setLocale(Locale.forLanguageTag(lang))
+                setLocale(appLocaleFor(lang))
             }
+        }
+        val layoutDirection = if (localizedConfig.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+            LayoutDirection.Rtl
+        } else {
+            LayoutDirection.Ltr
         }
         val isDark by themeModeController.isDark.collectAsState()
 
         BYDMateTheme(darkTheme = isDark, fontScale = fontScale) {
             CompositionLocalProvider(
                 LocalConfiguration provides localizedConfig,
+                LocalLayoutDirection provides layoutDirection,
                 LocalConsumptionThresholds provides thresholds,
             ) {
                 AppNavigation(
@@ -143,7 +167,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // The system's own update rebuilds the resources over the locale attachBaseContext fixed at
+        // launch, which would undo a language switch made since then.
+        applyLocaleToResources(appLanguageTag())
         themeModeController.onAndroidUiModeChanged(newConfig.uiMode)
+    }
+
+    private fun applyLocaleToResources(lang: String) {
+        uiLang = lang
+        Locale.setDefault(appLocaleFor(lang))
+        super.getResources().switchLocale(lang)
     }
 
     private fun requestPermissionsIfNeeded() {

@@ -9,6 +9,7 @@ import com.bydmate.app.domain.yearinreview.YearInReviewCalculator
 import com.bydmate.app.domain.yearinreview.YearInReviewSummary
 import com.bydmate.app.domain.yearinreview.YearRole
 import com.bydmate.app.util.appLanguageTag
+import com.bydmate.app.util.appLocaleFor
 import com.bydmate.app.util.appLocalizedContext
 import java.time.DayOfWeek
 import java.time.Month
@@ -52,7 +53,7 @@ data class YearInReviewCardCopy(
 object YearInReviewStrings {
 
     private const val REVIEW_YEAR = "2026"
-    private const val BRAND_URL = "bydmate.app"
+    private const val BRAND_URL = ""
     private const val DMI_HIGH_EV_SHARE = 0.50
     private val DOT_DECIMAL_LANGS = setOf("en", "zh")
 
@@ -93,7 +94,7 @@ object YearInReviewStrings {
     ): YearInReviewCardCopy {
         val lc = context.appLocalizedContext()
         val langTag = context.appLanguageTag()
-        val locale = Locale.forLanguageTag(langTag)
+        val locale = appLocaleFor(langTag)
         val useComma = langTag !in DOT_DECIMAL_LANGS
 
         val (titleRes, subtitleRes) = roleResources.getValue(summary.role)

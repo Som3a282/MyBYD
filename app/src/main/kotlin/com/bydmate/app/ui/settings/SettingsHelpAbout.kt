@@ -17,10 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AcUnit
-import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.NewReleases
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -43,18 +40,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bydmate.app.R
+import com.bydmate.app.service.UpdateChecker
 import com.bydmate.app.ui.theme.BydTheme
 
 /**
  * Settings -> Help & About:
  * App version (with 7-tap hidden Smart Home unlock), update check, built-in release notes & user guide,
- * Support project CTA, and diagnostic resets.
+ * and diagnostic resets.
  */
 @Composable
 internal fun HelpAboutSection(
     state: SettingsUiState,
     viewModel: SettingsViewModel,
-    onOpenDonate: () -> Unit,
     showUpdateBadge: Boolean = false,
     onOpenChangelog: () -> Unit = {},
     onOpenUserGuide: () -> Unit = {},
@@ -83,7 +80,7 @@ internal fun HelpAboutSection(
             SettingDivider()
             SettingActionRow(
                 title = stringResource(R.string.settings_update_check_button),
-                description = "BYDMate v${state.appVersion}",
+                description = "MyBYD v${state.appVersion}",
                 buttonLabel = stringResource(R.string.settings_update_check_button),
                 onClick = { viewModel.showUpdateDialog() },
             )
@@ -130,44 +127,6 @@ internal fun HelpAboutSection(
         }
     }
 
-    SectionHeader(text = stringResource(R.string.settings_donate_header))
-    Card(
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colors.cardSurfaceElevated),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.settings_donate_card_body),
-                color = colors.textSecondary,
-                fontSize = 14.sp,
-            )
-            Button(
-                onClick = onOpenDonate,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                shape = RoundedCornerShape(10.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.accentGreen,
-                    contentColor = colors.onAccent,
-                ),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.FavoriteBorder,
-                    contentDescription = null,
-                    modifier = Modifier.padding(end = 8.dp),
-                )
-                Text(
-                    text = stringResource(R.string.settings_donate_button),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-        }
-    }
-
     SectionHeader(text = stringResource(R.string.settings_about_header))
     Card(
         shape = RoundedCornerShape(12.dp),
@@ -210,13 +169,13 @@ internal fun HelpAboutSection(
                     .heightIn(min = 48.dp)
                     .clickable {
                         context.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AndyShaman/BYDMate")),
+                            Intent(Intent.ACTION_VIEW, Uri.parse(UpdateChecker.REPO_URL)),
                         )
                     },
                 contentAlignment = Alignment.CenterStart,
             ) {
                 Text(
-                    text = "github.com/AndyShaman/BYDMate",
+                    text = UpdateChecker.REPO_URL.removePrefix("https://"),
                     color = colors.accentBlue,
                     fontSize = 14.sp,
                     textDecoration = TextDecoration.Underline,
@@ -354,7 +313,7 @@ internal fun SmartHomeSection(state: SettingsUiState, viewModel: SettingsViewMod
             state.aliceSaveStatus?.let {
                 Text(it, color = colors.accentGreen, fontSize = 12.sp)
             }
-            SettingHint("Polling опрашивает сервер и выполняет команды через BYDMate")
+            SettingHint("Polling опрашивает сервер и выполняет команды через MyBYD")
         }
     }
 }

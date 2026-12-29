@@ -33,6 +33,14 @@ enum class VoiceLangPack(
             dropFillers(tokens, ES_SINGLE_FILLERS, ES_FILLER_SEQUENCES)
 
         override fun split(words: List<String>): List<List<String>> = splitByJoiners(words, ES_JOINERS)
+    },
+    AR(VoiceLanguage.AR, "voice/ar_commands.txt", "أغلق فتحة السقف") {
+        override fun tokens(text: String): List<String> = ArabicVoiceText.tokens(text)
+        override fun digits(tokens: List<String>): List<String> = ArabicVoiceText.digits(tokens)
+        override fun dropFillers(tokens: List<String>): List<String> =
+            dropFillers(tokens, AR_SINGLE_FILLERS, AR_FILLER_SEQUENCES)
+
+        override fun split(words: List<String>): List<List<String>> = splitByJoiners(words, AR_JOINERS)
     };
 
     abstract fun tokens(text: String): List<String>
@@ -226,3 +234,14 @@ private fun esSingleDigit(token: String, prev: String?): String? = when {
     token == "cien" || (token == "ciento" && prev != "por") -> "100"
     else -> (ES_TENS[token] ?: ES_TEENS[token] ?: ES_UNITS[token])?.toString()
 }
+
+private val AR_JOINERS: List<List<String>> = listOf(
+    listOf("و", "كمان"), listOf("و", "ايضا"), listOf("و", "بعدين"), listOf("و", "بعدها"),
+    listOf("ثم"), listOf("بعدين"), listOf("و"),
+)
+private val AR_SINGLE_FILLERS: Set<String> = setOf(
+    "يا", "ممكن", "عايز", "عاوز", "عايزه", "عاوزه", "اريد", "ابغي", "ان", "رجا", "شكرا", "طيب", "دلوقتي", "الان", "لي",
+)
+private val AR_FILLER_SEQUENCES: List<List<String>> = listOf(
+    listOf("من", "فضلك"), listOf("لو", "سمحت"), listOf("لو", "سمحتي"), listOf("اذا", "سمحت"),
+)

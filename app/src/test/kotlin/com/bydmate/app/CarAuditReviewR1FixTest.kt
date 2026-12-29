@@ -505,7 +505,7 @@ class CarAuditReviewR1FixTest {
         val case1 = HuMetricsParser.prepareProcessList(
             processes = childOnly,
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 583,
             appPid = 100,
             sortBy = HuProcessSort.CPU,
@@ -529,7 +529,7 @@ class CarAuditReviewR1FixTest {
         val case2 = HuMetricsParser.prepareProcessList(
             processes = truncatedSelf,
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 583,
             appPid = 100,
             sortBy = HuProcessSort.CPU,
@@ -784,7 +784,7 @@ class CarAuditReviewR1FixTest {
 
         // C30: 2-pane SettingsRail onSelect also sets singlePaneDetailOpen = true
         val twoPaneBlock = sliceBetween(screenBody, "if (isTwoPane) {", "} else if (searchQuery.isNotBlank())")
-        val twoPaneOnSelect = sliceBetween(twoPaneBlock, "onSelect = {", "onOpenDonate =")
+        val twoPaneOnSelect = sliceBetween(twoPaneBlock, "onSelect = {", "onVersionTap =")
         assertTrue(
             "2-pane SettingsRail onSelect must set singlePaneDetailOpen = true for orientation changes",
             twoPaneOnSelect.contains("singlePaneDetailOpen = true"),

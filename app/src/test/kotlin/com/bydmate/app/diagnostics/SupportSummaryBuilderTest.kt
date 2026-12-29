@@ -84,7 +84,7 @@ class SupportSummaryBuilderTest {
     @Test
     fun `containsPotentialPii returns false for clean technical summary lines`() {
         val clean = """
-            BYDMate 4.5.0
+            MyBYD 4.5.0
             Android 12 (SDK 32)
             Vehicle: Leopard 3 (EV)
             Theme: dark | Widget: compact

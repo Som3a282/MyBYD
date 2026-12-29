@@ -90,7 +90,7 @@ fun WelcomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "Welcome to BYDMate!",
+            if (state.language == "ar") "أهلًا بك في MyBYD!" else "Welcome to MyBYD!",
             color = colors.accentGreen,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold

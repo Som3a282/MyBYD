@@ -35,7 +35,7 @@ class PowerStateRuleMigrationTest {
     private lateinit var ruleDao: RuleDao
     private val settings: SettingsRepository = mockk()
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val labels = PowerStateRuleMigration.Labels(serviceStart = "Запуск BYDMate", gearDrive = "Передача = D")
+    private val labels = PowerStateRuleMigration.Labels(serviceStart = "Запуск MyBYD", gearDrive = "Передача = D")
 
     @Before
     fun setUp() {
@@ -58,7 +58,7 @@ class PowerStateRuleMigrationTest {
 
     private val serviceStart = TriggerDef(
         param = "ServiceStart", chineseName = "服务启动", operator = "==", value = "true",
-        displayName = "Запуск BYDMate", kind = "service_start",
+        displayName = "Запуск MyBYD", kind = "service_start",
     )
 
     private fun convert(logic: String, vararg triggers: TriggerDef) =
@@ -75,7 +75,7 @@ class PowerStateRuleMigrationTest {
         assertEquals("service_start", out.kind)
         assertEquals("ServiceStart", out.param)
         assertEquals("true", out.value)
-        assertEquals("Запуск BYDMate", out.displayName)
+        assertEquals("Запуск MyBYD", out.displayName)
     }
 
     @Test fun `ON next to an existing start trigger is just dropped`() {
@@ -88,7 +88,7 @@ class PowerStateRuleMigrationTest {
         val out = convert("AND", power("2"))!!.single()
 
         assertEquals("service_start", out.kind)
-        assertEquals("Запуск BYDMate", out.displayName)
+        assertEquals("Запуск MyBYD", out.displayName)
     }
 
     @Test fun `DRIVE next to an existing start trigger is just dropped`() {

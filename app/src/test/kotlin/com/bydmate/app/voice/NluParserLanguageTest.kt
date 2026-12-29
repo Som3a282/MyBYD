@@ -26,12 +26,11 @@ class NluParserLanguageTest {
             VoiceLanguage.UK,
             VoiceLanguage.KK,
             VoiceLanguage.UZ,
-            VoiceLanguage.AR,
             VoiceLanguage.DE,
             VoiceLanguage.TR,
         )
         assertEquals(
-            VoiceLanguage.entries.toSet() - setOf(VoiceLanguage.RU, VoiceLanguage.EN, VoiceLanguage.ES),
+            VoiceLanguage.entries.toSet() - setOf(VoiceLanguage.RU, VoiceLanguage.EN, VoiceLanguage.ES, VoiceLanguage.AR),
             onlineOnly.toSet(),
         )
 

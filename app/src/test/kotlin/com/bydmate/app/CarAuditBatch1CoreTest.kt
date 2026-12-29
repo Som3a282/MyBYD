@@ -305,13 +305,13 @@ class CarAuditBatch1CoreTest {
     @Test
     fun `HuMetricsParser prepareProcessList marks existing BYDMate without duplicating and embeds missing BYDMate`() {
         val other = HuProcessInfo(pid = 1234, name = "ru.yandex.yandexnavi", cpuPercent = 14.0, rssMb = 727, displayLabel = "Яндекс Навигатор")
-        val existingSelf = HuProcessInfo(pid = 2001, name = "com.bydmate.app", cpuPercent = 6.2, rssMb = 410, displayLabel = "BYDMate")
+        val existingSelf = HuProcessInfo(pid = 2001, name = "com.bydmate.app", cpuPercent = 6.2, rssMb = 410, displayLabel = "MyBYD")
 
         // Case A: BYDMate already in top output -> mark isSelfApp = true, do not duplicate.
         val withExisting = HuMetricsParser.prepareProcessList(
             processes = listOf(other, existingSelf),
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 583,
             appPid = 2001,
             sortBy = HuProcessSort.CPU,
@@ -325,7 +325,7 @@ class CarAuditBatch1CoreTest {
         val embeddedList = HuMetricsParser.prepareProcessList(
             processes = listOf(other),
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 583,
             appPid = 4455,
             sortBy = HuProcessSort.CPU,
@@ -337,7 +337,7 @@ class CarAuditBatch1CoreTest {
         assertEquals("com.bydmate.app", embedded.name)
         assertEquals(0.0, embedded.cpuPercent, 0.001)
         assertEquals(583, embedded.rssMb)
-        assertEquals("BYDMate", embedded.displayLabel)
+        assertEquals("MyBYD", embedded.displayLabel)
     }
 
     @Test
@@ -354,7 +354,7 @@ class CarAuditBatch1CoreTest {
         val byCpu = HuMetricsParser.prepareProcessList(
             processes = procs,
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 695,
             appPid = 9001,
             sortBy = HuProcessSort.CPU,
@@ -376,7 +376,7 @@ class CarAuditBatch1CoreTest {
         val byRam = HuMetricsParser.prepareProcessList(
             processes = ramProcs,
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 695,
             appPid = 9001,
             sortBy = HuProcessSort.RAM,

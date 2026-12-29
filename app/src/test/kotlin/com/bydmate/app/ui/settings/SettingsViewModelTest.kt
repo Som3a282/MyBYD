@@ -488,7 +488,7 @@ class SettingsViewModelTest {
         val uc = mockk<UpdateChecker>(relaxed = true)
         val info = UpdateChecker.UpdateInfo(
             version = "9.9.9",
-            downloadUrl = "http://example.invalid/BYDMate.apk",
+            downloadUrl = "http://example.invalid/MyBYD.apk",
             releaseNotes = ""
         )
         coEvery { uc.checkForUpdate(any(), any()) } returns info
@@ -1795,8 +1795,8 @@ class SettingsViewModelTest {
         // Full structure, not just the prefix: dropping the version code, the timestamp, the
         // build id or the double space between model and build must fail the assertions.
         assertTrue(
-            "line 1 must be 'BYDMate <name> (<code>), <yyyy-MM-dd HH:mm>', was: ${lines[0]}",
-            Regex("""^BYDMate .+ \(\d+\), \d{4}-\d{2}-\d{2} \d{2}:\d{2}$""").matches(lines[0]),
+            "line 1 must be 'MyBYD <name> (<code>), <yyyy-MM-dd HH:mm>', was: ${lines[0]}",
+            Regex("""^MyBYD .+ \(\d+\), \d{4}-\d{2}-\d{2} \d{2}:\d{2}$""").matches(lines[0]),
         )
         assertTrue(
             "line 2 must be 'model: <model>  build: <build>' (double space), was: ${lines[1]}",

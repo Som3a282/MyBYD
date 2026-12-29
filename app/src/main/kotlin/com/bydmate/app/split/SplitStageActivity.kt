@@ -90,7 +90,7 @@ class SplitStageActivity : ComponentActivity() {
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "BYDMate",
+                        text = "MyBYD",
                         color = colors.textMuted.copy(alpha = 0.25f),
                         fontSize = 13.sp,
                     )

@@ -67,7 +67,7 @@ internal fun starterTemplates(lang: String): List<RuleEntity> {
             enabled = false,
             triggerLogic = "AND",
             triggers = TriggerDef.listToJson(listOf(
-                serviceStartTrigger(tName(lang, "BYDMate 启动", "BYDMate startup", "Запуск BYDMate"))
+                serviceStartTrigger(tName(lang, "MyBYD 启动", "MyBYD startup", "Запуск MyBYD"))
             )),
             constraints = TriggerDef.listToJson(listOf(
                 TriggerDef("ExtTemp", "车外温度", "<", "0",
@@ -98,7 +98,7 @@ internal fun starterTemplates(lang: String): List<RuleEntity> {
             enabled = false,
             triggerLogic = "AND",
             triggers = TriggerDef.listToJson(listOf(
-                serviceStartTrigger(tName(lang, "BYDMate 启动", "BYDMate startup", "Запуск BYDMate"))
+                serviceStartTrigger(tName(lang, "MyBYD 启动", "MyBYD startup", "Запуск MyBYD"))
             )),
             constraints = TriggerDef.listToJson(listOf(
                 TriggerDef("InsideTemp", "车内温度", ">", "30",
@@ -146,7 +146,7 @@ internal fun starterTemplates(lang: String): List<RuleEntity> {
             )),
             cooldownSeconds = 600
         ),
-    ) + telegramReportTemplates(lang) + powerOffWiperTemplate(lang)
+    ) + powerOffWiperTemplate(lang)
 }
 
 /** «Ждать условие» for the internet, with the editor's own defaults. */
@@ -159,7 +159,7 @@ private fun internetWait(name: String): ActionDef = ActionDef(
     ).toJson(),
 )
 
-/** The two Telegram report rules of 3.19, disabled: also added once to installs made before it. */
+/** The two Telegram report rules of 3.19. Not offered in this build, see [com.bydmate.app.data.backup.TelegramBackupSink]. */
 internal fun telegramReportTemplates(lang: String): List<RuleEntity> {
     // A local six-language helper: the shared tName above only knows zh/en/ru and falls back to
     // ru for be, en for pl/pt, which ends up in the sent report header (finding #4, 2026-09-27).
@@ -207,8 +207,8 @@ internal fun telegramReportTemplates(lang: String): List<RuleEntity> {
             triggerLogic = "AND",
             triggers = TriggerDef.listToJson(listOf(
                 serviceStartTrigger(tName(
-                    "BYDMate 启动", "BYDMate startup", "Запуск BYDMate",
-                    "Запуск BYDMate", "Uruchomienie BYDMate", "Inicialização do BYDMate", "Inicio de BYDMate",
+                    "MyBYD 启动", "MyBYD startup", "Запуск MyBYD",
+                    "Запуск MyBYD", "Uruchomienie MyBYD", "Inicialização do MyBYD", "Inicio de MyBYD",
                 ))
             )),
             // The network comes up some seconds after the app does.

@@ -36,7 +36,7 @@ class StarterTemplatesTest {
         for (name in listOf("Зимний старт", "Летнее охлаждение")) {
             val start = TriggerDef.listFromJson(ru.single { it.name == name }.triggers).single()
             assertEquals(name, "service_start", start.kind)
-            assertEquals(name, "Запуск BYDMate", start.displayName)
+            assertEquals(name, "Запуск MyBYD", start.displayName)
         }
         assertEquals("ExtTemp", TriggerDef.listFromJson(ru.single { it.name == "Зимний старт" }.constraints).single().param)
         assertEquals("InsideTemp", TriggerDef.listFromJson(ru.single { it.name == "Летнее охлаждение" }.constraints).single().param)
@@ -96,7 +96,7 @@ class StarterTemplatesTest {
         assertEquals("telegram_report", startupActions[1].kind)
         assertTrue(startupActions[1].payload!!.contains("\"soc\""))
 
-        assertTrue(starterTemplates("ru").map { it.name }.containsAll(listOf("Где машина", "Статус при запуске")))
+        assertTrue("Telegram rules are not offered", starterTemplates("ru").none { "telegram" in it.actions.lowercase() })
     }
 
     @Test fun `the Telegram report templates have their own name in every interface language`() {

@@ -215,13 +215,13 @@ class CarAuditReviewR2FixTest {
                 ),
             ),
             appPackageName = "com.bydmate.app",
-            appDisplayLabel = "BYDMate",
+            appDisplayLabel = "MyBYD",
             appPssMb = 600,
             appPid = 9001,
             sortBy = HuProcessSort.CPU,
         )
         assertEquals(
-            "Measured 0.0% CPU process (pid=100) must rank before unmeasured synthetic BYDMate (pid=9001), got $sorted",
+            "Measured 0.0% CPU process (pid=100) must rank before unmeasured synthetic MyBYD (pid=9001), got $sorted",
             100,
             sorted.first().pid,
         )
@@ -402,23 +402,6 @@ class CarAuditReviewR2FixTest {
             Regex("""maxLines\s*=\s*1\b""").containsMatchIn(valueBlock) &&
                 Regex("""softWrap\s*=\s*false\b""").containsMatchIn(valueBlock) &&
                 valueBlock.contains("TextOverflow.Ellipsis"),
-        )
-    }
-
-    // ── R2-13 (C37): LavaDonateCard QR size >= 172.dp ───────────────────────
-
-    @Test
-    fun `R2-13 C37 DonateDialog LavaDonateCard QR container size is at least 172dp`() {
-        val src = stripComments(readAppSource("ui/settings/DonateDialog.kt"))
-        val constants = parseDpOrIntConstants(src)
-        val lavaCard = sliceBetween(src, "private fun LavaDonateCard(", "private fun UsdtDonateColumn(")
-        val qrContainer = sliceBetween(lavaCard, "Row(", "QrCode(")
-        val sizes = extractSizeDps(qrContainer, constants)
-
-        assertTrue("Expected .size() on LavaDonateCard QR container in: $qrContainer", sizes.isNotEmpty())
-        assertTrue(
-            "LavaDonateCard QR container size must be >= 172.dp (target 180.dp), found $sizes",
-            sizes.all { it >= 172 },
         )
     }
 
@@ -638,16 +621,6 @@ class CarAuditReviewR2FixTest {
             map[m.groupValues[1]] = m.groupValues[2].toInt()
         }
         return map
-    }
-
-    private fun extractSizeDps(section: String, constants: Map<String, Int>): List<Int> {
-        val result = mutableListOf<Int>()
-        Regex("""\.size\s*\(\s*([A-Za-z0-9_]+)(?:\.dp)?\s*\)""").findAll(section).forEach { m ->
-            val token = m.groupValues[1]
-            val value = token.toIntOrNull() ?: constants[token]
-            if (value != null) result += value
-        }
-        return result
     }
 
     private fun extractEndPaddingDp(section: String): Int? =

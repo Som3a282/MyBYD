@@ -117,7 +117,7 @@ enum class VoiceLanguage(
         code = "ar",
         nativeName = "العربية",
         promptName = "Arabic",
-        offline = false,
+        offline = true,
         supertonicLang = "ar",
         done = "تم",
         failed = "لم ينجح ذلك",
@@ -164,6 +164,9 @@ enum class VoiceLanguage(
 
     companion object {
         const val PREF_KEY = "voice_language"
+
+        /** The assistant languages this app offers in its pickers. */
+        val SELECTABLE: List<VoiceLanguage> = listOf(EN, AR)
 
         fun fromCode(code: String?): VoiceLanguage =
             entries.firstOrNull { it.code == code } ?: RU

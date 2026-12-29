@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BYDMate"
+rootProject.name = "MyBYD"
 include(":app")
 include(":bydauto-stubs")

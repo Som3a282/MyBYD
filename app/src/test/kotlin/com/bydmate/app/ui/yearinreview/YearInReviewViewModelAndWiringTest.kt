@@ -154,7 +154,7 @@ class YearInReviewViewModelAndWiringTest {
         val sharePng = tmp.newFile("yir_tg_card.png").apply { writeBytes(PNG_HEADER) }
         val exporter = mockk<YearInReviewExporter>(relaxed = true) {
             every { writeShareCachePng(any(), any()) } returns sharePng
-            every { saveToDownloads(any(), any()) } returns Result.success("Download/BYDMate-BYD-Leopard-3-2026-20261210-190000.png")
+            every { saveToDownloads(any(), any()) } returns Result.success("Download/MyBYD-BYD-Leopard-3-2026-20261210-190000.png")
         }
         val settingsRepository = mockk<SettingsRepository>(relaxed = true) {
             coEvery { getTgBackupConfig() } returns TgBackupConfig("tok", 42L, "bot", "chat")
@@ -184,7 +184,7 @@ class YearInReviewViewModelAndWiringTest {
         verify(exactly = 1) {
             exporter.saveToDownloads(
                 any(),
-                match { it.startsWith("BYDMate-BYD-Leopard-3-2026-") && it.endsWith(".png") },
+                match { it.startsWith("MyBYD-BYD-Leopard-3-2026-") && it.endsWith(".png") },
             )
         }
         assertNotNull(vm.uiState.value.statusMessage)

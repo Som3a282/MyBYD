@@ -82,6 +82,7 @@ class TenX01VoiceDictionaryBenchTest {
             when (pack) {
                 VoiceLangPack.RU -> VoiceDictionary.words("какая завтра погода в городе номер ${i + 1000}", pack)
                 VoiceLangPack.ES -> VoiceDictionary.words("cual es el clima manana en ciudad numero ${i + 1000}", pack)
+                VoiceLangPack.AR -> VoiceDictionary.words("كيف الطقس غدا في المدينة رقم ${i + 1000}", pack)
                 VoiceLangPack.EN -> VoiceDictionary.words("what is the weather tomorrow in city number ${i + 1000}", pack)
             }
         }

@@ -274,7 +274,7 @@ class DumpDiagnosticsTest {
               User state[0]:
                 Is touch exploration enabled: false
                 Enabled services:{com.bydmate.app/.cluster.SteeringWheelKeyService}
-                Bound services:{Service[label=BYDMate, feedbackType[FEEDBACK_GENERIC]]}
+                Bound services:{Service[label=MyBYD, feedbackType[FEEDBACK_GENERIC]]}
                 Crashed services:{}
                 Other unrelated line
         """.trimIndent()

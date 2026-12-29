@@ -17,7 +17,7 @@ class SetupPresetCodecTest {
 
     @Suppress("LongMethod") // flat fixture table covering all 64 allowlisted setup fields
     private fun full64Values(): Map<SetupField, SetupValue> = mapOf(
-        SetupField.APP_LANGUAGE to SetupValue.Str("ru"),
+        SetupField.APP_LANGUAGE to SetupValue.Str("ar"),
         SetupField.APP_FONT_SCALE to SetupValue.FloatVal(1.15f),
         SetupField.APP_UNITS to SetupValue.Str("km"),
         SetupField.APP_PRESSURE_UNIT to SetupValue.Str("bar"),

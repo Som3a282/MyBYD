@@ -35,14 +35,12 @@ class InAppDocsAssetsTest {
     }
 
     @Test
-    fun `english changelog includes expected v4_x versions`() = runTest {
+    fun `both changelogs start at MyBYD 1_0_0 and do not carry the original app history`() = runTest {
         val repository = InAppDocsRepository(context)
-        val changelogEn = repository.loadChangelog(DocLanguage.EN)
-        val versions = changelogEn.releases.map { it.version }.toSet()
-
-        val expected = listOf("4.7.1", "4.7.0", "4.6.0", "4.5.1", "4.5.0", "4.0.0")
-        for (version in expected) {
-            assertTrue("Expected version $version in changelog_en.json", versions.contains(version))
+        for (language in listOf(DocLanguage.EN, DocLanguage.RU)) {
+            val versions = repository.loadChangelog(language).releases.map { it.version }
+            assertTrue("$language misses 1.0.0: $versions", "1.0.0" in versions)
+            assertFalse("$language still lists the original versions: $versions", "5.3.0" in versions)
         }
     }
 
@@ -126,18 +124,13 @@ class InAppDocsAssetsTest {
     }
 
     @Test
-    fun `guide assets include updated Lava_top donation link`() = runTest {
+    fun `the guide the app shows has no donation or Telegram bot instructions`() = runTest {
         val repository = InAppDocsRepository(context)
-        // Ensure both assets load cleanly as GuideDoc and verify the generated guide JSONs carry the URL.
-        assertTrue(repository.loadGuide(DocLanguage.RU).sections.isNotEmpty())
         assertTrue(repository.loadGuide(DocLanguage.EN).sections.isNotEmpty())
 
-        for (assetPath in listOf("docs/guide_ru.json", "docs/guide_en.json")) {
-            val raw = context.assets.open(assetPath).bufferedReader().use { it.readText() }
-            assertTrue(
-                "Expected $assetPath to contain https://app.lava.top/ai-handler",
-                raw.contains("https://app.lava.top/ai-handler"),
-            )
+        val raw = context.assets.open("docs/guide_en.json").bufferedReader().use { it.readText() }
+        for (gone in listOf("lava.top", "yoomoney", "BotFather", "Telegram bot", "Telegram report", "Sponsor the Project")) {
+            assertFalse("guide_en.json still mentions $gone", raw.contains(gone, ignoreCase = true))
         }
     }
 }

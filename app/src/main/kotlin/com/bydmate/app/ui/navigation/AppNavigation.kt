@@ -99,9 +99,6 @@ import com.bydmate.app.ui.dashboard.DashboardScreen
 import com.bydmate.app.ui.docs.ChangelogScreen
 import com.bydmate.app.ui.docs.DocsNavigationTarget
 import com.bydmate.app.ui.docs.UserGuideScreen
-import com.bydmate.app.ui.settings.DonateDialog
-import com.bydmate.app.ui.settings.DonateEntry
-import com.bydmate.app.ui.settings.DonationReminder
 import com.bydmate.app.ui.settings.SettingsDestination
 import com.bydmate.app.ui.settings.SettingsScreen
 import com.bydmate.app.ui.settings.SettingsSearchIndex
@@ -194,20 +191,6 @@ fun AppNavigation(
         localePrefs.setLastSeenChangelogVersion(currentAppVersion)
         showUpdateBadge = false
     }
-    // Donation prompt: from the second entry of a new version onward (the first entry is taken
-    // by the post-install reminder), at most once per version, never after opt-out. Shown
-    // before the update dialog — support first, then offer the update once it is dismissed.
-    var showDonation by remember { mutableStateOf(false) }
-    LaunchedEffect(startDestination) {
-        if (startDestination == "dashboard" &&
-            UpdateChecker.getLastSeenVersion(autoCheckContext) == currentAppVersion &&
-            DonationReminder.shouldShow(autoCheckContext, currentAppVersion)
-        ) {
-            DonationReminder.markSeen(autoCheckContext, currentAppVersion)
-            showDonation = true
-        }
-    }
-
     LaunchedEffect(Unit) {
         if (!UpdateChecker.isAutoCheckEnabled(autoCheckContext)) return@LaunchedEffect
         try {
@@ -220,7 +203,7 @@ fun AppNavigation(
             // тихо игнорируем — оффлайн, rate-limit и т.п.
         }
     }
-    if (!showDonation) autoUpdateState?.let { dialogState ->
+    autoUpdateState?.let { dialogState ->
         UpdateDialog(
             currentVersion = currentAppVersion,
             state = dialogState,
@@ -263,17 +246,6 @@ fun AppNavigation(
                 UpdateChecker.setLastSeenVersion(autoCheckContext, currentAppVersion)
                 showPostInstallReminder = false
             }
-        )
-    }
-
-    if (showDonation) {
-        DonateDialog(
-            entry = DonateEntry.AUTO,
-            onDismiss = { showDonation = false },
-            onAlreadySupported = {
-                DonationReminder.setOptedOut(autoCheckContext)
-                showDonation = false
-            },
         )
     }
 
@@ -685,13 +657,6 @@ private fun AppNavHost(
             )
         }
         composable(ROUTE_INAPP_GUIDE) {
-            var showGuideDonate by remember { mutableStateOf(false) }
-            if (showGuideDonate) {
-                DonateDialog(
-                    entry = DonateEntry.SETTINGS,
-                    onDismiss = { showGuideDonate = false },
-                )
-            }
             UserGuideScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateTarget = { target ->
@@ -710,9 +675,6 @@ private fun AppNavHost(
                                 switchTab(Screen.Settings.route)
                             }
                             navController.navigate("tariff_periods") { launchSingleTop = true }
-                        }
-                        DocsNavigationTarget.OpenDonate -> {
-                            showGuideDonate = true
                         }
                     }
                 },

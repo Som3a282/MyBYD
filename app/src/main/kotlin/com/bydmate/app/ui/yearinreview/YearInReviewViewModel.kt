@@ -373,7 +373,7 @@ private class CardRenderSession {
     }
 }
 
-private const val TELEGRAM_CAPTION = "BYDMate 2026 · bydmate.app"
+private const val TELEGRAM_CAPTION = "MyBYD 2026"
 
 private fun buildLocalizedImagePreviewCopy(context: Context): ImagePreviewCopy {
     val localized = context.appLocalizedContext()

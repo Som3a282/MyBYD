@@ -9,7 +9,7 @@ class FidCatalogTest {
     @Test fun `parses symbols and the device table, skipping the header`() {
         val catalog = FidCatalog.parse(
             """
-            BYDMate 3.15.0 (449), 2026-09-10 13:20
+            MyBYD 3.15.0 (449), 2026-09-10 13:20
             model: trinket for arm64  build: QKQ1.200816.002 release-key
             ---
             Ac.AC_TEMP_MAIN=330301480

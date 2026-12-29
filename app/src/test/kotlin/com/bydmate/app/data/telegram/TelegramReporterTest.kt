@@ -114,7 +114,7 @@ class TelegramReporterTest {
         connect()
         answer(listOf(Result.success(Unit)))
         assertEquals(TelegramReporter.SendResult.Sent, reporter.sendRuleReport("Где машина", setOf(ReportField.SOC), ""))
-        assertEquals(listOf("<b>BYDMate: Где машина</b>\n\n🔋 Заряд <b>64%</b>"), sent)
+        assertEquals(listOf("<b>MyBYD: Где машина</b>\n\n🔋 Заряд <b>64%</b>"), sent)
         coVerify(exactly = 1) { sink.sendMessage("tok", chat, any(), "HTML", false) }
         assertEquals(0, reporter.outboxSize())
     }
@@ -182,11 +182,11 @@ class TelegramReporterTest {
     }
 
     @Test fun `an outbox entry saved by 3_19_0 still goes out as Telegram HTML`() = runBlocking {
-        settings.setTgReportOutbox("""[{"id":"old1","chat":$chat,"created":$now,"text":"<b>BYDMate: A</b>\nЗаряд 64%","late":true}]""")
+        settings.setTgReportOutbox("""[{"id":"old1","chat":$chat,"created":$now,"text":"<b>MyBYD: A</b>\nЗаряд 64%","late":true}]""")
         connect()
         answer()
         reporter.drainOutbox("test")
-        assertEquals(listOf("<b>BYDMate: A</b>\nЗаряд 64%"), sent)
+        assertEquals(listOf("<b>MyBYD: A</b>\nЗаряд 64%"), sent)
         coVerify(exactly = 1) { sink.sendMessage("tok", chat, any(), "HTML", false) }
     }
 
@@ -246,7 +246,7 @@ class TelegramReporterTest {
         val report = reporter.powerOffReport()!!
         assertEquals("tok", report.token)
         assertEquals(chat, report.chatId)
-        assertEquals("<b>BYDMate: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.TIME_PLACEHOLDER}</b>\n\n🔋 Заряд <b>64%</b>", report.text)
+        assertEquals("<b>MyBYD: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.TIME_PLACEHOLDER}</b>\n\n🔋 Заряд <b>64%</b>", report.text)
         assertEquals("<i>(записано в ${TelegramReportBuilder.TIME_PLACEHOLDER})</i>", report.lateMark)
         assertFalse(report.toString().contains("tok"))
     }
@@ -279,7 +279,7 @@ class TelegramReporterTest {
         settings.setTgReportOffEnabled(true)
         connect()
         assertTrue("a fresh install has it on", "odometer" in settings.getTgReportOffFields().map { it.id })
-        val header = "<b>BYDMate: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.TIME_PLACEHOLDER}</b>"
+        val header = "<b>MyBYD: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.TIME_PLACEHOLDER}</b>"
         reporter.inputs = { ReportInputs(diParsData(soc = 64, mileage = 23_456.7), 312.0, null, null, null, null) }
         settings.setTgReportOffFields(setOf(ReportField.SOC, ReportField.fromId("odometer")!!))
         assertEquals("$header\n\n🔋 Заряд <b>64%</b>\n🧭 Пробег 23\u00A0456 км", reporter.powerOffReport()!!.text)

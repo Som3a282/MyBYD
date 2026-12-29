@@ -16,6 +16,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -25,7 +26,12 @@ class UpdateChecker @Inject constructor(
     private val appStrings: AppStrings,
 ) {
     companion object {
-        private const val GITHUB_API = "https://api.github.com/repos/AndyShaman/BYDMate/releases/latest"
+        /** This build's own repository; its APKs are signed with the key this app was installed with. */
+        private const val REPO = "Som3a282/MyBYD"
+        const val REPO_URL = "https://github.com/$REPO"
+
+        private const val GITHUB_API = "https://api.github.com/repos/$REPO/releases/latest"
+        private const val HTTP_NOT_FOUND = 404
         private const val PREFS_NAME = "update_prefs"
         private const val KEY_LAST_CHECK = "last_check"
         private const val KEY_AUTO_CHECK = "auto_check_enabled"
@@ -66,46 +72,38 @@ class UpdateChecker @Inject constructor(
 
         prefs.edit().putLong(KEY_LAST_CHECK, now).apply()
 
+        fetchLatestRelease()?.let { parseRelease(JSONObject(it), getAppVersion(context)) }
+    }
+
+    /** The answer about the newest release; null when none is published yet. */
+    private fun fetchLatestRelease(): String? {
         val request = Request.Builder()
             .url(GITHUB_API)
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "BYDMate-UpdateCheck")
+            .header("User-Agent", "MyBYD-UpdateCheck")
             .build()
-        val body = httpClient.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) {
-                throw Exception("GitHub API: HTTP ${response.code}")
+        return httpClient.newCall(request).execute().use { response ->
+            when {
+                response.code == HTTP_NOT_FOUND -> null
+                !response.isSuccessful -> throw IOException("GitHub API: HTTP ${response.code}")
+                else -> response.body?.string() ?: throw IOException("Empty answer from GitHub")
             }
-            response.body?.string() ?: throw Exception("Пустой ответ от GitHub")
         }
+    }
 
-        val json = JSONObject(body)
+    /** The release in [json] when it is newer than [currentVersion], else null. */
+    private fun parseRelease(json: JSONObject, currentVersion: String): UpdateInfo? {
         val tagName = json.optString("tag_name", "").removePrefix("v")
-        val currentVersion = getAppVersion(context)
-
-        if (tagName.isEmpty()) throw Exception("Нет tag_name в ответе GitHub")
-        if (tagName == currentVersion || !isNewer(tagName, currentVersion)) {
-            return@withContext null // genuinely up to date
-        }
+        if (tagName.isEmpty()) throw IOException("No version in the GitHub answer")
+        if (!isNewer(tagName, currentVersion)) return null
 
         val assets = json.optJSONArray("assets")
-            ?: throw Exception("Нет assets в релизе $tagName")
-        var apkUrl: String? = null
-        for (i in 0 until assets.length()) {
-            val asset = assets.getJSONObject(i)
-            val name = asset.optString("name", "")
-            if (name.endsWith(".apk")) {
-                apkUrl = asset.optString("browser_download_url")
-                break
-            }
-        }
-
-        if (apkUrl == null) throw Exception("Нет APK в релизе $tagName")
-
-        UpdateInfo(
-            version = tagName,
-            downloadUrl = apkUrl,
-            releaseNotes = json.optString("body", "")
-        )
+        val apkUrl = (0 until (assets?.length() ?: 0))
+            .mapNotNull { assets?.optJSONObject(it) }
+            .firstOrNull { it.optString("name", "").endsWith(".apk") }
+            ?.optString("browser_download_url")
+            ?: throw IOException("No APK in release $tagName")
+        return UpdateInfo(version = tagName, downloadUrl = apkUrl, releaseNotes = json.optString("body", ""))
     }
 
     /**
@@ -123,16 +121,16 @@ class UpdateChecker @Inject constructor(
         // Delete old file if exists
         val destFile = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            "BYDMate-${update.version}.apk"
+            "MyBYD-${update.version}.apk"
         )
         if (destFile.exists()) destFile.delete()
 
         val request = DownloadManager.Request(Uri.parse(update.downloadUrl))
-            .setTitle("BYDMate ${update.version}")
+            .setTitle("MyBYD ${update.version}")
             .setDescription(appStrings.get(R.string.update_download_notification_description))
             .setDestinationInExternalPublicDir(
                 Environment.DIRECTORY_DOWNLOADS,
-                "BYDMate-${update.version}.apk"
+                "MyBYD-${update.version}.apk"
             )
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
 
@@ -199,7 +197,7 @@ class UpdateChecker @Inject constructor(
     private fun installApk(context: Context, version: String) {
         val file = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            "BYDMate-$version.apk"
+            "MyBYD-$version.apk"
         )
         if (!file.exists()) return
 

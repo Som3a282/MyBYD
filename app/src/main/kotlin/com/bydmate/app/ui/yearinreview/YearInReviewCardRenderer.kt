@@ -267,7 +267,7 @@ private object CardBackdropDrawer {
         }
         val brandFm = brandPaint.fontMetrics
         val brandBaseline = iconRect.centerY() - (brandFm.ascent + brandFm.descent) / 2f
-        canvas.drawText("BYDMate", iconRect.right + 22f, brandBaseline, brandPaint)
+        canvas.drawText("MyBYD", iconRect.right + 22f, brandBaseline, brandPaint)
 
         val badgePaint = CardTextHelpers.paint(fonts.uiBold, 27f, palette.onAccent).apply {
             letterSpacing = 0.04f
@@ -367,7 +367,7 @@ private object CardBackdropDrawer {
         drawRoundedIcon(canvas, iconBmp, iconRect, 18f, palette)
 
         val titlePaint = CardTextHelpers.paint(fonts.uiBold, 38f, Color.WHITE)
-        canvas.drawText("BYDMate", iconRect.right + 22f, centerY - 4f, titlePaint)
+        canvas.drawText("MyBYD", iconRect.right + 22f, centerY - 4f, titlePaint)
 
         val sloganPaint = CardTextHelpers.paint(fonts.uiMedium, 27f, palette.muted)
         val fittedSlogan = CardTextHelpers.fitText(sloganPaint, copy.brandSlogan, maxWidth = 540f, startSize = 27f, minSize = 19f)

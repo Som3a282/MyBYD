@@ -34,7 +34,7 @@ class TelegramReportHybridTest {
     )
 
     private fun build(inputs: ReportInputs, fields: Set<ReportField>, lang: String = "ru") =
-        TelegramReportBuilder.build("BYDMate", "", fields, inputs, lang, strings(lang), now).text
+        TelegramReportBuilder.build("MyBYD", "", fields, inputs, lang, strings(lang), now).text
 
     @Test fun `a hybrid range line uses the car's battery and fuel ranges, not the estimate`() {
         val text = build(
@@ -52,7 +52,7 @@ class TelegramReportHybridTest {
         )
         assertTrue(evOnly, evOnly.contains("🔋 Запас <b>46 км</b> на батарее"))
         val none = TelegramReportBuilder.build(
-            "BYDMate", "", setOf(ReportField.RANGE),
+            "MyBYD", "", setOf(ReportField.RANGE),
             ReportInputs(hybridData.copy(fuelRangeKm = null, evRangeKm = null), 312.4, null, null, null, null, hybrid = true),
             "ru", strings("ru"), now,
         )

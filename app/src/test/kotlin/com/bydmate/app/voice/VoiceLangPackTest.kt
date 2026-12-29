@@ -6,7 +6,7 @@ import org.junit.Test
 
 class VoiceLangPackTest {
 
-    @Test fun of_resolves_ru_en_es_only_and_exposes_resources() {
+    @Test fun of_resolves_ru_en_es_ar_only_and_exposes_resources() {
         assertEquals(VoiceLangPack.RU, VoiceLangPack.of(VoiceLanguage.RU))
         assertEquals(VoiceLangPack.EN, VoiceLangPack.of(VoiceLanguage.EN))
         assertEquals(VoiceLangPack.ES, VoiceLangPack.of(VoiceLanguage.ES))
@@ -18,7 +18,7 @@ class VoiceLangPackTest {
         assertEquals("voice/es_commands.txt", VoiceLangPack.ES.resource)
 
         for (lang in VoiceLanguage.entries) {
-            if (lang != VoiceLanguage.RU && lang != VoiceLanguage.EN && lang != VoiceLanguage.ES) {
+            if (lang !in setOf(VoiceLanguage.RU, VoiceLanguage.EN, VoiceLanguage.ES, VoiceLanguage.AR)) {
                 assertNull("expected null pack for $lang", VoiceLangPack.of(lang))
             }
         }

@@ -29,7 +29,7 @@ class TelegramReportBatteryCounterTest {
         val data = diParsData(soc = 64, totalElecConsumption = totalElecConsumption)
         val inputs = ReportInputs(data, 312.4, null, null, null, null)
         return TelegramReportBuilder.build(
-            "BYDMate", "", fields, inputs, lang, ReportStrings { id, args -> lc.getString(id, *args) }, now,
+            "MyBYD", "", fields, inputs, lang, ReportStrings { id, args -> lc.getString(id, *args) }, now,
         )
     }
 

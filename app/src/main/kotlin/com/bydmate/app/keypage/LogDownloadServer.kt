@@ -40,7 +40,7 @@ enum class LogDownloadMode {
 
 /** Localized strings rendered on the [LogDownloadMode.IMAGE_PREVIEW_PAGE] HTML page. */
 data class ImagePreviewCopy(
-    val title: String = "BYDMate 2026",
+    val title: String = "MyBYD 2026",
     val saveButtonLabel: String = "Save image",
     val saveHint: String = "Tap Save image, or press and hold the card to save to Photos",
     val langTag: String = "ru",
@@ -467,7 +467,7 @@ private data class ParsedCardRoute(
 )
 
 private object ImagePreviewHandler {
-    private const val FALLBACK_PNG_FILENAME = "BYDMate-2026.png"
+    private const val FALLBACK_PNG_FILENAME = "MyBYD-2026.png"
 
     @Suppress("LongParameterList") // request routing context plus localized preview copy
     fun route(

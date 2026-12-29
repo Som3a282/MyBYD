@@ -94,12 +94,12 @@ class TelegramReportTripTempAndSentryTest {
         val offLines = mutableMapOf<String, String>()
         for (lang in allLocales) {
             val onReport = TelegramReportBuilder.build(
-                "BYDMate", "", setOf(ReportField.SOC, ReportField.SENTRY),
+                "MyBYD", "", setOf(ReportField.SOC, ReportField.SENTRY),
                 ReportInputs(data, null, null, null, null, null, sentryEnabled = true),
                 lang, strings(lang), now,
             )
             val offReport = TelegramReportBuilder.build(
-                "BYDMate", "", setOf(ReportField.SOC, ReportField.SENTRY),
+                "MyBYD", "", setOf(ReportField.SOC, ReportField.SENTRY),
                 ReportInputs(data, null, null, null, null, null, sentryEnabled = false),
                 lang, strings(lang), now,
             )
@@ -121,7 +121,7 @@ class TelegramReportTripTempAndSentryTest {
         assertEquals("🛡️ Режим охраны: выключен", offLines["ru"])
 
         val absent = TelegramReportBuilder.build(
-            "BYDMate", "", setOf(ReportField.SOC, ReportField.SENTRY),
+            "MyBYD", "", setOf(ReportField.SOC, ReportField.SENTRY),
             ReportInputs(data, null, null, null, null, null, sentryEnabled = null),
             "ru", strings("ru"), now,
         )
@@ -133,7 +133,7 @@ class TelegramReportTripTempAndSentryTest {
     fun `live trip and last trip show indented average temperature when known and omit when null`() {
         val live = LiveTrip(km = 23.4, kwh = 3.79, startedAtMs = now - 34 * 60_000L, avgTempC = -4.6)
         val liveReport = TelegramReportBuilder.build(
-            "BYDMate", "", setOf(ReportField.TRIP),
+            "MyBYD", "", setOf(ReportField.TRIP),
             ReportInputs(diParsData(), null, null, null, live, null),
             "ru", strings("ru"), now,
         )
@@ -152,7 +152,7 @@ class TelegramReportTripTempAndSentryTest {
             distanceKm = 18.0, kwhPer100km = 15.0, exteriorTemp = 8, exteriorTempEnd = 13,
         )
         val lastReport = TelegramReportBuilder.build(
-            "BYDMate", "", setOf(ReportField.TRIP),
+            "MyBYD", "", setOf(ReportField.TRIP),
             ReportInputs(diParsData(), null, null, null, null, last),
             "ru", strings("ru"), now,
         )
@@ -160,7 +160,7 @@ class TelegramReportTripTempAndSentryTest {
 
         val noTempLast = last.copy(exteriorTemp = null, exteriorTempEnd = null)
         val noTempReport = TelegramReportBuilder.build(
-            "BYDMate", "", setOf(ReportField.TRIP),
+            "MyBYD", "", setOf(ReportField.TRIP),
             ReportInputs(diParsData(), null, null, null, null, noTempLast),
             "ru", strings("ru"), now,
         )
@@ -176,7 +176,7 @@ class TelegramReportTripTempAndSentryTest {
         val c2 = c1.copy(km = 31.6, kwh = 5.1, avgTempC = null)
 
         val ru = TelegramReportBuilder.build(
-            "BYDMate", "", setOf(ReportField.TRIP1, ReportField.TRIP2),
+            "MyBYD", "", setOf(ReportField.TRIP1, ReportField.TRIP2),
             ReportInputs(diParsData(), null, null, null, null, null, trip1 = c1, trip2 = c2),
             "ru", strings("ru"), now,
         )
@@ -186,7 +186,7 @@ class TelegramReportTripTempAndSentryTest {
 
         val tempLines = allLocales.associateWith { lang ->
             TelegramReportBuilder.build(
-                "BYDMate", "", setOf(ReportField.TRIP1),
+                "MyBYD", "", setOf(ReportField.TRIP1),
                 ReportInputs(diParsData(), null, null, null, null, null, trip1 = c1),
                 lang, strings(lang), now,
             ).text.lines().last()

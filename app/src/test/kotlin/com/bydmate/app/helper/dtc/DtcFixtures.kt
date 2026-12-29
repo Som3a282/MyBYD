@@ -66,7 +66,7 @@ object DtcFixtures {
 
     /** Plain Russian labels, as the app would resolve them. */
     val labels = object : DtcLabels {
-        override val title = "BYDMate · ошибки в блоках"
+        override val title = "MyBYD · ошибки в блоках"
         override fun checked(at: String, answered: Int) =
             "Проверено $at, ответили $answered блоков"
         override val nowHeader = "Есть сейчас:"

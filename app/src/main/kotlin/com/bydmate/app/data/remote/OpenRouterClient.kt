@@ -154,8 +154,7 @@ class OpenRouterClient @Inject constructor(
         return Request.Builder()
             .url("$base/chat/completions")
             .addHeader("Authorization", "Bearer $apiKey")
-            .addHeader("HTTP-Referer", "https://github.com/AndyShaman/BYDMate")
-            .addHeader("X-Title", "BYDMate")
+            .addHeader("X-Title", "MyBYD")
             .post(payload.toString().toRequestBody(JSON_MEDIA))
             .build()
     }

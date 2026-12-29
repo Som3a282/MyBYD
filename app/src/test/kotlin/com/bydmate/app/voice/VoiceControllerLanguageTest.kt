@@ -205,7 +205,7 @@ class VoiceControllerLanguageTest {
         r.say("маршрут домой")
         awaitTrue { r.shown.get() != null }
         verify(exactly = 1) {
-            r.tts.speak("Адрес «Дом» не найден. Добавь Место «Дом» в BYDMate или сохрани точку «Дом» в навигаторе")
+            r.tts.speak("Адрес «Дом» не найден. Добавь Место «Дом» в MyBYD или сохрани точку «Дом» в навигаторе")
         }
     }
 

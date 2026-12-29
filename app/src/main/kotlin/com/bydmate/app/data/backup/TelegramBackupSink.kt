@@ -83,13 +83,19 @@ private fun isValidBotToken(token: String): Boolean =
  * Delivers backups to the user's own Telegram bot chat through the Bot API (#237).
  * The token never reaches the log: URLs are logged with the token masked. Calls are cancellable:
  * a cancelled coroutine (CoroutineWorker's 10 min limit on a slow modem) cancels the HTTP call.
+ *
+ * Telegram is removed from this build: no screen, rule or template offers it, a bot restored from an
+ * old backup is forgotten at start, and the instance the app injects is [enabled] = false, so
+ * nothing reaches the network. The code stays because the helper daemon's file for the power-off
+ * report also raises the wipers.
  */
 @Singleton
 class TelegramBackupSink internal constructor(
     httpClient: OkHttpClient,
     private val baseUrl: String,
+    private val enabled: Boolean = true,
 ) {
-    @Inject constructor(httpClient: OkHttpClient) : this(httpClient, DEFAULT_BASE_URL)
+    @Inject constructor(httpClient: OkHttpClient) : this(httpClient, DEFAULT_BASE_URL, enabled = false)
 
     companion object {
         private const val TAG = "AutoBackup"
@@ -205,6 +211,7 @@ class TelegramBackupSink internal constructor(
         body: RequestBody?,
         parse: (JSONObject) -> T,
     ): Result<T> {
+        if (!enabled) return Result.failure(TelegramSinkException(TelegramError.NO_CHAT))
         val maskedUrl = "$baseUrl/bot***/${method.substringBefore('?')}"
         if (!isValidBotToken(token)) {
             Log.w(TAG, "telegram rc=bad_token ${TelegramError.BAD_TOKEN} ($maskedUrl)")

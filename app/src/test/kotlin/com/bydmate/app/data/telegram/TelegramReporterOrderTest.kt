@@ -56,7 +56,7 @@ class TelegramReporterOrderTest {
     private val chat = 555L
 
     /** What the fresh report B looks like for the fake inputs below. */
-    private val textB = "<b>BYDMate: R</b>\n\n🔋 Заряд <b>64%</b>"
+    private val textB = "<b>MyBYD: R</b>\n\n🔋 Заряд <b>64%</b>"
 
     @Before fun setUp() {
         LocalePreferences(ctx).setLanguage("ru")

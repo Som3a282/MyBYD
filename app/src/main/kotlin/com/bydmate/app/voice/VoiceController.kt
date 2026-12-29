@@ -485,7 +485,9 @@ class VoiceController @Inject @Suppress("LongParameterList") constructor( // Hil
                             // On non-offline languages TinyASR's internal VAD filters cabin noise
                             // to empty text; only a non-empty Utterance resets their 30s silence
                             // auto-stop timer so road noise cannot hold the mic open indefinitely.
-                            if (agentIdentity().language.offline) silentMs = 0L
+                            // Arabic has an offline table but runs on TinyASR too, so it follows the same rule.
+                            val language = agentIdentity().language
+                            if (language.offline && language != VoiceLanguage.AR) silentMs = 0L
                             // The live VAD now detects speech while a routing child is in
                             // flight; clobbering Thinking here would violate the busy-drop
                             // contract (no state change while an utterance is being routed).

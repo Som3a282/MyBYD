@@ -259,7 +259,7 @@ class DiagnosticDumpWriter @Inject @Suppress("LongParameterList") constructor( /
         // Build the header. Each piece is independently caught so a single
         // failing getter doesn't drop the whole header.
         val header = buildString {
-            appendLine("=== BYDMate diagnostic dump ===")
+            appendLine("=== MyBYD diagnostic dump ===")
             try {
                 val pkg = appContext.packageName
                 val pi = appContext.packageManager.getPackageInfo(pkg, 0)

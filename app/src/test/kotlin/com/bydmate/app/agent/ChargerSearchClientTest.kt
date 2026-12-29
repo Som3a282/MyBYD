@@ -148,7 +148,7 @@ class ChargerSearchClientTest {
         server.dispatcher = overpassUserAgentDispatcher(
             """{"elements":[{"type":"node","lat":54.5,"lon":30.4,"tags":{"name":"ЭЗС Орша"}}]}""")
         assertEquals(1, client.search(54.5, 30.4, 5000).getOrThrow().size)
-        assertTrue(server.takeRequest().getHeader("User-Agent")!!.startsWith("BYDMate/"))
+        assertTrue(server.takeRequest().getHeader("User-Agent")!!.startsWith("MyBYD/"))
     }
 
     @Test fun overpass_remark_error_falls_over_to_the_second_server() = runTest {

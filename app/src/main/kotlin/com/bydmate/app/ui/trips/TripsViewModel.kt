@@ -15,6 +15,7 @@ import com.bydmate.app.data.repository.TripRepository
 import com.bydmate.app.R
 import com.bydmate.app.util.CalendarPeriods
 import com.bydmate.app.util.appLanguageTag
+import com.bydmate.app.util.appLocaleFor
 import com.bydmate.app.util.appLocalizedContext
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -430,7 +431,7 @@ class TripsViewModel @Suppress("LongParameterList") constructor(
             TripPeriod.YEAR, TripPeriod.ALL -> {
                 val monthKeyFmt = SimpleDateFormat("yyyy-MM", Locale.US)
                 val labelFmt = if (period == TripPeriod.YEAR) {
-                    SimpleDateFormat("MMM", Locale.forLanguageTag(appContext.appLanguageTag()))
+                    SimpleDateFormat("MMM", appLocaleFor(appContext.appLanguageTag()))
                 } else {
                     SimpleDateFormat("MM.yy", Locale.US)
                 }

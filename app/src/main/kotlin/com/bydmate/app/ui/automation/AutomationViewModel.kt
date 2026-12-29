@@ -1217,17 +1217,9 @@ class AutomationViewModel @Inject @Suppress("LongParameterList") constructor( //
             }
             prefs.edit()
                 .putBoolean("templates_inserted", true)
-                .putBoolean(TG_TEMPLATES_KEY, true)
                 .putBoolean(WIPER_OFF_TEMPLATE_KEY, true)
                 .apply()
             return
-        }
-        // Installs from before 3.19 got their templates already: add only the Telegram report ones,
-        // once, and only where both fit under the rule limit.
-        if (!prefs.getBoolean(TG_TEMPLATES_KEY, false)) {
-            val ids = RuleInserts.insertAllWithinLimit(ruleDao, telegramReportTemplates(lang), MAX_RULES)
-            Log.i("AutomationViewModel", "telegram report templates: added=${ids != null} (limit $MAX_RULES rules)")
-            prefs.edit().putBoolean(TG_TEMPLATES_KEY, true).apply()
         }
         // Installs from before 4.8 get the power-off wiper template once if it fits under the limit.
         if (!prefs.getBoolean(WIPER_OFF_TEMPLATE_KEY, false)) {
@@ -1250,8 +1242,6 @@ internal const val MAX_RULES = 50
 /** Actions one rule can hold: the editor stops offering «add» at this many. */
 internal const val MAX_RULE_ACTIONS = 20
 
-/** Set once the Telegram report templates were offered (3.19), on fresh and older installs alike. */
-private const val TG_TEMPLATES_KEY = "templates_tg_report_inserted"
 
 /** Set once the power-off wiper template was offered (4.8), on fresh and older installs alike. */
 private const val WIPER_OFF_TEMPLATE_KEY = "templates_wiper_off_inserted"

@@ -1,0 +1,149 @@
+utterance	expected	category	danger
+افتح شباك السواق	主驾打开100	windows	danger
+افتح نافذة السائق	主驾打开100	windows	danger
+نزل الشباك	主驾打开100	windows	danger
+افتح الشباك كله	主驾打开100	windows	danger
+افتح شباك الراكب	副驾打开100	windows	danger
+افتح النافذة الخلفية اليسرى	后左打开100	windows	danger
+افتح الشباك اللي ورا على اليمين	后右打开100	windows	danger
+اقفل شباك السواق	主驾打开0	windows	danger
+أغلق نافذة الراكب	副驾打开0	windows	danger
+ارفع الشباك	主驾打开0	windows	danger
+اقفل الشباك الخلفي الشمال	后左打开0	windows	danger
+افتح الشباك الأمامي اليمين	副驾打开100	windows	danger
+نزل الإزاز	主驾打开100	windows	danger
+افتح كل الشبابيك	车窗全开	windows	danger
+أغلق جميع النوافذ	车窗关闭	windows	danger
+اقفل الشبابيك	车窗关闭	windows	danger
+اقفل الشبابيك كلها	车窗关闭	windows	danger
+افتح النوافذ الأمامية	前排车窗全开	windows	danger
+اقفل الشبابيك اللي ورا	后排车窗关闭	windows	danger
+افتح الشباك نص	主驾半开	windows	danger
+افتح نص الشباك	主驾半开	windows	danger
+افتح شباك الراكب للنص	副驾半开	windows	danger
+افتح النافذة إلى النصف	主驾半开	windows	danger
+افتح الشبابيك نص	车窗半开	windows	danger
+افتح الشباك شوية	主驾通风	windows	danger
+افتح النافذة قليلًا	主驾通风	windows	danger
+وارب شباك الراكب	副驾通风	windows	danger
+افتح الشباك خمسين في المية	主驾半开	windows	danger
+افتح شباك السواق 30%	主驾通风	windows	danger
+افتح الشباك خمسة وعشرين بالمية	主驾通风	windows	danger
+افتح النافذة إلى مئة بالمئة	主驾打开100	windows	danger
+افتح الشباك ربع	主驾通风	windows	danger
+افتح الشباك تلات ترباع	主驾半开	windows	danger
+افتح الشبابيك ما عدا شباك السواق	副驾打开100+后左打开100+后右打开100	windows	danger
+اقفل كل الشبابيك إلا شباك الراكب	主驾打开0+后左打开0+后右打开0	windows	danger
+افتح الشباك اليمين	UNRECOGNIZED	windows	danger
+افتح الشباك الشمال	UNRECOGNIZED	windows	danger
+افتح الزجاج الأمامي	UNRECOGNIZED	windows	danger
+ما تفتحش الشباك	UNRECOGNIZED	windows	danger
+لا تفتح النافذة	UNRECOGNIZED	windows	danger
+افتح الشباك خمسة بالمية	UNRECOGNIZED	windows	danger
+الشباك مفتوح	UNRECOGNIZED	windows	danger
+افتح	UNRECOGNIZED	windows	danger
+متقفلش الشباك	UNRECOGNIZED	windows	danger
+افتح فتحة السقف	天窗打开100	sunroof	danger
+اقفل فتحة السقف	天窗打开0	sunroof	danger
+افتح السقف نص	天窗打开50	sunroof	danger
+افتح السقف شوية	天窗通风	sunroof	danger
+افتح الستارة	遮阳帘打开	sunroof	danger
+اقفل الستارة	遮阳帘关闭	sunroof	danger
+افتح ستارة السقف نص	遮阳帘打开50	sunroof	danger
+أغلق ستارة فتحة السقف	遮阳帘关闭	sunroof	danger
+وقف الستارة	遮阳帘停止	sunroof	danger
+اقفل الشبابيك وفتحة السقف	UNRECOGNIZED	sunroof	danger
+اقفل الشبابيك والسقف	车窗关闭+天窗打开0	sunroof	danger
+اقفل الشباك واقفل الستارة	主驾打开0+遮阳帘关闭	sunroof	danger
+شغل تدفئة الكرسي	主驾座椅加热1档	seats	
+شغل تدفئة كرسي السواق على 3	主驾座椅加热3档	seats	
+شغّل تدفئة مقعد الراكب	副驾座椅加热1档	seats	
+سخن الكرسي	主驾座椅加热1档	seats	
+اضبط تدفئة المقعد على المستوى الثاني	主驾座椅加热2档	seats	
+شغل تدفئة الكراسي	主驾座椅加热1档+副驾座椅加热1档	seats	
+اطفي تدفئة الكرسي	主驾座椅加热关闭	seats	
+أطفئ تدفئة مقعد الراكب	副驾座椅加热关闭	seats	
+اقفل سخان الكرسي	主驾座椅加热关闭	seats	
+شغل تهوية الكرسي	主驾座椅通风1档	seats	
+شغل تبريد كرسي الراكب على أعلى درجة	副驾座椅通风3档	seats	
+شغل تهوية المقعد على درجة اتنين	主驾座椅通风2档	seats	
+وقف تهوية الكرسي	主驾座椅通风关闭	seats	
+شغل تدفئة الكرسي الخلفي	UNRECOGNIZED	seats	
+شغل تدفئة الدركسيون	方向盘加热	steering heat	
+شغّل تدفئة المقود	方向盘加热	steering heat	
+اطفي تدفئة الدركسيون	关闭方向盘加热	steering heat	
+شغل تدفئة المرايا	后视镜加热	mirrors	
+أوقف تدفئة المرايا	关闭后视镜加热	mirrors	
+اقفل المرايا	UNRECOGNIZED	mirrors	
+شغل التكييف	自动空调	climate	
+شغّل المكيف	自动空调	climate	
+افتح التكييف	自动空调	climate	
+اقفل التكييف	关闭空调	climate	
+أطفئ المكيف	关闭空调	climate	
+خلي التكييف أوتوماتيك	自动空调+空调自动	climate	
+شغل تدوير الهواء	内循环	climate	
+اقفل تدوير الهواء	外循环	climate	
+شيل الشبورة من على الإزاز	UNRECOGNIZED	climate	
+شيل الشبورة من الإزاز	吹前挡	climate	
+شغل إزالة الضباب	吹前挡	climate	
+أوقف إزالة الضباب	关闭吹前挡	climate	
+خلي الهواء على الوجه	吹面	climate	
+وجه الهواء على الوجه والقدمين	吹面吹脚	climate	
+خلي الهوا على الرجلين	吹脚	climate	
+خلي الهوا على الإزاز	除霜	climate	
+خلي الحرارة 22	设置温度22	climate	
+اضبط درجة الحرارة على اثنين وعشرين	设置温度22	climate	
+اضبط المكيف على 21 درجة	设置温度21	climate	
+خلي التكييف على عشرين	设置温度20	climate	
+ارفع الحرارة لـ 24	设置温度24	climate	
+الحرارة 40	UNRECOGNIZED	climate	
+خلي الحرارة تمنتاشر	设置温度18	climate	
+ارفع الحرارة	TEMP:+1	climate	
+أنا بردان	TEMP:+1	climate	
+وطي الحرارة	TEMP:-1	climate	
+أنا حران	TEMP:-1	climate	
+خلي المروحة على 3	风量3	fan	
+شغل المروحة على خمسة	风量5	fan	
+خلي المروحة على أعلى سرعة	风量7	fan	
+المروحة 9	UNRECOGNIZED	fan	
+علي الصوت	VOL:+1	media	
+وطي الصوت	VOL:-1	media	
+اكتم الصوت	VOL:mute	media	
+رجع الصوت	VOL:unmute	media	
+خلي الصوت على 10	VOL:10	media	
+اقفل العربية	车门上锁	locks	
+أغلق الأبواب	车门上锁	locks	
+افتح قفل الأبواب	车门解锁	locks	
+افتح العربية	车门解锁	locks	
+افتح الباب	UNRECOGNIZED	locks	
+اقفل الباب	UNRECOGNIZED	locks	
+افتح الشنطة	开后备箱	misc	
+اقفل الشنطة	关后备箱	misc	
+افتح صندوق الأمتعة	开后备箱	misc	
+افتح الشنطة الأمامية	前备箱打开	misc	
+شغل الإضاءة المحيطة	氛围灯打开	misc	
+نور النور الداخلي	打开车内灯	misc	
+اطفي النور الداخلي	关闭车内灯	misc	
+شغل الـ HUD	UNRECOGNIZED	misc	
+شغل HUD	打开抬头显示	misc	
+شغل الوضع الرياضي	运动模式	misc	
+حول للوضع الاقتصادي	ECO模式	misc	
+وضع الثلج	雪地模式	misc	
+وديني البيت	NAVIGATE:home	misc	
+خدني على الشغل	NAVIGATE:work	misc	
+افتح الخرائط	OPEN_NAVIGATOR	misc	
+كم نسبة شحن البطارية؟	ASK:soc	misc	
+الشحن كام	ASK:soc	misc	
+كم المدى المتبقي	ASK:range	misc	
+فاضل كام كيلو	ASK:range	misc	
+كم درجة الحرارة الخارجية؟	ASK:outside_temp	misc	
+الحرارة كام بره	ASK:outside_temp	misc	
+كام الحرارة جوه	ASK:cabin_temp	misc	
+التكييف على كام	ASK:ac_temp	misc	
+من فضلك افتح الشباك	主驾打开100	misc	
+لو سمحت ممكن تقفل الشباك	UNRECOGNIZED	misc	
+شغل التكييف وبعدين اقفل الشبابيك	自动空调+车窗关闭	misc	
+شغل التكييف واقفل الشباك	自动空调+主驾打开0	misc	
+شغل التكييف والنور	UNRECOGNIZED	misc	
+اقفل الشباك والوضع الرياضي	UNRECOGNIZED	misc	
+السلام عليكم	UNRECOGNIZED	misc	

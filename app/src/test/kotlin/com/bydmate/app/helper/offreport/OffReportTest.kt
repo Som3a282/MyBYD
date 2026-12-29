@@ -314,7 +314,7 @@ class OffReportTest {
 
     @Test fun `a pending file written by 3_19_0 is still delivered, its HTML text as it was`() {
         val offAt = wall - 60_000L
-        val text = "<b>BYDMate: машина выключена в 18:54</b>\nЗаряд 64%\n<a href=\"https://x/?a=1&amp;b=2\">Открыть на карте</a>"
+        val text = "<b>MyBYD: машина выключена в 18:54</b>\nЗаряд 64%\n<a href=\"https://x/?a=1&amp;b=2\">Открыть на карте</a>"
         val bytes = java.io.ByteArrayOutputStream().also { out ->
             java.io.DataOutputStream(out).use {
                 it.writeInt(1)

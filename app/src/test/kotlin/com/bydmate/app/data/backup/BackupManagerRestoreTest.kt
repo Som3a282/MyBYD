@@ -103,7 +103,7 @@ class BackupManagerRestoreTest {
         }
         val (zip, _) = backupZip(dbBytes = foreign.readBytes())
 
-        assertRefusedAndUntouched(zip, "Файл базы данных в бэкапе не является базой BYDMate", live)
+        assertRefusedAndUntouched(zip, "Файл базы данных в бэкапе не является базой MyBYD", live)
     }
 
     @Test

@@ -30,7 +30,7 @@ class DtcTelegramTextTest {
 
     @Test fun `the message lists the current code first and the old ones after`() {
         val lines = text(preClear).lines()
-        assertEquals("BYDMate · ошибки в блоках", lines[0])
+        assertEquals("MyBYD · ошибки в блоках", lines[0])
         assertEquals("Проверено 28.10 16:34, ответили 14 блоков", lines[1])
         val now = lines.indexOf("Есть сейчас:")
         val old = lines.indexOf("Старые:")

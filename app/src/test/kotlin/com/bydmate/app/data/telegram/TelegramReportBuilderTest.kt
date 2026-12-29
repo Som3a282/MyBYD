@@ -92,7 +92,7 @@ class TelegramReportBuilderTest {
         val report = build(inputs = inputs(data = fullData.copy(totalElecConsumption = 12_345.6), live = LiveTrip(23.4, 3.79, now - 34 * 60_000L), trip1 = counter1, trip2 = counter2, tariff = 0.30, currency = "BYN", sentryEnabled = true))
         assertEquals(
             listOf(
-                "<b>BYDMate: Где машина</b>",
+                "<b>MyBYD: Где машина</b>",
                 "",
                 "🔋 Заряд <b>64%</b>, запас <b>312 км</b>",
                 "🧭 Пробег 23\u00A0456 км",
@@ -162,7 +162,7 @@ class TelegramReportBuilderTest {
     @Test fun `an item the car does not report is left out, never faked, and no block is left empty`() {
         val data = diParsData(soc = 51)
         val report = build(inputs = inputs(data = data, rangeKm = null, location = null))
-        assertEquals(listOf("<b>BYDMate: Где машина</b>", "", "🔋 Заряд <b>51%</b>"), report.text.lines())
+        assertEquals(listOf("<b>MyBYD: Где машина</b>", "", "🔋 Заряд <b>51%</b>"), report.text.lines())
         assertEquals(listOf(ReportField.SOC), report.taken)
         assertEquals(
             listOf(
@@ -190,16 +190,16 @@ class TelegramReportBuilderTest {
         }
         val text = build(fields = setOf(ReportField.OPENINGS, ReportField.LOCATION)).text
         assertEquals(
-            listOf("<b>BYDMate: Где машина</b>", "", "⚠️ <b>Открыто: окно водителя</b>", ""),
+            listOf("<b>MyBYD: Где машина</b>", "", "⚠️ <b>Открыто: окно водителя</b>", ""),
             text.lines().dropLast(1),
         )
-        assertEquals(listOf("<b>BYDMate: Где машина</b>"), build(fields = emptySet()).text.lines())
+        assertEquals(listOf("<b>MyBYD: Где машина</b>"), build(fields = emptySet()).text.lines())
     }
 
     @Test fun `only the checked items go in, and all closed sits with the car`() {
         val closed = fullData.copy(windowFL = 0)
         val report = build(fields = setOf(ReportField.OPENINGS, ReportField.RANGE), inputs = inputs(data = closed))
-        assertEquals(listOf("<b>BYDMate: Где машина</b>", "", "🔋 Запас <b>312 км</b>", "🔒 Всё закрыто"), report.text.lines())
+        assertEquals(listOf("<b>MyBYD: Где машина</b>", "", "🔋 Запас <b>312 км</b>", "🔒 Всё закрыто"), report.text.lines())
     }
 
     @Test fun `a trunk mid-motion counts as open, not closed`() {
@@ -250,7 +250,7 @@ class TelegramReportBuilderTest {
         )
         assertEquals(
             listOf(
-                "<b>BYDMate: A &amp; &lt;b&gt;B&lt;/b&gt;</b>",
+                "<b>MyBYD: A &amp; &lt;b&gt;B&lt;/b&gt;</b>",
                 "",
                 "ключ у Лены &lt;3 &amp; &gt;_&lt;",
                 "",
@@ -307,7 +307,7 @@ class TelegramReportBuilderTest {
         assertWellFormed(withMap)
 
         val noMap = TelegramReportBuilder.withLateMark(build(fields = setOf(ReportField.SOC)).text, mark)
-        assertEquals(listOf("<b>BYDMate: Где машина</b>", "", "🔋 Заряд <b>64%</b>", "", mark), noMap.lines())
+        assertEquals(listOf("<b>MyBYD: Где машина</b>", "", "🔋 Заряд <b>64%</b>", "", mark), noMap.lines())
     }
 
     @Test fun `own text that looks like a map line never moves the late mark`() {
@@ -359,7 +359,7 @@ class TelegramReportBuilderTest {
         val sentinel = ParamDecoder.decodeScaled(SentinelDecoder.FEATURE_LINK_ERROR, 0.1)
         for (km in listOf(null, sentinel, 0.0, 0.4, -12.0)) {
             val report = build(fields = setOf(ReportField.SOC, odometer), inputs = inputs(data = fullData.copy(mileage = km)))
-            assertEquals("$km", listOf("<b>BYDMate: Где машина</b>", "", "🔋 Заряд <b>64%</b>"), report.text.lines())
+            assertEquals("$km", listOf("<b>MyBYD: Где машина</b>", "", "🔋 Заряд <b>64%</b>"), report.text.lines())
             assertEquals("$km", listOf(odometer), report.skipped)
         }
     }
@@ -408,7 +408,7 @@ class TelegramReportBuilderTest {
         val report = build(fields = setOf(ReportField.TRIP2), inputs = inputs(trip2 = counter2))
         assertEquals(
             listOf(
-                "<b>BYDMate: Где машина</b>",
+                "<b>MyBYD: Где машина</b>",
                 "",
                 "🔁 <b>TRIP 2</b> с ${dayOf(counter2.resetTs)}",
                 "${em}31,6 км за 47 мин",
@@ -433,7 +433,7 @@ class TelegramReportBuilderTest {
         )
         for (c in cases) {
             val report = build(fields = setOf(ReportField.SOC, ReportField.TRIP1, ReportField.TRIP2), inputs = inputs(trip1 = c))
-            assertEquals("$c", listOf("<b>BYDMate: Где машина</b>", "", "🔋 Заряд <b>64%</b>"), report.text.lines())
+            assertEquals("$c", listOf("<b>MyBYD: Где машина</b>", "", "🔋 Заряд <b>64%</b>"), report.text.lines())
             assertEquals("$c", listOf(ReportField.TRIP1, ReportField.TRIP2), report.skipped)
         }
     }
@@ -474,14 +474,14 @@ class TelegramReportBuilderTest {
 
     @Test fun `power-off header carries the date and the time placeholder`() {
         val header = TelegramReportBuilder.powerOffHeader(strings("ru"), now)
-        assertEquals("BYDMate: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.TIME_PLACEHOLDER}", header)
+        assertEquals("MyBYD: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.TIME_PLACEHOLDER}", header)
     }
 
     @Test fun `power-off header filled by the daemon reads date and time`() {
         val header = TelegramReportBuilder.powerOffHeader(strings("ru"), now)
         val text = build(fields = setOf(ReportField.SOC), header = header).text
         val filled = TelegramReportBuilder.fillTime(text, now)
-        assertTrue(filled, filled.startsWith("<b>BYDMate: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.formatTime(now)}</b>"))
+        assertTrue(filled, filled.startsWith("<b>MyBYD: машина выключена ${dayOf(now)} в ${TelegramReportBuilder.formatTime(now)}</b>"))
         assertFalse(filled.contains(TelegramReportBuilder.TIME_PLACEHOLDER))
     }
 
@@ -493,7 +493,7 @@ class TelegramReportBuilderTest {
             assertFalse("$lang: $header", header.contains("%"))
         }
         assertEquals(
-            "BYDMate: car turned off on ${dayOf(now)} at ${TelegramReportBuilder.TIME_PLACEHOLDER}",
+            "MyBYD: car turned off on ${dayOf(now)} at ${TelegramReportBuilder.TIME_PLACEHOLDER}",
             TelegramReportBuilder.powerOffHeader(strings("en"), now),
         )
     }
@@ -524,7 +524,7 @@ class TelegramReportBuilderTest {
         )
         assertEquals(
             listOf(
-                "<b>BYDMate: Где машина</b>",
+                "<b>MyBYD: Где машина</b>",
                 "",
                 "🚗 <b>Поездка</b>",
                 "${em}23 км за 34 мин",
@@ -547,7 +547,7 @@ class TelegramReportBuilderTest {
             inputs = inputs(live = LiveTrip(23.4, 3.79, liveStart), tariff = 0.30, currency = "BYN"),
         )
         assertEquals(
-            listOf("<b>BYDMate: Где машина</b>", "", "🚗 <b>Поездка</b>", "${em}Энергия 3,8 кВт·ч"),
+            listOf("<b>MyBYD: Где машина</b>", "", "🚗 <b>Поездка</b>", "${em}Энергия 3,8 кВт·ч"),
             report.text.lines(),
         )
     }
@@ -576,7 +576,7 @@ class TelegramReportBuilderTest {
         val stamp = TelegramReportBuilder.formatDateTime(start).split(' ')
         assertEquals(
             listOf(
-                "<b>BYDMate: Где машина</b>",
+                "<b>MyBYD: Где машина</b>",
                 "",
                 "🚗 <b>Последняя поездка</b> ${stamp[0]} в ${stamp[1]}",
                 "${em}Время с ${hhmm(start)} до ${hhmm(end)}",
@@ -657,7 +657,7 @@ class TelegramReportBuilderTest {
             assertFalse(report.text, report.text.contains("Энергия") && ReportField.TRIP_KWH in dropped)
         }
         val none = build(fields = fields, inputs = inputs(live = null, last = null))
-        assertEquals(listOf("<b>BYDMate: Где машина</b>"), none.text.lines())
+        assertEquals(listOf("<b>MyBYD: Где машина</b>"), none.text.lines())
         assertEquals(tripFields, none.skipped)
     }
 }

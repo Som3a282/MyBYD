@@ -126,8 +126,8 @@ class SettingsSearchIndexTest {
         listOf("сплит", "разделен").forEach {
             assertMatchesDestination(it, SettingsSection.SCREENS_WIDGET, "split")
         }
-        listOf("telegram", "телеграм").forEach {
-            assertMatchesDestination(it, SettingsSection.DATA_SERVICES, "telegram")
+        listOf("telegram", "телеграм", "donate").forEach {
+            assertEquals("$it is removed from this build", emptyList<SettingsSearchEntry>(), SettingsSearchIndex.search(it))
         }
         assertMatchesDestination("abrp", SettingsSection.DATA_SERVICES, "abrp")
         listOf("вебхук", "webhook").forEach {

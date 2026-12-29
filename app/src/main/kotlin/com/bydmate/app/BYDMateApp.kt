@@ -8,6 +8,8 @@ import android.content.res.Configuration as AndroidConfiguration
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import com.bydmate.app.util.appLocaleTag
+import com.bydmate.app.voice.seedVoiceLanguage
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -39,7 +41,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.osmdroid.config.Configuration as OsmdroidConfig
 import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
 import org.osmdroid.util.MapTileIndex
@@ -104,8 +105,8 @@ class BYDMateApp : Application(), Configuration.Provider {
             // v2.8.1: clear stale "DIPLUS" data_source value from pre-native-stack
             // builds. One-shot, gated by its own flag.
             settingsRepository.migrateDataSourceIfNeeded()
-            // 3.19.1: the odometer joins a power-off report choice saved before it existed. One-shot.
-            settingsRepository.addTgReportOdometerOnce()
+            // Telegram is removed from this build: forget a bot that came with a restored backup.
+            if (settingsRepository.getTgBackupToken().isNotEmpty()) settingsRepository.clearTgBackup()
 
             if (!settingsRepository.isInsightCacheV2MigrationDone()) {
                 insightsManager.get().migrateLegacyCache()
@@ -178,22 +179,13 @@ class BYDMateApp : Application(), Configuration.Provider {
     }
 
     private fun bootstrapLocale() {
-        // Already decided on a previous launch: AppCompat autoStoreLocales handles
-        // applying the saved locale before this point, nothing to do.
-        if (localePreferences.getLanguage() != null) return
-
-        val setupCompleted = if (localePreferences.isSetupCompletedMirror()) {
-            true
-        } else {
-            // First v2.8.0 launch - older versions didn't write the mirror flag.
-            // Single Room read, gated to one-time, far below the ANR threshold.
-            runBlocking { settingsRepository.isSetupCompleted() }
+        val stored = localePreferences.getLanguage()
+        val lang = decideLanguage(stored)
+        if (lang != stored) {
+            localePreferences.setLanguage(lang)
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(appLocaleTag(lang)))
         }
-
-        val lang = decideLanguage(setupCompleted)
-        localePreferences.setLanguage(lang)
-        if (setupCompleted) localePreferences.markSetupCompletedMirror()
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
+        seedVoiceLanguage(getSharedPreferences("voice", MODE_PRIVATE), lang)
     }
 
     private fun initOsmdroid() {

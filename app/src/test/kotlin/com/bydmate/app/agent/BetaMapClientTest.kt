@@ -173,7 +173,7 @@ class BetaMapClientTest {
         assertEquals("/map", request.path)
         assertFalse(request.path!!.startsWith("/api/"))
         assertEquals("1", request.getHeader("RSC"))
-        assertTrue(request.getHeader("User-Agent")!!.startsWith("BYDMate/"))
+        assertTrue(request.getHeader("User-Agent")!!.startsWith("MyBYD/"))
     }
 
     @Test fun server_error_is_a_failure() = runTest {

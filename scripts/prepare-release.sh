@@ -17,7 +17,7 @@ CL="$ROOT/CHANGELOG.md"
 CL_EN="$ROOT/CHANGELOG.en.md"
 GRADLE_FILE="$ROOT/app/build.gradle.kts"
 DATE="$(date +%Y-%m-%d)"
-URL="https://github.com/AndyShaman/BYDMate"
+URL="https://github.com/Som3a282/MyBYD"
 
 # --- guard: both changelogs must exist ---
 if [ ! -f "$CL" ]; then
@@ -167,7 +167,7 @@ awk -v ver="$VER" '
 ' "$CL"
 
 # --- APK SHA-256 for the release notes (AC-12) ---
-APK="$ROOT/app/build/outputs/apk/release/BYDMate-v$VER.apk"
+APK="$ROOT/app/build/outputs/apk/release/MyBYD-v$VER.apk"
 if [ -f "$APK" ]; then
   echo ""
   echo "SHA-256: $(shasum -a 256 "$APK" | cut -d' ' -f1)"

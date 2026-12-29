@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BYDMate</string>
+    <string name="app_name">MyBYD</string>
     <string name="settings_language_title">Idioma</string>
     <string name="settings_font_scale_title">Tamaño del texto</string>
     <string name="settings_font_scale_desc">Se aplica a las pantallas de la app y a las ventanas del asistente de voz. El widget y el cuadro de instrumentos no cambian.</string>
@@ -86,7 +86,7 @@
     <string name="settings_adb_restore_title">Restaurar ADB tras reiniciar</string>
     <string name="settings_adb_restore_desc">Solo para firmwares donde ADB se apaga tras cada reinicio (compilaciones 2606 y posteriores). Si el control del coche funciona tras reiniciar, déjalo desactivado.</string>
     <string name="settings_adb_restore_help_title">Cómo funciona la restauración de ADB</string>
-    <string name="settings_adb_restore_help_body">En firmwares DiLink recientes (desde verano de 2026) el puerto ADB se cierra en cada reinicio y BYDMate pierde acceso al control del coche.\n\nLa app puede reactivar ADB mediante la depuración inalámbrica de Android:\n\n1. El Wi-Fi del coche debe estar encendido y conectado a una red.\n\n2. Tras una parada larga Android muestra “¿Permitir depuración inalámbrica en esta red?”. Marca “Permitir siempre en esta red” y pulsa PERMITIR: el control vuelve en 10–30 segundos.\n\n3. Una vez, mientras ADB aún funcione, la app se concede el permiso del sistema necesario. Si aparece “Necesita activación”, conecta ADB como siempre y reinicia la app.\n\nSi ADB ya funciona tras reiniciar en tu firmware, no hace falta activarlo.</string>
+    <string name="settings_adb_restore_help_body">En firmwares DiLink recientes (desde verano de 2026) el puerto ADB se cierra en cada reinicio y MyBYD pierde acceso al control del coche.\n\nLa app puede reactivar ADB mediante la depuración inalámbrica de Android:\n\n1. El Wi-Fi del coche debe estar encendido y conectado a una red.\n\n2. Tras una parada larga Android muestra “¿Permitir depuración inalámbrica en esta red?”. Marca “Permitir siempre en esta red” y pulsa PERMITIR: el control vuelve en 10–30 segundos.\n\n3. Una vez, mientras ADB aún funcione, la app se concede el permiso del sistema necesario. Si aparece “Necesita activación”, conecta ADB como siempre y reinicia la app.\n\nSi ADB ya funciona tras reiniciar en tu firmware, no hace falta activarlo.</string>
     <string name="settings_adb_restore_status_not_needed">No es necesario: ADB ya funciona</string>
     <string name="settings_adb_restore_status_needs_activation">Necesita activación: conecta ADB una vez y reinicia la app</string>
     <string name="settings_adb_restore_status_waiting_wifi">Esperando Wi-Fi</string>
@@ -99,7 +99,7 @@
     <string name="settings_cloud_wifi_title">Nube BYD por Wi-Fi</string>
     <string name="settings_cloud_wifi_desc">La app móvil de BYD ve el coche mientras está en Wi-Fi. Los coches en los nuevos servidores de BYD necesitan una VPN china.</string>
     <string name="settings_cloud_wifi_help_title">Cómo funciona la nube BYD por Wi-Fi</string>
-    <string name="settings_cloud_wifi_help_body">Sin enlace a la nube BYD no hay actualizaciones OTA, llave NFC ni control desde la app móvil.\n\nCon este ajuste BYDMate conecta el coche a la nube por Wi-Fi.\n\nCondiciones:\n\n1. Los coches en los nuevos servidores de BYD necesitan VPN china.\n\n2. Si el coche ya tiene datos móviles propios, nada cambia.\n\nAl desactivar el ajuste, la app restaura la configuración de conexión previa del coche.</string>
+    <string name="settings_cloud_wifi_help_body">Sin enlace a la nube BYD no hay actualizaciones OTA, llave NFC ni control desde la app móvil.\n\nCon este ajuste MyBYD conecta el coche a la nube por Wi-Fi.\n\nCondiciones:\n\n1. Los coches en los nuevos servidores de BYD necesitan VPN china.\n\n2. Si el coche ya tiene datos móviles propios, nada cambia.\n\nAl desactivar el ajuste, la app restaura la configuración de conexión previa del coche.</string>
     <string name="settings_cloud_wifi_status_connected">Conectado a la nube BYD</string>
     <string name="settings_cloud_wifi_status_own_cellular">El coche tiene datos propios, la nube funciona igual</string>
     <string name="settings_cloud_wifi_status_waiting">Esperando Wi-Fi con internet</string>
@@ -119,14 +119,14 @@
     <string name="adb_verdict_link_more">Detalles</string>
     <string name="adb_dialog_not_enabled_title">ADB está desactivado</string>
     <string name="adb_dialog_not_enabled_body">Sin ADB no funcionan los datos en vivo, control del coche, pantalla dividida, cuadro ni botón del volante. El historial de viajes sí está disponible.</string>
-    <string name="adb_enable_step_1">1. Activa ADB siguiendo la guía: BYDMate en GitHub, sección “Enable ADB”</string>
-    <string name="adb_enable_step_2">2. Vuelve a BYDMate y pulsa “Comprobar”</string>
+    <string name="adb_enable_step_1">1. Activa ADB siguiendo la guía: MyBYD en GitHub, sección “Enable ADB”</string>
+    <string name="adb_enable_step_2">2. Vuelve a MyBYD y pulsa “Comprobar”</string>
     <string name="adb_dialog_off_after_reboot_title">ADB se desactivó tras reiniciar</string>
-    <string name="adb_dialog_off_after_reboot_body">En este firmware ADB se apaga en cada reinicio. BYDMate puede reactivarlo solo si hay Wi-Fi.</string>
+    <string name="adb_dialog_off_after_reboot_body">En este firmware ADB se apaga en cada reinicio. MyBYD puede reactivarlo solo si hay Wi-Fi.</string>
     <string name="adb_dialog_off_after_reboot_body_unsupported">En este firmware ADB se apaga en cada reinicio. Actívalo siguiendo la guía en GitHub, sección “Enable ADB”.</string>
     <string name="adb_dialog_no_access_title">Sin acceso ADB</string>
     <string name="adb_dialog_no_access_body">Confirma el aviso en pantalla o reconecta ADB, luego pulsa “Comprobar”.</string>
-    <string name="adb_dialog_helper_down_title">El asistente de BYDMate no inició</string>
+    <string name="adb_dialog_helper_down_title">El asistente de MyBYD no inició</string>
     <string name="adb_dialog_helper_down_body">ADB funciona, pero el asistente no responde. Activa la grabación de logs (Ajustes, “Datos y servicios”, “Grabar logs”), espera un minuto, deténla y envía el archivo al desarrollador.</string>
     <string name="adb_dialog_close">Cerrar</string>
     <string name="adb_dialog_check">Comprobar</string>
@@ -237,7 +237,7 @@
     <string name="settings_model_picker_loading">Cargando modelos...</string>
     <string name="settings_widget_section_header">Widget flotante</string>
     <string name="settings_widget_show_soc_label">Mostrar widget de SOC</string>
-    <string name="settings_widget_hints">- Pulsación larga en el widget: ocultar hasta abrir BYDMate.\n- Arrastrar a la papelera inferior: desactivar por completo.\n- Toque normal: abrir BYDMate.</string>
+    <string name="settings_widget_hints">- Pulsación larga en el widget: ocultar hasta abrir MyBYD.\n- Arrastrar a la papelera inferior: desactivar por completo.\n- Toque normal: abrir MyBYD.</string>
     <string name="settings_widget_hide_youtube_label">Ocultar sobre YouTube</string>
     <string name="settings_widget_hide_youtube_description">El widget se oculta mientras YouTube está en pantalla</string>
     <string name="settings_widget_home_only_label">Mostrar solo en pantalla de inicio</string>
@@ -263,9 +263,9 @@
     <string name="orb_agent">Asistente:</string>
     <string name="settings_voice_native_assistant_header">Asistente de voz nativo de BYD</string>
     <string name="settings_voice_disable_native_label">Desactivar asistente de voz integrado</string>
-    <string name="settings_voice_disable_native_description">Oculta el asistente nativo de BYD para que no interrumpa. La app Shortcuts (comandos rápidos) desaparece con él, es parte del asistente. Reversible: desactiva el interruptor y reinicia la pantalla, ambos vuelven. Antes de desinstalar BYDMate, desactiva este interruptor o el asistente integrado seguirá apagado.</string>
+    <string name="settings_voice_disable_native_description">Oculta el asistente nativo de BYD para que no interrumpa. La app Shortcuts (comandos rápidos) desaparece con él, es parte del asistente. Reversible: desactiva el interruptor y reinicia la pantalla, ambos vuelven. Antes de desinstalar MyBYD, desactiva este interruptor o el asistente integrado seguirá apagado.</string>
     <string name="settings_voice_disable_native_confirm_title">¿Desactivar el asistente integrado?</string>
-    <string name="settings_voice_disable_native_confirm_body">Se desactivará el asistente integrado de BYD en el sistema del coche. La app Shortcuts (comandos rápidos) desaparece con él. Antes de desinstalar BYDMate, desactiva este interruptor o el asistente integrado seguirá apagado. Si ya desinstalaste la app: instala BYDMate de nuevo, desactiva el interruptor y reinicia la pantalla.</string>
+    <string name="settings_voice_disable_native_confirm_body">Se desactivará el asistente integrado de BYD en el sistema del coche. La app Shortcuts (comandos rápidos) desaparece con él. Antes de desinstalar MyBYD, desactiva este interruptor o el asistente integrado seguirá apagado. Si ya desinstalaste la app: instala MyBYD de nuevo, desactiva el interruptor y reinicia la pantalla.</string>
     <string name="settings_voice_disable_native_confirm_button">Desactivar</string>
     <string name="settings_voice_native_assistant_reboot_note">Surte efecto tras reiniciar la unidad principal.</string>
     <string name="settings_widget_theme_label">Tema del widget</string>
@@ -275,11 +275,11 @@
     <string name="settings_widget_scale_label">Tamaño</string>
     <string name="settings_widget_tap_section_header">Toque en widget</string>
     <string name="settings_widget_left_tap_zoning_label">División por zonas</string>
-    <string name="settings_widget_left_tap_zoning_description">1/3 izquierdo abre la app elegida; el resto abre BYDMate.</string>
+    <string name="settings_widget_left_tap_zoning_description">1/3 izquierdo abre la app elegida; el resto abre MyBYD.</string>
     <string name="settings_widget_left_tap_label">App para toque izquierdo</string>
     <string name="settings_widget_left_tap_description">Por defecto Yandex Navigator; si no está instalado, se abre otra app de navegación instalada.</string>
     <string name="settings_widget_buttons_label">Botones del widget</string>
-    <string name="settings_widget_buttons_description">Un toque despliega 4 botones, doble toque abre BYDMate. Cada botón ejecuta una regla con disparador “Pulsación de botón”.</string>
+    <string name="settings_widget_buttons_description">Un toque despliega 4 botones, doble toque abre MyBYD. Cada botón ejecuta una regla con disparador “Pulsación de botón”.</string>
     <string name="settings_app_units_header">Unidades y moneda</string>
     <string name="settings_app_distance_label">Distancia</string>
     <string name="settings_app_pressure_unit_label">Presión de neumáticos</string>
@@ -291,7 +291,7 @@
     <string name="settings_log_recording_start_button">Grabar logs</string>
     <string name="settings_log_recording_stop_button">Detener grabación</string>
     <string name="settings_about_header">Acerca de</string>
-    <string name="settings_copyright">© 2026 AndyShaman</string>
+    <string name="settings_copyright">MyBYD is unofficial and not made by BYD. Based on BYDMate © 2026 AndyShaman · GPL-3.0</string>
     <string name="settings_weather_attribution">Datos meteorológicos por Open-Meteo.com</string>
     <string name="settings_autostart_recorded">Inicio automático: %1$s</string>
     <string name="settings_autostart_not_recorded">Inicio automático: no registrado</string>
@@ -457,7 +457,7 @@
     <string name="automation_trigger_night">Noche</string>
     <string name="automation_trigger_dawn">Amanecer</string>
     <string name="automation_trigger_dusk">Atardecer</string>
-    <string name="automation_trigger_service_start">Inicio de BYDMate</string>
+    <string name="automation_trigger_service_start">Inicio de MyBYD</string>
     <string name="automation_trigger_internet">Internet disponible</string>
     <string name="automation_add_condition_button">+ Añadir condición</string>
     <string name="automation_trigger_type_param">Parámetro</string>
@@ -465,7 +465,7 @@
     <string name="automation_trigger_type_place_empty_hint">Añade primero un lugar con el botón Lugares arriba</string>
     <string name="automation_trigger_type_time_of_day">Momento del día</string>
     <string name="automation_trigger_type_schedule">Hora / horario</string>
-    <string name="automation_trigger_type_service_start">Inicio de BYDMate</string>
+    <string name="automation_trigger_type_service_start">Inicio de MyBYD</string>
     <string name="automation_trigger_type_internet">Internet disponible</string>
     <string name="automation_trigger_type_button_press">Pulsación de botón</string>
     <string name="automation_trigger_button_label">Botón %1$d</string>
@@ -475,7 +475,7 @@
     <string name="automation_trigger_steering_key_single">pulsación simple</string>
     <string name="automation_trigger_steering_key_double">doble pulsación</string>
     <string name="automation_steering_key_occupied_projection">Esta tecla activa la navegación en el cuadro. Libérala en Ajustes → Pantalla o elige otra.</string>
-    <string name="automation_steering_key_occupied_voice">Esta tecla llama al asistente de voz de BYDMate. Cámbiala en Ajustes → Asistente o elige otra.</string>
+    <string name="automation_steering_key_occupied_voice">Esta tecla llama al asistente de voz de MyBYD. Cámbiala en Ajustes → Asistente o elige otra.</string>
     <string name="automation_steering_key_occupied_knob">La pulsación de la rueda está asignada a reproducir/pausar. Desactívalo en Ajustes → Pantalla o elige otra.</string>
     <string name="automation_steering_key_occupied_split">Esta tecla alterna la pantalla dividida. Libérala en Ajustes → Pantalla dividida o elige otra.</string>
     <string name="automation_trigger_type_voice">Voz</string>
@@ -553,7 +553,7 @@
     <string name="automation_speak_text_label">Texto a decir</string>
     <string name="automation_agent_prompt_label">Instrucción para el asistente de voz</string>
     <string name="automation_overlay_permission_title">Permiso requerido</string>
-    <string name="automation_overlay_permission_text">Las notificaciones sonoras se muestran sobre otras apps. Abre ajustes del sistema y activa \"Mostrar sobre otras apps\" para BYDMate.</string>
+    <string name="automation_overlay_permission_text">Las notificaciones sonoras se muestran sobre otras apps. Abre ajustes del sistema y activa \"Mostrar sobre otras apps\" para MyBYD.</string>
     <string name="automation_overlay_open_settings">Abrir ajustes</string>
     <string name="automation_overlay_later">Más tarde</string>
     <string name="automation_tap_to_configure">Toca para configurar...</string>
@@ -603,9 +603,9 @@
     <string name="welcome_tariff_home_label">Carga AC en casa (%1$s/kWh)</string>
     <string name="welcome_tariff_dc_label">Carga rápida DC (%1$s/kWh)</string>
     <string name="welcome_autostart_step_title">Inicio automático en DiLink</string>
-    <string name="welcome_autostart_step_description">Para que BYDMate se inicie automáticamente al encender la pantalla:</string>
+    <string name="welcome_autostart_step_description">Para que MyBYD se inicie automáticamente al encender la pantalla:</string>
     <string name="welcome_autostart_instruction_1">1. Pulsa el botón de la derecha</string>
-    <string name="welcome_autostart_instruction_2">2. Busca BYDMate en la lista</string>
+    <string name="welcome_autostart_instruction_2">2. Busca MyBYD en la lista</string>
     <string name="welcome_autostart_instruction_3">3. El interruptor debe estar en OFF</string>
     <string name="welcome_autostart_off_note">OFF = inicio automático PERMITIDO. Es una lista de bloqueo: las apps desactivadas aquí SÍ pueden iniciarse solas.</string>
     <string name="welcome_autostart_apk_update_warning">¡Comprueba este ajuste tras actualizar el APK!</string>
@@ -635,7 +635,7 @@
     <string name="widget_trip_km_value">%1$.1f km</string>
     <string name="widget_km_per_percent">%1$.1f</string>
     <string name="widget_voltage_value">%1$.1f V</string>
-    <string name="widget_toast_hidden">Widget oculto. Abre BYDMate para mostrarlo de nuevo.</string>
+    <string name="widget_toast_hidden">Widget oculto. Abre MyBYD para mostrarlo de nuevo.</string>
     <string name="widget_button_no_rules">Sin reglas para el botón %1$d</string>
     <string name="widget_trash_release">suelta - widget oculto</string>
     <string name="widget_trash_hint">arrastra aquí para ocultar</string>
@@ -696,8 +696,8 @@
     <string name="nav_tab_charges">Cargas</string>
     <string name="nav_tab_automation">Automatización</string>
     <string name="nav_tab_settings">Ajustes</string>
-    <string name="nav_autostart_dialog_title">BYDMate actualizado a v%1$s</string>
-    <string name="nav_autostart_dialog_body">Comprueba que el trabajo en segundo plano no esté bloqueado:\n\nAjustes DiLink - General - Disable background Apps - BYDMate - OFF\n\nSi está en ON, DiLink puede cerrar BYDMate y no se registrarán viajes ni GPS.</string>
+    <string name="nav_autostart_dialog_title">MyBYD actualizado a v%1$s</string>
+    <string name="nav_autostart_dialog_body">Comprueba que el trabajo en segundo plano no esté bloqueado:\n\nAjustes DiLink - General - Disable background Apps - MyBYD - OFF\n\nSi está en ON, DiLink puede cerrar MyBYD y no se registrarán viajes ni GPS.</string>
     <string name="nav_autostart_dialog_button">Entendido</string>
     <string name="nav_autostart_open_settings_error">No se pudieron abrir los ajustes de DiLink. Se abrieron los ajustes de la app.</string>
     <string name="applauncher_title">Elegir app</string>
@@ -741,7 +741,7 @@
     <string name="update_downloading_done">Descargado. Instalando...</string>
     <string name="update_downloading_paused">Pausado...</string>
     <string name="update_download_error">Error de descarga (código %1$d)</string>
-    <string name="update_download_notification_description">Actualización de BYDMate</string>
+    <string name="update_download_notification_description">Actualización de MyBYD</string>
     <string name="update_downloading_start" formatted="false">Descargando: 0%</string>
     <string name="charges_day_today">hoy (%1$s)</string>
     <string name="charges_day_yesterday">ayer</string>
@@ -859,7 +859,7 @@
     <string name="settings_tg_backup_disconnect">Desconectar</string>
     <string name="settings_tg_backup_hint">Crea un bot en @BotFather, pega su token y pulsa “Comprobar”. El archivo no está cifrado, así que el bot y el chat deben ser solo tuyos.</string>
     <string name="settings_tg_backup_checking">Comprobando…</string>
-    <string name="settings_tg_backup_greeting">BYDMate conectado. Las copias de seguridad llegarán aquí.</string>
+    <string name="settings_tg_backup_greeting">MyBYD conectado. Las copias de seguridad llegarán aquí.</string>
     <string name="settings_backup_share">Compartir</string>
     <string name="settings_backup_close">Cerrar</string>
     <string name="settings_backup_share_hint">El archivo contiene tus claves e historial de viajes, compártelo solo con alguien de confianza.</string>
@@ -881,7 +881,7 @@
     <string name="settings_backup_part_keys_desc">OpenRouter, ABRP, bot de Telegram. Desmarca si compartes el archivo.</string>
     <string name="settings_backup_part_absent">No está en el archivo</string>
     <string name="backup_error_newer_archive">La copia fue hecha por una versión más nueva (esquema %1$d, actual %2$d). Actualiza la app antes de restaurar.</string>
-    <string name="backup_error_not_bydmate_db">El archivo de base de datos en la copia no es de BYDMate</string>
+    <string name="backup_error_not_bydmate_db">El archivo de base de datos en la copia no es de MyBYD</string>
     <string name="backup_error_merge_integrity">La base de datos falló la comprobación de integridad tras fusionar la copia</string>
     <string name="backup_error_export_integrity">La instantánea de base de datos falló la comprobación de integridad</string>
     <string name="backup_error_parts_mismatch">El archivo de copia está dañado: su contenido no coincide con su descripción</string>
@@ -1213,7 +1213,7 @@
     <string name="auto_act_yandex_music">Yandex Music</string>
     <string name="auto_msg_media_volume_missing">Acción #%1$d: nivel de volumen sin definir</string>
     <string name="auto_trig_place_enter">Entrar en «%1$s»</string>
-    <string name="auto_trig_service_start">Inicio de BYDMate</string>
+    <string name="auto_trig_service_start">Inicio de MyBYD</string>
     <string name="auto_trig_network_available">Internet disponible</string>
     <string name="auto_act_media_volume">Volumen multimedia: 2</string>
     <string name="auto_trig_time_of_day_night">Noche</string>
@@ -1409,34 +1409,15 @@
     <string name="settings_fid_recorder_file">Archivo: %1$s</string>
     <string name="settings_fid_recorder_error">Sin grabar: %1$s</string>
     <string name="settings_quiet_notification_title">Notificación discreta</string>
-    <string name="settings_quiet_notification_desc">Mueve la notificación de BYDMate a la lista silenciosa sin icono arriba. No puede quitarse del todo porque Android exige una notificación en segundo plano</string>
+    <string name="settings_quiet_notification_desc">Mueve la notificación de MyBYD a la lista silenciosa sin icono arriba. No puede quitarse del todo porque Android exige una notificación en segundo plano</string>
     <string name="settings_config_restore_desc">Los datos actuales serán reemplazados por el archivo.</string>
     <string name="settings_autostart_header">Inicio automático</string>
-    <string name="settings_autostart_desc">BYDMate arranca junto con el coche. Si una actualización rompió el inicio automático, reactívalo en ajustes del sistema</string>
+    <string name="settings_autostart_desc">MyBYD arranca junto con el coche. Si una actualización rompió el inicio automático, reactívalo en ajustes del sistema</string>
     <string name="settings_places_inline_hint">Se añade un punto desde el mapa o la posición actual del coche</string>
     <string name="settings_agent_debug_row_title">Pruebas y depuración</string>
     <string name="settings_agent_debug_row_desc">La prueba de modelo verifica la conexión; el chat abre diálogo de texto</string>
 
     <!-- Donation -->
-    <string name="donate_auto_title">Gracias por usar BYDMate</string>
-    <string name="donate_auto_body">El proyecto es gratuito y sin fines comerciales, hecho por puro entusiasmo. Si BYDMate te ha sido útil, puedes apoyar el desarrollo con tarjeta, Apple Pay, PayPal o SBP vía Lava.top, con USDT en redes EVM o mediante ЮMoney.</string>
-    <string name="donate_settings_title">Apoyar el proyecto</string>
-    <string name="donate_settings_body">BYDMate es gratuito y sin fines comerciales. Si quieres apoyar el desarrollo, paga con tarjeta, Apple Pay, PayPal o SBP vía Lava.top, envía USDT en redes EVM o usa ЮMoney abajo.</string>
-    <string name="donate_qr_hint">Apunta la cámara de tu teléfono al código</string>
-    <string name="donate_address_label">Dirección USDT · Redes EVM</string>
-    <string name="donate_copy_button">Copiar dirección</string>
-    <string name="donate_card_label">Tarjeta · ЮMoney</string>
-    <string name="donate_card_body">Pago con tarjeta o monedero ЮMoney. Abre el enlace en tu teléfono e introduce cualquier cantidad.</string>
-    <string name="donate_copy_link_button">Copiar enlace</string>
-    <string name="donate_copied_toast">Dirección copiada</string>
-    <string name="donate_networks">Redes: Arbitrum One, Optimism, Polygon, BNB Smart Chain, Avalanche, Ethereum</string>
-    <string name="donate_warning">No envíes por TON, TRON (TRC-20) ni Solana. Los fondos se perderán.</string>
-    <string name="donate_later_button">Más tarde</string>
-    <string name="donate_already_button">Ya doné</string>
-    <string name="donate_close_button">Cerrar</string>
-    <string name="settings_donate_header">Apoyo</string>
-    <string name="settings_donate_card_body">BYDMate es gratuito y sin fines comerciales. Si te resulta útil, puedes apoyar su desarrollo.</string>
-    <string name="settings_donate_button">Apoyar el proyecto</string>
 
     <!-- HUD -->
     <string name="settings_hud_speed_sign_title">Señal de velocidad bajo la flecha</string>
@@ -1506,7 +1487,7 @@
     <string name="split_picker_title_narrow">Elige app para el panel estrecho (1/3)</string>
     <string name="split_freeform_reboot_hint">La pantalla dividida se activará tras reiniciar el coche</string>
     <string name="split_freeform_unsupported_hint">La pantalla dividida no está disponible en este firmware</string>
-    <string name="navigate_maps_shortcut_failed">Maps no aceptó la ruta: añade un Lugar «Casa» o «Trabajo» en BYDMate</string>
+    <string name="navigate_maps_shortcut_failed">Maps no aceptó la ruta: añade un Lugar «Casa» o «Trabajo» en MyBYD</string>
     <string name="split_launch_failed">Error al abrir pantalla dividida</string>
     <string name="split_launch_failed_adb">Error al abrir pantalla dividida: se requiere ADB activo</string>
     <string name="automation_action_split_screen">Pantalla dividida</string>
@@ -1568,7 +1549,7 @@
     <string name="settings_split_howto_body">Elige dos apps y cómo abrir la pantalla dividida en Cómo abrir.</string>
 
     <string name="settings_split_mechanism_title">Mecanismo de división</string>
-    <string name="settings_split_mechanism_freeform">Ventanas BYDMate</string>
+    <string name="settings_split_mechanism_freeform">Ventanas MyBYD</string>
     <string name="settings_split_mechanism_native">División nativa</string>
     <string name="settings_split_mechanism_native_hint">La división la hace el firmware del coche. El aspecto depende del firmware.</string>
     <string name="settings_split_mechanism_platformized_hint">En este firmware el propio coche divide la pantalla en 1/3 y 2/3 de forma nativa.</string>
@@ -1695,9 +1676,9 @@
     <string name="post_restore_download_asr">Descargar %1$d MB</string>
     <string name="post_restore_download">Descargar</string>
     <string name="post_restore_close">Cerrar</string>
-    <string name="notif_channel_tracking_name">Seguimiento BYDMate</string>
+    <string name="notif_channel_tracking_name">Seguimiento MyBYD</string>
     <string name="notif_channel_tracking_desc">Seguimiento de viajes y cargas</string>
-    <string name="notif_channel_tracking_quiet_name">Seguimiento BYDMate (discreto)</string>
+    <string name="notif_channel_tracking_quiet_name">Seguimiento MyBYD (discreto)</string>
     <string name="notif_channel_tracking_quiet_desc">Seguimiento de viajes y cargas, colapsado</string>
     <string name="notif_channel_auto_silent_name">Automatización silenciosa</string>
     <string name="notif_channel_auto_silent_desc">Notificaciones silenciosas de automatización</string>
@@ -1722,7 +1703,7 @@
     <string name="automation_import_save_failed">No se pudo añadir la automatización: %1$s</string>
     <string name="automation_import_pick_title">Archivos de automatización en Download</string>
     <string name="automation_import_pick_empty">No hay archivos bydmate_rule_*.json en Download</string>
-    <string name="automation_import_invalid">No se pudo leer el archivo: no es una automatización de BYDMate</string>
+    <string name="automation_import_invalid">No se pudo leer el archivo: no es una automatización de MyBYD</string>
     <string name="automation_import_bad_condition">La condición %1$d es incorrecta, no se puede añadir</string>
     <string name="automation_import_bad_action">La acción %1$d es incorrecta, no se puede añadir</string>
     <string name="automation_import_too_many_actions">El archivo tiene más de %1$d acciones, no se puede añadir</string>
@@ -1785,7 +1766,7 @@
     <string name="dispatch_volume_invalid">Nivel de volumen no válido: %1$s</string>
     <string name="dispatch_package_missing">packageName sin definir</string>
     <string name="dispatch_app_not_installed">App no instalada: %1$s</string>
-    <string name="dispatch_app_close_self">BYDMate no se cierra a sí mismo</string>
+    <string name="dispatch_app_close_self">MyBYD no se cierra a sí mismo</string>
     <string name="dispatch_app_close_failed">No se pudo cerrar la app: %1$s</string>
     <string name="dispatch_media_no_session">No hay reproductor activo</string>
     <string name="dispatch_media_key_invalid">Comando de reproductor desconocido</string>
@@ -1798,7 +1779,7 @@
     <string name="dispatch_mapsme_route_note">Se abrió el punto de destino en Maps.me: traza la ruta con el botón en pantalla</string>
     <string name="dispatch_mapsme_search_unsupported">Maps.me no puede abrir la búsqueda desde fuera: abre la app e introduce la consulta manualmente</string>
     <string name="dispatch_shortcut_unknown">atajo desconocido: %1$s</string>
-    <string name="dispatch_shortcut_unsupported">%1$s no guarda Casa/Trabajo, añade un Lugar «Casa» o «Trabajo» en BYDMate</string>
+    <string name="dispatch_shortcut_unsupported">%1$s no guarda Casa/Trabajo, añade un Lugar «Casa» o «Trabajo» en MyBYD</string>
     <string name="dispatch_coords_missing">lat/lon sin definir</string>
     <string name="dispatch_url_missing">url sin definir</string>
     <string name="dispatch_query_missing">consulta sin definir</string>
@@ -1847,7 +1828,7 @@
     <string name="tg_report_field_tires">Presión de neumáticos</string>
     <string name="tg_report_field_battery_counter">Contador de energía</string>
     <string name="tg_report_field_sentry">Modo centinela</string>
-    <string name="tg_report_header_off">BYDMate: coche apagado el %1$s a las %2$s</string>
+    <string name="tg_report_header_off">MyBYD: coche apagado el %1$s a las %2$s</string>
     <string name="tg_report_map_link">Abrir en el mapa</string>
     <string name="tg_report_soc">carga %1$s</string>
     <string name="tg_report_soc_value">%1$d%%</string>
@@ -2121,7 +2102,7 @@
     <string name="tech_dtc_tg_sent">Enviado a Telegram</string>
     <string name="tech_dtc_tg_failed">No se pudo enviar: %1$s</string>
     <string name="tech_dtc_tg_no_bot">Sin bot de Telegram conectado</string>
-    <string name="tech_dtc_tg_title">BYDMate · fallos de módulos</string>
+    <string name="tech_dtc_tg_title">MyBYD · fallos de módulos</string>
     <string name="tech_dtc_tg_now">Presentes ahora:</string>
     <string name="tech_dtc_tg_old">Antiguos:</string>
     <string name="tech_dtc_tg_checked">Comprobado %1$s, %2$s</string>
@@ -2146,7 +2127,7 @@
     <string name="tech_dtc_full_body">Módulo de carrocería 0x%1$X</string>
     <string name="tech_dtc_full_unknown">Módulo 0x%1$X</string>
     <string name="tech_dtc_no_diag_service">No disponible: este firmware no tiene servicio de diagnóstico</string>
-    <string name="tech_dtc_read_only_firmware">En este firmware BYDMate solo puede leer códigos y sensores; borrar y escribir no está permitido</string>
+    <string name="tech_dtc_read_only_firmware">En este firmware MyBYD solo puede leer códigos y sensores; borrar y escribir no está permitido</string>
     <string name="tech_fw_row_title">Firmware de módulos</string>
     <string name="tech_fw_row_never">sin comprobar</string>
     <string name="tech_fw_row_unchanged">sin cambios</string>
@@ -2169,7 +2150,7 @@
     <string name="tech_fw_first">Leídos por primera vez (%1$d)</string>
     <string name="tech_fw_silent">Sin respuesta (%1$d)</string>
     <string name="tech_fw_more">… más: %1$d</string>
-    <string name="tech_fw_tg_title">BYDMate · firmware de módulos</string>
+    <string name="tech_fw_tg_title">MyBYD · firmware de módulos</string>
     <string name="tech_fw_tg_checked">Comprobado %1$s</string>
     <string name="tech_fw_tg_previous">Comprobación anterior: %1$s</string>
     <string name="tech_dtc_firmware_hint">Actualiza la unidad principal al firmware 1.6.0 o posterior</string>
@@ -2218,8 +2199,6 @@
     <string name="tech_dtc_src_exact">del manual BYD para este modelo</string>
     <string name="tech_dtc_src_similar">de modelos BYD similares</string>
     <string name="tech_dtc_no_desc">Sin descripción de este código en la base de datos</string>
-    <string name="tech_dtc_support_text">Las apps de diagnóstico suelen ser de pago, mientras que BYDMate es gratuita y sin fines comerciales. Tu apoyo ayuda a añadir funciones.</string>
-    <string name="tech_dtc_support_button">Apoyar</string>
     <plurals name="tech_dtc_codes">
         <item quantity="one">%1$d código</item>
         <item quantity="other">%1$d códigos</item>
@@ -2547,7 +2526,7 @@
     <string name="settings_preset_pick_empty">No hay archivos bydmate_setup_*.json en Descargas</string>
     <string name="settings_preset_error_too_large">Archivo demasiado grande: un preajuste no puede superar los 64 KB</string>
     <string name="settings_preset_error_invalid">No se pudo leer el preajuste: el archivo está dañado o tiene un formato inválido</string>
-    <string name="settings_preset_error_newer_version">Este preajuste fue creado en una versión más nueva de BYDMate. Actualiza la aplicación</string>
+    <string name="settings_preset_error_newer_version">Este preajuste fue creado en una versión más nueva de MyBYD. Actualiza la aplicación</string>
     <string name="settings_preset_preview_title_fallback">Aplicar preajuste</string>
     <string name="settings_preset_preview_summary">Ajustes que cambiarán: %1$d (sin cambios: %2$d)</string>
     <string name="settings_preset_preview_nothing">Todos los ajustes de este preajuste ya coinciden con los actuales o fueron omitidos.</string>
@@ -2578,9 +2557,6 @@
     <string name="settings_search_placeholder">Buscar ajustes…</string>
     <string name="settings_search_clear">Borrar búsqueda</string>
     <string name="settings_search_empty">No se encontró nada</string>
-    <string name="donate_lava_label">Tarjeta · Lava.top (Mundial y CEI)</string>
-    <string name="donate_lava_body">Tarjetas internacionales ($/€), Apple Pay, PayPal, tarjetas RU y SBP. Abre el enlace en tu teléfono y elige cualquier importe.</string>
-    <string name="donate_link_copied_toast">Enlace copiado</string>
     <string name="keypage_title_telegram">Token de bot de Telegram</string>
     <string name="keypage_title_abrp">Token ABRP</string>
     <string name="keypage_title_webhook">URL de webhook</string>
@@ -2609,7 +2585,7 @@
     <string name="settings_hu_cpu_label">CPU</string>
     <string name="settings_hu_temp_label">Temperatura</string>
     <string name="settings_hu_ram_label">Memoria (RAM)</string>
-    <string name="settings_hu_app_pss_label">BYDMate (PSS)</string>
+    <string name="settings_hu_app_pss_label">MyBYD (PSS)</string>
     <string name="settings_hu_ram_value">%1$d / %2$d MB (%3$d%%)</string>
     <string name="settings_hu_mb_value">%1$d MB</string>
     <string name="settings_hu_thermal_none">Normal</string>
@@ -2700,7 +2676,6 @@
     <string name="docs_action_open_settings">Abrir en Ajustes</string>
     <string name="docs_action_open_screen">Abrir sección</string>
     <string name="docs_action_open_tariffs">Abrir tarifas</string>
-    <string name="docs_action_open_donate">Apoyar el proyecto</string>
     <string name="docs_group_other">Otros</string>
 
     <!-- Year in Review 2026 -->
@@ -2709,7 +2684,7 @@
     <string name="yir_brand_slogan">El segundo cerebro de tu BYD</string>
 
     <string name="yir_role_first_miles_title">PRIMEROS KILÓMETROS</string>
-    <string name="yir_role_first_miles_subtitle">Recién llegado a BYDMate, los récords vienen</string>
+    <string name="yir_role_first_miles_subtitle">Recién llegado a MyBYD, los récords vienen</string>
     <string name="yir_role_hybrid_trickster_title">ASTUTO HÍBRIDO</string>
     <string name="yir_role_hybrid_trickster_subtitle">Compró un híbrido y lo conduce como un eléctrico</string>
     <string name="yir_role_all_range_tank_title">TANQUE TOTAL</string>
@@ -2824,7 +2799,7 @@
     <string name="yir_badge_cd">Abrir resumen de 2026</string>
     <string name="yir_unlock_badge">Regalo secreto · 2026</string>
     <string name="yir_unlock_title">¡2 roles navideños del asistente desbloqueados!</string>
-    <string name="yir_unlock_subtitle">¡Gracias por pasar 2026 con BYDMate! Felices fiestas y buenas rutas. Prueba los nuevos roles ahora:</string>
+    <string name="yir_unlock_subtitle">¡Gracias por pasar 2026 con MyBYD! Felices fiestas y buenas rutas. Prueba los nuevos roles ahora:</string>
     <string name="yir_unlock_santa_title">Santa Malo</string>
     <string name="yir_unlock_santa_tag">18+</string>
     <string name="yir_unlock_santa_desc">Humor negro y bromas brutas al estilo Bad Santa. Cumple cada orden del coche con precisión.</string>
@@ -2853,7 +2828,7 @@
     <string name="cells_verdict_high_current">Corriente alta de batería · evaluación precisa en reposo</string>
     <string name="cells_verdict_soc_band">SOC %1$d%% · evaluación precisa entre 20..80%%</string>
     <string name="cells_verdict_collecting">Recogiendo datos de las celdas…</string>
-    <string name="cells_unavailable">El voltaje de cada celda no está disponible ahora: el coche no lo informa o el servicio de BYDMate no está en marcha. El mínimo, el máximo y la diferencia generales siguen en la pantalla Coche.</string>
+    <string name="cells_unavailable">El voltaje de cada celda no está disponible ahora: el coche no lo informa o el servicio de MyBYD no está en marcha. El mínimo, el máximo y la diferencia generales siguen en la pantalla Coche.</string>
     <string name="cells_temp_range">%1$d..%2$d °C</string>
     <string name="cells_cell_detail">#%1$d · %2$.3f V (%3$+d mV)</string>
     <string name="cells_trend_none">El historial aparecerá tras mediciones con el coche aparcado</string>

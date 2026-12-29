@@ -154,7 +154,7 @@ object VoiceOverlayText {
         noNavigator = "Навигатор не установлен",
         routeFailed = "Не получилось построить маршрут",
         addressNotFound = { name ->
-            "Адрес «$name» не найден. Добавь Место «$name» в BYDMate или сохрани точку «$name» в навигаторе"
+            "Адрес «$name» не найден. Добавь Место «$name» в MyBYD или сохрани точку «$name» в навигаторе"
         },
         homePlace = "Дом",
         workPlace = "Работа",
@@ -184,7 +184,7 @@ object VoiceOverlayText {
         noNavigator = "No navigator installed",
         routeFailed = "Could not build a route",
         addressNotFound = { name ->
-            "Address \"$name\" not found. Add Place \"$name\" in BYDMate or save \"$name\" in your navigator"
+            "Address \"$name\" not found. Add Place \"$name\" in MyBYD or save \"$name\" in your navigator"
         },
         homePlace = "Home",
         workPlace = "Work",
@@ -212,7 +212,7 @@ object VoiceOverlayText {
         noNavigator = "No hay navegador instalado",
         routeFailed = "No se pudo calcular la ruta",
         addressNotFound = { name ->
-            "Dirección «$name» no encontrada. Añade el Lugar «$name» en BYDMate o guarda «$name» en el navegador"
+            "Dirección «$name» no encontrada. Añade el Lugar «$name» en MyBYD o guarda «$name» en el navegador"
         },
         homePlace = "Casa",
         workPlace = "Trabajo",
@@ -242,7 +242,7 @@ object VoiceOverlayText {
         noNavigator = "Nawigacja nie jest zainstalowana",
         routeFailed = "Nie udało się wyznaczyć trasy",
         addressNotFound = { name ->
-            "Nie znaleziono adresu „$name”. Dodaj Miejsce „$name” w BYDMate lub zapisz punkt „$name” w nawigacji"
+            "Nie znaleziono adresu „$name”. Dodaj Miejsce „$name” w MyBYD lub zapisz punkt „$name” w nawigacji"
         },
         homePlace = "Dom",
         workPlace = "Praca",
@@ -272,7 +272,7 @@ object VoiceOverlayText {
         noNavigator = "Nu există aplicație de navigație instalată",
         routeFailed = "Nu s-a putut calcula traseul",
         addressNotFound = { name ->
-            "Adresa „$name” nu a fost găsită. Adaugă Locul „$name” în BYDMate sau salvează punctul „$name” în navigație"
+            "Adresa „$name” nu a fost găsită. Adaugă Locul „$name” în MyBYD sau salvează punctul „$name” în navigație"
         },
         homePlace = "Acasă",
         workPlace = "Serviciu",
@@ -300,7 +300,7 @@ object VoiceOverlayText {
         noNavigator = "Навігатор не встановлено",
         routeFailed = "Не вдалося побудувати маршрут",
         addressNotFound = { name ->
-            "Адресу «$name» не знайдено. Додай Місце «$name» у BYDMate або збережи точку «$name» у навігаторі"
+            "Адресу «$name» не знайдено. Додай Місце «$name» у MyBYD або збережи точку «$name» у навігаторі"
         },
         homePlace = "Дім",
         workPlace = "Робота",
@@ -328,7 +328,7 @@ object VoiceOverlayText {
         noNavigator = "Навигатор орнатылмаған",
         routeFailed = "Бағыт құру мүмкін болмады",
         addressNotFound = { name ->
-            "«$name» мекенжайы табылмады. BYDMate-ке «$name» орнын қосыңыз немесе навигаторда «$name» нүктесін сақтаңыз"
+            "«$name» мекенжайы табылмады. MyBYD-ке «$name» орнын қосыңыз немесе навигаторда «$name» нүктесін сақтаңыз"
         },
         homePlace = "Үй",
         workPlace = "Жұмыс",
@@ -358,7 +358,7 @@ object VoiceOverlayText {
         noNavigator = "Navigator oʻrnatilmagan",
         routeFailed = "Yoʻnalish tuzib boʻlmadi",
         addressNotFound = { name ->
-            "\"$name\" manzili topilmadi. BYDMate ilovasida \"$name\" joyini qoʻshing yoki navigatorda \"$name\" nuqtasini saqlang"
+            "\"$name\" manzili topilmadi. MyBYD ilovasida \"$name\" joyini qoʻshing yoki navigatorda \"$name\" nuqtasini saqlang"
         },
         homePlace = "Uy",
         workPlace = "Ish",
@@ -386,7 +386,7 @@ object VoiceOverlayText {
         noNavigator = "لم يتم تثبيت تطبيق ملاحة",
         routeFailed = "تعذر إنشاء المسار",
         addressNotFound = { name ->
-            "لم يتم العثور على العنوان «$name». أضف المكان «$name» في BYDMate أو احفظ النقطة «$name» في تطبيق الملاحة"
+            "لم يتم العثور على العنوان «$name». أضف المكان «$name» في MyBYD أو احفظ النقطة «$name» في تطبيق الملاحة"
         },
         homePlace = "البيت",
         workPlace = "العمل",
@@ -416,7 +416,7 @@ object VoiceOverlayText {
         noNavigator = "Kein Navigationsprogramm installiert",
         routeFailed = "Route konnte nicht erstellt werden",
         addressNotFound = { name ->
-            "Adresse „$name“ nicht gefunden. Füge den Ort „$name“ in BYDMate hinzu oder speichere „$name“ in der Navigation"
+            "Adresse „$name“ nicht gefunden. Füge den Ort „$name“ in MyBYD hinzu oder speichere „$name“ in der Navigation"
         },
         homePlace = "Zuhause",
         workPlace = "Arbeit",
@@ -446,7 +446,7 @@ object VoiceOverlayText {
         noNavigator = "Navigasyon uygulaması yüklü değil",
         routeFailed = "Rota oluşturulamadı",
         addressNotFound = { name ->
-            "\"$name\" adresi bulunamadı. BYDMate'te \"$name\" yerini ekleyin veya navigasyonda \"$name\" noktasını kaydedin"
+            "\"$name\" adresi bulunamadı. MyBYD'te \"$name\" yerini ekleyin veya navigasyonda \"$name\" noktasını kaydedin"
         },
         homePlace = "Ev",
         workPlace = "İş",

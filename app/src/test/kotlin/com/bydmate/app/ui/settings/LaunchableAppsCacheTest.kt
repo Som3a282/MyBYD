@@ -58,7 +58,7 @@ class LaunchableAppsCacheTest {
         val ctx = fakeContext(
             entries = listOf(
                 "com.example.zeta" to "Zeta",
-                "com.bydmate.app" to "BYDMate",
+                "com.bydmate.app" to "MyBYD",
                 "com.example.alpha" to "alpha",
                 "com.example.alpha" to "alpha duplicate",
             ),

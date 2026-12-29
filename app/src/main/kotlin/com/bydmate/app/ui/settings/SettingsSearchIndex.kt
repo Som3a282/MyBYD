@@ -54,7 +54,6 @@ object SettingsSearchIndex {
     const val SUBPAGE_HUD = "hud"
     const val SUBPAGE_BLIND_SPOT = "blind_spot"
     const val SUBPAGE_SPLIT = "split"
-    const val SUBPAGE_TELEGRAM = "telegram"
     const val SUBPAGE_ABRP = "abrp"
     const val SUBPAGE_WEBHOOK = "webhook"
     const val SUBPAGE_BACKUP = "backup"
@@ -323,13 +322,6 @@ object SettingsSearchIndex {
 
         // DATA_SERVICES
         SettingsSearchEntry(
-            id = "data_telegram",
-            destination = SettingsDestination(SettingsSection.DATA_SERVICES, SUBPAGE_TELEGRAM),
-            titleRu = "Telegram-бот, отчёты и логи",
-            titleEn = "Telegram bot, reports & logs",
-            keywords = listOf("telegram", "телеграм", "бот", "отчёт", "токен", "qr", "bot", "report"),
-        ),
-        SettingsSearchEntry(
             id = "data_abrp",
             destination = SettingsDestination(SettingsSection.DATA_SERVICES, SUBPAGE_ABRP),
             titleRu = "Телеметрия ABRP",
@@ -429,20 +421,17 @@ object SettingsSearchIndex {
         SettingsSearchEntry(
             id = "help_guides_about",
             destination = SettingsDestination(SettingsSection.HELP_ABOUT),
-            titleRu = "Справка, поддержка и сброс диагностики",
-            titleEn = "Help, guides, support & resets",
+            titleRu = "Справка и сброс диагностики",
+            titleEn = "Help, guides & resets",
             keywords = listOf(
                 "справка",
                 "инструкция",
                 "помощь",
-                "поддержать",
-                "донат",
                 "о приложении",
                 "сброс",
                 "help",
                 "guide",
                 "about",
-                "donate",
                 "reset",
             ),
         ),

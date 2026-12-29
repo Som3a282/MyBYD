@@ -135,7 +135,7 @@ class InAppDocsParserTest {
     fun `parseGuide parses quickChips sections destinationId subAnchors and all 6 GuideBlock types`() {
         val doc = InAppDocsParser.parseGuide(buildFullGuideJson())
         assertEquals(DocLanguage.EN, doc.lang)
-        assertEquals("BYDMate Guide", doc.title)
+        assertEquals("MyBYD Guide", doc.title)
         assertEquals("Real consumption and automation", doc.subtitle)
         assertEquals(listOf(GuideQuickChip("Automation", "automation")), doc.quickChips)
         assertEquals(2, doc.sections.size)
@@ -172,7 +172,7 @@ class InAppDocsParserTest {
 
     private fun buildFullGuideJson(): String = JSONObject().apply {
         put("lang", "en")
-        put("title", "BYDMate Guide")
+        put("title", "MyBYD Guide")
         put("subtitle", "Real consumption and automation")
         put("quickChips", JSONArray().put(JSONObject().put("label", "Automation").put("anchor", "automation")))
         put("sections", JSONArray().put(buildAutomationSectionJson()).put(buildSafetySectionJson()))
@@ -229,7 +229,7 @@ class InAppDocsParserTest {
     fun `searchGuide ranks title match above body match supports multi-token queries respects limit and provides snippet`() {
         val doc = GuideDoc(
             lang = DocLanguage.EN,
-            title = "BYDMate Guide",
+            title = "MyBYD Guide",
             subtitle = "Docs",
             quickChips = emptyList(),
             sections = listOf(
@@ -295,7 +295,7 @@ class InAppDocsParserTest {
     private fun sampleGuideDoc(): GuideDoc =
         GuideDoc(
             lang = DocLanguage.EN,
-            title = "BYDMate Guide",
+            title = "MyBYD Guide",
             subtitle = "Help",
             quickChips = listOf(GuideQuickChip("HUD", "hud")),
             sections = listOf(

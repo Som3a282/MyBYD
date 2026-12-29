@@ -209,7 +209,7 @@ class YearInReviewExporter @Inject constructor(
     }
 
     companion object {
-        const val DEFAULT_FILE_NAME = "BYDMate-BYD-2026.png"
+        const val DEFAULT_FILE_NAME = "MyBYD-BYD-2026.png"
         internal const val SHARE_CACHE_DIR = "year_in_review"
         internal const val SHARE_SESSION_PREFIX = "s-"
         private const val MIME_PNG = "image/png"
@@ -247,9 +247,9 @@ class YearInReviewExporter @Inject constructor(
                 cleaned.take(36).trimEnd('-')
             }
             return if (modelSlug.isNullOrEmpty()) {
-                "BYDMate-BYD-$REVIEW_YEAR-$stamp.png"
+                "MyBYD-BYD-$REVIEW_YEAR-$stamp.png"
             } else {
-                "BYDMate-BYD-$modelSlug-$REVIEW_YEAR-$stamp.png"
+                "MyBYD-BYD-$modelSlug-$REVIEW_YEAR-$stamp.png"
             }
         }
 

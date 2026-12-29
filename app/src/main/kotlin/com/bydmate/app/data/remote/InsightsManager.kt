@@ -15,6 +15,7 @@ import com.bydmate.app.domain.battery.DailyBatteryRules
 import com.bydmate.app.domain.battery.DailyV12Point
 import com.bydmate.app.domain.battery.V12TrendAlert
 import com.bydmate.app.service.TrackingService
+import com.bydmate.app.util.appLocaleFor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -232,7 +233,7 @@ class InsightsManager @Inject constructor(
 
     private fun localizedResources(lang: String): android.content.res.Resources {
         val config = android.content.res.Configuration(context.resources.configuration)
-        config.setLocale(Locale(lang))
+        config.setLocale(appLocaleFor(lang))
         return context.createConfigurationContext(config).resources
     }
 

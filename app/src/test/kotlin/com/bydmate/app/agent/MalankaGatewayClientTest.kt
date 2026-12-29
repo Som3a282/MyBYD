@@ -69,7 +69,7 @@ class MalankaGatewayClientTest {
         client.stations()
         repeat(3) {
             val request = server.takeRequest()
-            assertTrue(request.getHeader("User-Agent")!!.startsWith("BYDMate/"))
+            assertTrue(request.getHeader("User-Agent")!!.startsWith("MyBYD/"))
             assertEquals("", request.requestUrl!!.queryParameter("connectorTypes"))
         }
     }

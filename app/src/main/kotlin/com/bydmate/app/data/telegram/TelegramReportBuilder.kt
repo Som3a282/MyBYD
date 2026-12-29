@@ -6,6 +6,7 @@ import com.bydmate.app.data.local.entity.TripEntity
 import com.bydmate.app.data.remote.DiParsData
 import com.bydmate.app.data.trips.TripCounterMath
 import com.bydmate.app.data.trips.TripCounterUi
+import com.bydmate.app.util.appLocaleFor
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -77,7 +78,7 @@ object TelegramReportBuilder {
     /** Trips from this length are shown in whole kilometers. */
     private const val WHOLE_KM_FROM = 10.0
 
-    const val APP_NAME = "BYDMate"
+    const val APP_NAME = "MyBYD"
 
     /** The items of the 🚗 block, in the order of their lines. */
     private val TRIP_FIELDS = listOf(ReportField.TRIP, ReportField.TRIP_TIME, ReportField.TRIP_KWH, ReportField.TRIP_COST)
@@ -161,7 +162,7 @@ object TelegramReportBuilder {
         val trip = tripBlock(fields, inputs, strings, nowMs, tripEndLabel)
         val openings = found[ReportField.OPENINGS]
         val car = listOfNotNull(
-            chargeLine(found[ReportField.SOC], found[ReportField.RANGE], Locale.forLanguageTag(lang)),
+            chargeLine(found[ReportField.SOC], found[ReportField.RANGE], appLocaleFor(lang)),
             found[ReportField.ODOMETER]?.html,
             found[ReportField.TEMPS]?.html,
             found[ReportField.BATTERY_TEMP]?.html,
@@ -214,7 +215,7 @@ object TelegramReportBuilder {
     /** Every item but the openings, as Telegram HTML. */
     private fun itemHtml(field: ReportField, inputs: ReportInputs, lang: String, strings: ReportStrings): String? {
         val d = inputs.data
-        val locale = Locale.forLanguageTag(lang)
+        val locale = appLocaleFor(lang)
         return when (field) {
             ReportField.SOC -> socPart(d?.soc, strings)
             ReportField.RANGE -> rangeHtml(inputs, strings)

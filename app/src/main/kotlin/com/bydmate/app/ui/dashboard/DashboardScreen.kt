@@ -986,7 +986,7 @@ private fun TopBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "BYDMate",
+            text = "MyBYD",
             color = colors.textPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,

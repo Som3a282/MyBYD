@@ -309,13 +309,13 @@ class YearInReviewCodexR1FixesTest {
         val bytesB = PNG_HEADER + byteArrayOf(0x03, 0x04)
         val stamp = ts(2026, 12, 10, 19)
         val leopardName = YearInReviewExporter.buildFileName("Leopard 3", nowMs = stamp, zone = utc)
-        assertEquals("BYDMate-BYD-Leopard-3-2026-20261210-190000.png", leopardName)
+        assertEquals("MyBYD-BYD-Leopard-3-2026-20261210-190000.png", leopardName)
         assertEquals(
-            "BYDMate-BYD-Song-Plus-2026-20261210-190000.png",
+            "MyBYD-BYD-Song-Plus-2026-20261210-190000.png",
             YearInReviewExporter.buildFileName("BYD Song Plus", nowMs = stamp, zone = utc),
         )
         assertEquals(
-            "BYDMate-BYD-2026-20261210-190000.png",
+            "MyBYD-BYD-2026-20261210-190000.png",
             YearInReviewExporter.buildFileName("Generic SUV", nowMs = stamp, zone = utc),
         )
         val fileA = realExporter.writeShareCachePng(bytesA, leopardName)
@@ -341,7 +341,7 @@ class YearInReviewCodexR1FixesTest {
         assertTrue(savedBytes.isCaptured && savedBytes.captured.isNotEmpty())
         assertTrue(
             "Expected marketing+timestamp filename, got ${savedName.captured}",
-            savedName.captured.matches(Regex("^BYDMate-BYD-Leopard-3-2026-\\d{8}-\\d{6}\\.png$")),
+            savedName.captured.matches(Regex("^MyBYD-BYD-Leopard-3-2026-\\d{8}-\\d{6}\\.png$")),
         )
     }
 
@@ -411,7 +411,7 @@ class YearInReviewCodexR1FixesTest {
     @Test
     fun `R1-25 LogDownloadServer renders localized ImagePreviewCopy and serves BYDMate-2026 png`() {
         val isolatedDir = tmp.newFolder("s-1")
-        val pngFile = File(isolatedDir, "BYDMate-2026.png").apply { writeBytes(PNG_HEADER) }
+        val pngFile = File(isolatedDir, "MyBYD-2026.png").apply { writeBytes(PNG_HEADER) }
         val server = LogDownloadServer(
             file = pngFile,
             onEnded = {},
@@ -439,7 +439,7 @@ class YearInReviewCodexR1FixesTest {
             val dlConn = openHttp(port, "/card/$token/download", "GET")
             assertEquals(200, dlConn.responseCode)
             val disp = dlConn.getHeaderField("Content-Disposition").orEmpty()
-            assertTrue(disp.contains("BYDMate-2026.png"))
+            assertTrue(disp.contains("MyBYD-2026.png"))
             dlConn.disconnect()
         } finally {
             server.stop()

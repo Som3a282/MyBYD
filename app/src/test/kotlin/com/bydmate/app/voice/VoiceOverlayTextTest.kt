@@ -44,7 +44,7 @@ class VoiceOverlayTextTest {
         assertEquals("Навигатор не установлен", VoiceOverlayText.noNavigator(VoiceLanguage.RU))
         assertEquals("Не получилось построить маршрут", VoiceOverlayText.routeFailed(VoiceLanguage.RU))
         assertEquals(
-            "Адрес «Дом» не найден. Добавь Место «Дом» в BYDMate или сохрани точку «Дом» в навигаторе",
+            "Адрес «Дом» не найден. Добавь Место «Дом» в MyBYD или сохрани точку «Дом» в навигаторе",
             VoiceOverlayText.addressNotFound(VoiceLanguage.RU, "Дом"),
         )
         assertEquals(AgentOrchestrator.NOT_CONFIGURED_TEXT, VoiceOverlayText.agentNotConfigured(VoiceLanguage.RU))

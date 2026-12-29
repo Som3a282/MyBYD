@@ -19,7 +19,7 @@ interface FirmwareLabels {
 
     companion object {
         val ENGLISH: FirmwareLabels = object : FirmwareLabels {
-            override val title = "BYDMate · module firmware"
+            override val title = "MyBYD · module firmware"
             override fun checked(at: String) = "Checked $at"
             override fun previous(at: String) = "Previous check: $at"
             override fun updated(count: Int) = "Reflashed ($count)"

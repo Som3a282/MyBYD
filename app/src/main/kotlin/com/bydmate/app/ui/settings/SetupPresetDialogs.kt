@@ -48,7 +48,7 @@ internal fun SavePresetNameDialog(
     onDismiss: () -> Unit,
 ) {
     val colors = BydTheme.colors
-    var name by remember { mutableStateOf("BYDMate") }
+    var name by remember { mutableStateOf("MyBYD") }
     AppAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.cardSurfaceElevated,
@@ -83,7 +83,7 @@ internal fun SavePresetNameDialog(
         },
         confirmButton = {
             TextButton(
-                onClick = { onSave(name.trim().ifBlank { "BYDMate" }) },
+                onClick = { onSave(name.trim().ifBlank { "MyBYD" }) },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.settings_config_save_button), color = colors.accentGreen)

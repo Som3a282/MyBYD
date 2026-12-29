@@ -28,7 +28,7 @@ internal const val OVERPASS_HEDGE_DELAY_MS = 1_500L
 /** overpass-api.de answers 406 to OkHttp's default User-Agent (`okhttp/x.y.z`) and serves a
  *  client that names itself; Nominatim's usage policy asks for the same. Shared by every map
  *  and charging-station client. */
-internal const val MAP_USER_AGENT = "BYDMate/${BuildConfig.VERSION_NAME} (+https://github.com/AndyShaman/BYDMate)"
+internal const val MAP_USER_AGENT = "MyBYD/${BuildConfig.VERSION_NAME}"
 
 /** A server answered, but with nothing usable. The message is a fixed reason code ("HTTP 503",
  *  "bad JSON"), safe for a user-shared log: never a URL, coordinates or a place name. */

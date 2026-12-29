@@ -74,7 +74,7 @@ object SupportSummaryBuilder {
         val services = formatServices(input.serviceStatuses)
 
         return listOf(
-            "BYDMate $version",
+            "MyBYD $version",
             "Android: $androidRelease (SDK ${input.sdkInt})",
             "Device: $device",
             "Vehicle: $vehicle",

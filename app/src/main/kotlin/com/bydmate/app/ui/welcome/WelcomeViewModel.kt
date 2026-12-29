@@ -13,6 +13,7 @@ import com.bydmate.app.data.repository.TripRepository
 import com.bydmate.app.service.TrackingService
 import com.bydmate.app.util.appLocalizedContext
 import com.bydmate.app.util.applyAppLanguage
+import com.bydmate.app.voice.followVoiceLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,6 +89,7 @@ class WelcomeViewModel @Inject constructor(
     /** Applies the language right away so the following wizard steps render in it. */
     fun setLanguage(lang: String) {
         applyAppLanguage(appContext, localePreferences, lang)
+        followVoiceLanguage(appContext.getSharedPreferences("voice", Context.MODE_PRIVATE), lang)
         _uiState.update { state ->
             if (state.currencyTouched) {
                 state.copy(language = lang)

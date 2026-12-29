@@ -142,7 +142,7 @@ class CarAuditBatch2UiTest {
         )
 
         val dataServicesSrc = stripComments(readAppSource("ui/settings/SettingsDataServices.kt"))
-        val dsOverview = sliceBetween(dataServicesSrc, "private fun DataServicesOverview(", "private fun TelegramSubpage(")
+        val dsOverview = sliceBetween(dataServicesSrc, "private fun DataServicesOverview(", "private fun AbrpSubpage(")
         assertFalse(
             "DataServicesOverview must not repeat settings_section_data_services_title",
             dsOverview.contains("settings_section_data_services_title") || dsOverview.contains("SectionHeader("),
@@ -315,27 +315,15 @@ class CarAuditBatch2UiTest {
         }
     }
 
-    // ── 6. DonateDialog & Localization completeness ───────────────────────────
+    // ── 6. Localization completeness ───────────────────────────
 
     @Test
-    fun `all 7 locales mention Lava top in donate bodies and include all Batch 2 string keys`() {
-        val donateSrc = stripComments(readAppSource("ui/settings/DonateDialog.kt"))
-        assertTrue(donateSrc.contains("donate_auto_body") && donateSrc.contains("donate_settings_body"))
-
+    fun `all 7 locales include all Batch 2 string keys`() {
         val missing = mutableListOf<String>()
         for (dirName in ALL_LOCALE_DIRS) {
             val stringsFile = File(resRoot, "$dirName/strings.xml")
             assertTrue("Missing $dirName/strings.xml", stringsFile.isFile)
             val strings = parseStringsXml(stringsFile)
-
-            for (donateKey in listOf("donate_settings_body", "donate_auto_body")) {
-                val value = strings[donateKey]
-                if (value.isNullOrBlank()) {
-                    missing += "$dirName: missing $donateKey"
-                } else if (!value.contains("lava.top", ignoreCase = true)) {
-                    missing += "$dirName: $donateKey does not mention Lava.top ($value)"
-                }
-            }
 
             for (newKey in BATCH_2_STRING_KEYS) {
                 if (strings[newKey].isNullOrBlank()) {

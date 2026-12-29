@@ -2742,7 +2742,7 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
                     val model = Build.MODEL
                     val buildId = Build.DISPLAY
                     val date = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
-                    out.appendLine("BYDMate $vName ($vCode), $date")
+                    out.appendLine("MyBYD $vName ($vCode), $date")
                     out.appendLine("model: $model  build: $buildId")
                     out.appendLine("---")
                     out.append(dump)

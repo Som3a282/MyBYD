@@ -6,12 +6,14 @@ import org.junit.Test
 class LocaleBootstrapTest {
 
     @Test
-    fun `upgrader gets ru`() {
-        assertEquals("ru", decideLanguage(setupCompleted = true))
+    fun `offered languages are kept`() {
+        assertEquals("en", decideLanguage("en"))
+        assertEquals("ar", decideLanguage("ar"))
     }
 
     @Test
-    fun `fresh install gets en`() {
-        assertEquals("en", decideLanguage(setupCompleted = false))
+    fun `nothing stored or a language no longer offered becomes English`() {
+        assertEquals("en", decideLanguage(null))
+        assertEquals("en", decideLanguage("ru"))
     }
 }

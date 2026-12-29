@@ -27,9 +27,9 @@ class VoiceLanguageTest {
     }
 
     @Test
-    fun `offline is true only for RU, EN, and ES`() {
+    fun `offline is true only for RU, EN, ES, and AR`() {
         assertEquals(
-            setOf(VoiceLanguage.RU, VoiceLanguage.EN, VoiceLanguage.ES),
+            setOf(VoiceLanguage.RU, VoiceLanguage.EN, VoiceLanguage.ES, VoiceLanguage.AR),
             VoiceLanguage.entries.filter { it.offline }.toSet(),
         )
     }

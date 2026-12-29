@@ -218,7 +218,7 @@ internal fun StatusMonitorSection(
                     autostartRecorded = state.lastBootInfo != null,
                 )
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                clipboard?.setPrimaryClip(ClipData.newPlainText("BYDMate support summary", summary))
+                clipboard?.setPrimaryClip(ClipData.newPlainText("MyBYD support summary", summary))
                 Toast.makeText(
                     context,
                     context.getString(R.string.settings_support_summary_copied),
@@ -638,7 +638,7 @@ private fun HeadUnitMonitorCard(
                 HuMetricsParser.prepareProcessList(
                     processes = snapshot.topProcesses,
                     appPackageName = context.packageName,
-                    appDisplayLabel = "BYDMate",
+                    appDisplayLabel = "MyBYD",
                     appPssMb = snapshot.appPssMb,
                     appPid = android.os.Process.myPid(),
                     sortBy = sort,
@@ -1123,7 +1123,7 @@ private fun LogDownloadQrDialog(
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(
-                    text = stringResource(R.string.donate_close_button),
+                    text = stringResource(R.string.settings_backup_close),
                     color = colors.accentGreen,
                 )
             }

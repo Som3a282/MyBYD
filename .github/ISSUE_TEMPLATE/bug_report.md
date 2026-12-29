@@ -1,31 +1,26 @@
 ---
-name: Сообщение об ошибке
-about: Что-то работает не так, как должно
+name: Bug report
+about: Something does not work as it should
 title: ''
 labels: bug
 assignees: ''
 ---
 
-## Что происходит
+## What happens
 
-(коротко — что не работает или работает неверно)
-
-## Как воспроизвести
+## Steps to reproduce
 
 1.
 2.
-3.
 
-## Что ожидалось
+## What you expected
 
-(что должно было произойти)
+## Your car
 
-## Окружение
+- MyBYD version: (for example v1.0.0)
+- Car model:
+- DiLink version:
 
-- Версия BYDMate: (например, v2.5.5)
-- Модель машины: (Leopard 3 / Song / другое)
-- DiLink: (5.0 — Android 12, или другая)
+## Screenshots or logs
 
-## Скриншоты / логи
-
-(если есть — приложите)
+Check them for personal details such as locations before attaching them. This page is public.

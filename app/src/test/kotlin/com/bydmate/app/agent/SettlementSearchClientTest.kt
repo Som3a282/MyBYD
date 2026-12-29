@@ -169,7 +169,7 @@ class SettlementSearchClientTest {
     @Test fun request_names_the_app_so_overpass_does_not_answer_406() = runTest {
         server.dispatcher = overpassUserAgentDispatcher(fixture)
         assertEquals(2, client.search(54.03, 27.97, 15_000, 50_000).nearby().size)
-        assertTrue(server.takeRequest().getHeader("User-Agent")!!.startsWith("BYDMate/"))
+        assertTrue(server.takeRequest().getHeader("User-Agent")!!.startsWith("MyBYD/"))
     }
 
     @Test fun missing_elements_is_a_failure_not_an_empty_list() = runTest {
@@ -284,7 +284,7 @@ class SettlementSearchClientTest {
         client.search(53.8946, 27.5474, 15_000, 50_000).address()
         val request = nominatim.takeRequest()
         assertEquals("GET", request.method)
-        assertTrue(request.getHeader("User-Agent")!!.startsWith("BYDMate/"))
+        assertTrue(request.getHeader("User-Agent")!!.startsWith("MyBYD/"))
         val url = request.requestUrl!!
         assertEquals("ru", url.queryParameter("accept-language"))
         assertEquals("jsonv2", url.queryParameter("format"))

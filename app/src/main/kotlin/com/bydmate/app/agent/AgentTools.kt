@@ -1597,7 +1597,7 @@ class AgentTools @Inject @Suppress("LongParameterList") constructor( // Hilt-inj
         val result = dispatchNavigate("Навигация",
             JSONObject().put("shortcut", target.shortcut).put("go", opts.go).putApp(opts.app))
         if (!result.success) {
-            val error = result.reason ?: ("адрес не найден: добавь Место \"${target.placeName}\" в BYDMate " +
+            val error = result.reason ?: ("адрес не найден: добавь Место \"${target.placeName}\" в MyBYD " +
                 "или сохрани точку \"${target.placeName}\" в навигаторе")
             return HomeWorkRoute(error, viaPlace = false, target.placeName,
                 JSONObject().put("error", error).toString(), addressMissing = result.reason == null)

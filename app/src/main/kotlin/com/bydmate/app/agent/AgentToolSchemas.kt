@@ -198,13 +198,13 @@ private fun JSONArray.addInfoSchemas() {
     put(tool("web_search", "Поиск в интернете вне других инструментов.", JSONObject().put("query", prop("string")), listOf("query")))
     put(tool(
         "get_app_status",
-        "Статус служб BYDMate и (include_hu_load=true) нагрузка ГУ (CPU/RAM/t°/топ-3). Только чтение.",
+        "Статус служб MyBYD и (include_hu_load=true) нагрузка ГУ (CPU/RAM/t°/топ-3). Только чтение.",
         JSONObject().put("include_hu_load", prop("boolean")),
         emptyList(),
     ))
     put(tool(
         "search_app_help",
-        "Офлайн-поиск по справке и (include_changelog=true) списку изменений BYDMate.",
+        "Офлайн-поиск по справке и (include_changelog=true) списку изменений MyBYD.",
         JSONObject()
             .put("query", prop("string"))
             .put("include_changelog", prop("boolean")),
@@ -212,7 +212,7 @@ private fun JSONArray.addInfoSchemas() {
     ))
     put(tool(
         "get_app_changelog",
-        "Что нового в версиях BYDMate (офлайн). Без параметров — текущая/последняя версия.",
+        "Что нового в версиях MyBYD (офлайн). Без параметров — текущая/последняя версия.",
         JSONObject()
             .put("version", prop("string"))
             .put("count", prop("integer")),

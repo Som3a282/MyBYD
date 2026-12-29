@@ -26,13 +26,13 @@ class TelegramReportBatteryOffTest {
         )
         val inputs = ReportInputs(data, 312.4, null, null, null, null)
         return TelegramReportBuilder.build(
-            "BYDMate", "", fields, inputs, "ru", ReportStrings { id, args -> lc.getString(id, *args) }, now,
+            "MyBYD", "", fields, inputs, "ru", ReportStrings { id, args -> lc.getString(id, *args) }, now,
         ).text
     }
 
     @Test fun `the temps line is the same with and without battery data, report is unchanged`() {
         val fields = setOf(ReportField.SOC, ReportField.TEMPS)
-        val expected = "<b>BYDMate</b>\n\n🔋 Заряд <b>64%</b>\n🌡 Снаружи +12°, в салоне +19°"
+        val expected = "<b>MyBYD</b>\n\n🔋 Заряд <b>64%</b>\n🌡 Снаружи +12°, в салоне +19°"
         assertEquals(expected, build(fields, avgBatTemp = null))
         assertEquals(expected, build(fields, avgBatTemp = 23))
     }

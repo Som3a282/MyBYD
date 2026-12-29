@@ -206,7 +206,7 @@ class AutoBackupRunnerTest {
         runner.run()
 
         val date = SimpleDateFormat("d MMMM HH:mm", Locale("ru")).format(Date(exportedAt))
-        coVerify { sink.sendDocument(any(), any(), any(), match { it.startsWith("BYDMate: бэкап $date, ") }) }
+        coVerify { sink.sendDocument(any(), any(), any(), match { it.startsWith("MyBYD: бэкап $date, ") }) }
     }
 
     @Test fun `file over the telegram limit is a permanent error without an upload`() = runTest {
@@ -232,7 +232,7 @@ class AutoBackupRunnerTest {
 
         assertEquals(AutoBackupRunner.RESULT_SENT, settings.getAutoBackupLastResult())
         assertEquals("", settings.getAutoBackupPendingUpload())
-        coVerify { sink.sendDocument("123:abc", 42L, match { it.name.startsWith("bydmate_backup_auto_") }, match { it.startsWith("BYDMate: бэкап ") && it.endsWith(" МБ") }) }
+        coVerify { sink.sendDocument("123:abc", 42L, match { it.name.startsWith("bydmate_backup_auto_") }, match { it.startsWith("MyBYD: бэкап ") && it.endsWith(" МБ") }) }
     }
 
     @Test fun `transient upload failure keeps the file pending and asks for a retry`() = runTest {
@@ -362,7 +362,7 @@ class AutoBackupRunnerTest {
 
         verify(exactly = 1) { backupManager.export(setOf(BackupPart.KEYS)) }
         coVerify(exactly = 1) {
-            sink.sendDocument("123:abc", 42L, match { it.name == "bydmate_backup_20260923_100001.zip" }, match { it.startsWith("BYDMate: бэкап ") })
+            sink.sendDocument("123:abc", 42L, match { it.name == "bydmate_backup_20260923_100001.zip" }, match { it.startsWith("MyBYD: бэкап ") })
         }
         assertTrue(result.sent)
         assertEquals(null, result.sendError)

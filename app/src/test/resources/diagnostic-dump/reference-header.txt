@@ -1,4 +1,4 @@
-=== BYDMate diagnostic dump ===
+=== MyBYD diagnostic dump ===
 timestamp: <now>
 app: com.bydmate.app v<version> (code=<code>)
 device: unknown robolectric

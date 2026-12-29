@@ -118,7 +118,7 @@ class SeasonalPersonaUnlockTest {
         assertFalse(failingVm.uiState.value.showPersonaUnlockCelebration)
 
         val okExporter = mockk<YearInReviewExporter>(relaxed = true) {
-            every { saveToDownloads(any(), any()) } returns Result.success("Download/BYDMate-BYD-Leopard-3-2026-20261210-201500.png")
+            every { saveToDownloads(any(), any()) } returns Result.success("Download/MyBYD-BYD-Leopard-3-2026-20261210-201500.png")
         }
         val vm = buildVm(exporter = okExporter)
         pollUntil { !vm.uiState.value.loading }

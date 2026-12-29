@@ -81,7 +81,7 @@ private const val CARD_ASPECT_RATIO = 9f / 16f
 /**
  * Full-screen 2026 Year-in-Review card preview and export screen.
  * Displays the live 9:16 collectible card alongside three share actions
- * (local Wi-Fi QR, Telegram bot, and local Downloads export).
+ * (local Wi-Fi QR and local Downloads export).
  */
 @Composable
 fun YearInReviewScreen(
@@ -138,7 +138,6 @@ fun YearInReviewScreen(
                     YearInReviewContent(
                         state = state,
                         onOpenQrShare = viewModel::openQrShare,
-                        onSendToTelegram = viewModel::sendToTelegram,
                         onSaveLocally = viewModel::saveLocally,
                         onDismissStatus = viewModel::dismissStatusMessage,
                         modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -207,7 +206,6 @@ private fun YearInReviewMessageCard(message: String, modifier: Modifier = Modifi
 private fun YearInReviewContent(
     state: YearInReviewUiState,
     onOpenQrShare: () -> Unit,
-    onSendToTelegram: () -> Unit,
     onSaveLocally: () -> Unit,
     onDismissStatus: () -> Unit,
     modifier: Modifier = Modifier,
@@ -240,7 +238,6 @@ private fun YearInReviewContent(
                 YearInReviewControls(
                     state = state,
                     onOpenQrShare = onOpenQrShare,
-                    onSendToTelegram = onSendToTelegram,
                     onSaveLocally = onSaveLocally,
                     onDismissStatus = onDismissStatus,
                 )
@@ -266,7 +263,6 @@ private fun YearInReviewContent(
                 YearInReviewControls(
                     state = state,
                     onOpenQrShare = onOpenQrShare,
-                    onSendToTelegram = onSendToTelegram,
                     onSaveLocally = onSaveLocally,
                     onDismissStatus = onDismissStatus,
                 )
@@ -307,7 +303,6 @@ private fun YearInReviewPreviewFrame(
 private fun YearInReviewControls(
     state: YearInReviewUiState,
     onOpenQrShare: () -> Unit,
-    onSendToTelegram: () -> Unit,
     onSaveLocally: () -> Unit,
     onDismissStatus: () -> Unit,
 ) {
@@ -319,22 +314,6 @@ private fun YearInReviewControls(
         enabled = state.previewBitmap != null,
         busy = false,
         onClick = onOpenQrShare,
-    )
-
-    ShareActionTile(
-        title = stringResource(R.string.yir_action_telegram),
-        subtitle = stringResource(
-            if (state.telegramConfigured) {
-                R.string.yir_action_telegram_sub
-            } else {
-                R.string.yir_action_telegram_unconfigured
-            },
-        ),
-        icon = Icons.AutoMirrored.Outlined.Send,
-        primary = false,
-        enabled = state.telegramConfigured && !state.sendingTelegram && state.previewBitmap != null,
-        busy = state.sendingTelegram,
-        onClick = onSendToTelegram,
     )
 
     ShareActionTile(
@@ -461,7 +440,7 @@ private fun StatusMessageBanner(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = stringResource(R.string.donate_close_button),
+                    contentDescription = stringResource(R.string.settings_backup_close),
                     tint = colors.textSecondary,
                     modifier = Modifier.size(20.dp),
                 )
@@ -505,7 +484,7 @@ private fun YearInReviewQrDialog(
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(
-                    text = stringResource(R.string.donate_close_button),
+                    text = stringResource(R.string.settings_backup_close),
                     color = colors.accentGreen,
                 )
             }

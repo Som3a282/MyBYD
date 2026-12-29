@@ -32,6 +32,7 @@ import com.bydmate.app.ui.overlay.OverlayLifecycleOwner
 import com.bydmate.app.ui.overlay.OverlayNotificationManager
 import com.bydmate.app.ui.theme.BYDMateOverlayTheme
 import com.bydmate.app.data.nativestack.VehicleKind
+import com.bydmate.app.util.appLocaleFor
 import dagger.hilt.android.EntryPointAccessors
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
@@ -210,7 +211,7 @@ private fun resolveStartPosition(
 private fun localizedContext(appCtx: Context): Context {
     val lang = LocalePreferences(appCtx).getLanguage() ?: return appCtx
     val config = Configuration(appCtx.resources.configuration).apply {
-        setLocale(Locale.forLanguageTag(lang))
+        setLocale(appLocaleFor(lang))
     }
     return appCtx.createConfigurationContext(config)
 }
