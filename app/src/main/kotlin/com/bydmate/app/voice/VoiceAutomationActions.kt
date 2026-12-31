@@ -113,11 +113,19 @@ class VoiceAutomationActions @Inject @Suppress("LongParameterList") constructor(
             return when {
                 timedOut -> DispatchResult(false, strings.get(R.string.dispatch_voice_speak_timeout))
                 ok -> DispatchResult(true)
-                else -> DispatchResult(false, strings.get(R.string.dispatch_voice_speak_failed))
+                else -> DispatchResult(false, strings.get(speakFailure()))
             }
         } finally {
             ownBusy.set(false)
         }
+    }
+
+    /** What the owner can do about a voice that did not start. */
+    private fun speakFailure(): Int = when (runCatching { ttsEngine.notReadyReason() }.getOrNull()) {
+        TtsEngine.NotReady.VOICE_NOT_DOWNLOADED -> R.string.dispatch_voice_not_downloaded
+        TtsEngine.NotReady.VOICE_LACKS_LANGUAGE -> R.string.dispatch_voice_lacks_language
+        TtsEngine.NotReady.PAUSED_AFTER_CRASH -> R.string.dispatch_voice_paused
+        null -> R.string.dispatch_voice_speak_failed
     }
 
     /** Automation action "agent_query": run [prompt] through an isolated agent turn and speak

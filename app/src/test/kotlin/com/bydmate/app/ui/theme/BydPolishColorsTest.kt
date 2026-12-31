@@ -5,15 +5,9 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import com.bydmate.app.ui.components.CapsuleTouchTargetMin
-import com.bydmate.app.ui.components.SocGaugeArcStroke
-import com.bydmate.app.ui.components.SocGaugeStroke
-import com.bydmate.app.ui.components.SocGaugeTrackStroke
-import com.bydmate.app.ui.components.socUsesHealthyGradient
-import com.bydmate.app.ui.trips.chartBarGradientColors
 import com.bydmate.app.ui.trips.isPer100MetricEnabled
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -60,14 +54,14 @@ class BydPolishColorsTest {
         assertReadable("$name textSecondary on glassTop", colors.textSecondary, polish.glassTop, colors.navyDark)
         assertReadable("$name textPrimary on rowGlassTop", colors.textPrimary, polish.rowGlassTop, colors.navyDark)
         assertReadable("$name textPrimary on rowGlassBottom", colors.textPrimary, polish.rowGlassBottom, colors.navyDeep)
-        assertReadable("$name accentGreen on glassBottom", colors.accentGreen, polish.glassBottom, colors.navyDeep)
-        assertReadable("$name accentGreen on pillActiveTop", colors.accentGreen, polish.pillActiveTop, colors.navyDark)
-        assertReadable("$name accentGreen on pillActiveBottom", colors.accentGreen, polish.pillActiveBottom, colors.navyDark)
+        assertReadable("$name accent on glassBottom", colors.accent, polish.glassBottom, colors.navyDeep)
+        assertReadable("$name onSelected on selectedFill", colors.onSelected, colors.selectedFill, colors.navyDark)
+        assertReadable("$name textPrimary on navIndicator", colors.textPrimary, colors.navIndicator, colors.navyDark)
 
         val cardBg = polish.glassBottom.compositeOver(colors.navyDeep)
         assertReadable("$name textPrimary on wellBackground", colors.textPrimary, polish.wellBackground, cardBg)
         assertReadable("$name textSecondary on wellBackground", colors.textSecondary, polish.wellBackground, cardBg)
-        assertReadable("$name accentGreen on wellBackground", colors.accentGreen, polish.wellBackground, cardBg)
+        assertReadable("$name accent on wellBackground", colors.accent, polish.wellBackground, cardBg)
         assertReadable("$name socYellow on wellBackground", colors.socYellow, polish.wellBackground, cardBg)
         if (colors.isLight) {
             assertReadable("$name textMuted on wellBackground", colors.textMuted, polish.wellBackground, cardBg)
@@ -76,47 +70,13 @@ class BydPolishColorsTest {
     }
 
     @Test
-    fun `chartBarGradientColors preserves vertical fade and readable top contrast in dark and light`() {
-        assertChartBarGradient("Dark", DarkBydColors, DarkBydPolishColors)
-        assertChartBarGradient("Light", LightBydColors, LightBydPolishColors)
-    }
-
-    private fun assertChartBarGradient(name: String, colors: BydColors, polish: BydPolishColors) {
-        val wellBg = polish.wellBackground.compositeOver(colors.navyDeep)
-        val stateAlphas = listOf(0.90f, 1.0f, 0.35f)
-        for (alpha in stateAlphas) {
-            val (top, bottom) = chartBarGradientColors(polish, alpha)
-            assertNotEquals("$name bar gradient collapsed at alpha=$alpha", top, bottom)
-            if (colors.isLight) {
-                assertTrue(
-                    "$name bar top alpha (${top.alpha}) must be >= bottom (${bottom.alpha}) at alpha=$alpha",
-                    top.alpha >= bottom.alpha,
-                )
-            } else {
-                assertTrue(
-                    "$name bar top alpha (${top.alpha}) must exceed bottom (${bottom.alpha}) at alpha=$alpha",
-                    top.alpha > bottom.alpha,
-                )
-            }
-            val minTopContrast = if (alpha >= 0.90f) 3.0f else 1.6f
-            val topRatio = contrastRatio(top.compositeOver(wellBg), wellBg)
-            assertTrue(
-                "$name bar top contrast $topRatio < $minTopContrast at alpha=$alpha",
-                topRatio >= minTopContrast,
-            )
+    fun `chart bars stay readable on the screen, faded ones included`() {
+        for (colors in listOf(DarkBydColors, LightBydColors)) {
+            val full = contrastRatio(colors.accent, colors.navyDark)
+            val faded = contrastRatio(colors.accent.copy(alpha = 0.4f).compositeOver(colors.navyDark), colors.navyDark)
+            assertTrue("bar contrast $full", full >= 3f)
+            assertTrue("faded bar contrast $faded", faded >= 1.6f)
         }
-    }
-
-    @Test
-    fun `socUsesHealthyGradient keeps warning and critical levels pure semantic color`() {
-        assertFalse(socUsesHealthyGradient(-5))
-        assertFalse(socUsesHealthyGradient(0))
-        assertFalse(socUsesHealthyGradient(9))
-        assertFalse(socUsesHealthyGradient(19))
-        assertTrue(socUsesHealthyGradient(20))
-        assertTrue(socUsesHealthyGradient(74))
-        assertTrue(socUsesHealthyGradient(100))
-        assertTrue(socUsesHealthyGradient(120))
     }
 
     @Test
@@ -126,9 +86,7 @@ class BydPolishColorsTest {
     }
 
     @Test
-    fun `soc gauge track stays within clearance stroke and capsule touch targets meet 48 dp`() {
-        assertEquals(SocGaugeStroke, SocGaugeTrackStroke)
-        assertTrue(SocGaugeArcStroke <= SocGaugeTrackStroke)
+    fun `capsule touch targets meet 48 dp`() {
         assertTrue(CapsuleTouchTargetMin >= 48.dp)
     }
 }

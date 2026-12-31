@@ -35,6 +35,10 @@
 -keep class com.k2fsa.sherpa.** { *; }
 -dontwarn com.k2fsa.sherpa.**
 
+# onnxruntime: its native code finds these classes, fields and constructors by name.
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**
+
 # Our TTS sample callback (com.bydmate.app.voice.TtsSamplesCallback) is
 # instantiated in Kotlin and invoked from sherpa native code -- keep name+members.
 -keep class com.bydmate.app.voice.TtsSamplesCallback { *; }

@@ -30,6 +30,9 @@ internal class PushBatchDispatcher(
     private val sessionStartedAt: MutableStateFlow<Long?>,
     scope: CoroutineScope,
 ) {
+    /** Every pushed state in order, for whoever must not miss a short one. Set before the first batch. */
+    var onSnapshot: (DiParsData) -> Unit = {}
+
     private data class EvalWork(
         val steps: List<Pair<String, DiParsData>>,
         val sessionId: Long?,
@@ -88,6 +91,9 @@ internal class PushBatchDispatcher(
             }
         }
         lastData.value?.let(beltProbeLog::onSnapshot)
+        // In order: a drop shorter than a poll tick is only seen here.
+        result.evaluateSteps.forEach { onSnapshot(it.second) }
+        lastData.value?.let(onSnapshot)
         if (result.evaluateSteps.isEmpty()) return
         evalQueue.trySend(EvalWork(result.evaluateSteps, sessionStartedAt.value))
     }

@@ -1293,6 +1293,7 @@ class VoiceControllerSessionTest {
         controller.onPttPressed()
         awaitTrue { controller.listening.value }
         awaitSubscribed(fakeAsr.events)
+        cleared = false // the session itself starts with an empty pop-up
 
         // First utterance completes and arms a 2.5 s clear.
         fakeAsr.events.tryEmit(ContinuousAsrEvent.Utterance("закрой окна"))

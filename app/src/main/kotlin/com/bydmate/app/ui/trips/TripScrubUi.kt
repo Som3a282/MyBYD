@@ -65,7 +65,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.delay
 import org.osmdroid.util.GeoPoint
 import java.util.Locale
@@ -336,12 +335,12 @@ private fun ScrubValue(
 ) {
     val colors = BydTheme.colors
     Column {
-        Text(label, color = colors.textMuted, fontSize = 11.sp, maxLines = 1)
+        Text(label, color = colors.textMuted, fontSize = 13.sp, maxLines = 1)
         Text(
             buildAnnotatedString {
                 withStyle(SpanStyle(color = valueColor)) { append(value) }
                 unit?.let {
-                    withStyle(SpanStyle(fontSize = 13.sp, color = colors.textSecondary, fontWeight = FontWeight.Normal)) {
+                    withStyle(SpanStyle(fontSize = 14.sp, color = colors.textSecondary, fontWeight = FontWeight.Normal)) {
                         append(" $it")
                     }
                 }
@@ -349,7 +348,6 @@ private fun ScrubValue(
             color = colors.textPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
             maxLines = 1
         )
     }
@@ -409,13 +407,13 @@ private fun ScrubButton(
             .heightIn(min = 48.dp)
             .clip(shape)
             .background(colors.navyMid, shape)
-            .border(1.dp, if (on) colors.accentGreen else colors.cardBorder, shape)
+            .border(1.dp, if (on) colors.accent else colors.cardBorder, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        val color = if (on) colors.accentGreen else colors.textPrimary
+        val color = if (on) colors.accent else colors.textPrimary
         Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
         Text(label, color = color, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
@@ -452,7 +450,7 @@ private fun MetricSwitch(hasPower: Boolean, state: ScrubState, modifier: Modifie
                 Text(
                     stringResource(label),
                     color = when {
-                        selected -> colors.accentGreen
+                        selected -> colors.accent
                         enabled -> colors.textSecondary
                         else -> colors.textMuted
                     },
@@ -488,7 +486,7 @@ private fun ScrubLegend(metric: ScrubMetric, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        val textStyle = TextStyle(color = colors.textSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+        val textStyle = TextStyle(color = colors.textSecondary, fontSize = 13.sp)
         Text(
             stringResource(
                 if (metric == ScrubMetric.SPEED) R.string.trip_scrub_legend_speed_min else R.string.trip_scrub_legend_regen
@@ -523,7 +521,7 @@ private fun ScrubChart(data: ScrubData, state: ScrubState, modifier: Modifier = 
     val labelPaint = remember(colors, density) {
         android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
             color = colors.textMuted.toArgb()
-            textSize = with(density) { 10.sp.toPx() }
+            textSize = with(density) { 12.sp.toPx() }
             textAlign = android.graphics.Paint.Align.RIGHT
         }
     }
@@ -707,13 +705,13 @@ private fun ScrubChart(data: ScrubData, state: ScrubState, modifier: Modifier = 
             Text(
                 stringResource(if (metric == ScrubMetric.SPEED) R.string.trip_scrub_chart_speed else R.string.trip_scrub_chart_power),
                 color = colors.textMuted,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 maxLines = 1
             )
             Text(
                 if (data.hasPower) "" else stringResource(R.string.trip_scrub_no_power_hint),
                 color = colors.textMuted,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)

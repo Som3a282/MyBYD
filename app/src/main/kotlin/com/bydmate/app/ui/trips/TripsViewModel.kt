@@ -13,6 +13,8 @@ import com.bydmate.app.data.nativestack.VehicleKindMonitor
 import com.bydmate.app.data.repository.SettingsRepository
 import com.bydmate.app.data.repository.TripRepository
 import com.bydmate.app.R
+import com.bydmate.app.domain.stats.StatsPeriod
+import com.bydmate.app.domain.stats.previousRange
 import com.bydmate.app.util.CalendarPeriods
 import com.bydmate.app.util.appLanguageTag
 import com.bydmate.app.util.appLocaleFor
@@ -22,6 +24,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -32,7 +35,13 @@ import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
-enum class TripPeriod { TODAY, WEEK, MONTH, YEAR, ALL }
+enum class TripPeriod(val stats: StatsPeriod?) {
+    TODAY(StatsPeriod.DAY),
+    WEEK(StatsPeriod.WEEK),
+    MONTH(StatsPeriod.MONTH),
+    YEAR(StatsPeriod.YEAR),
+    ALL(null),
+}
 enum class TripFilter { ALL, TRIPS_ONLY, STOPS_ONLY }
 
 enum class ChartMetric { PER_100, KWH, COST }
@@ -108,6 +117,8 @@ data class TripsUiState(
     val totalCost: Double = 0.0,
     val mapTileSource: String = SettingsRepository.DEFAULT_MAP_TILE_SOURCE,
     val vehicleKind: VehicleKind = VehicleKind.UNKNOWN,
+    /** Trips of the same stretch of the period before, null while unknown or for "all time". */
+    val previousTrips: List<TripEntity>? = null,
 )
 
 @HiltViewModel
@@ -144,6 +155,7 @@ class TripsViewModel @Suppress("LongParameterList") constructor(
     // True while loadTrips() has not yet emitted trips for the active period/filter;
     // prevents setChartMetric() from rebuilding bars out of the previous query's trips.
     private var awaitingTripsLoad: Boolean = false
+    private var previousJob: Job? = null
     private val chartRevision = java.util.concurrent.atomic.AtomicLong(0L)
     private val localeRevision = java.util.concurrent.atomic.AtomicLong(0L)
     private val localePrefs = appContext.getSharedPreferences(LocalePreferences.FILE, Context.MODE_PRIVATE)
@@ -328,6 +340,7 @@ class TripsViewModel @Suppress("LongParameterList") constructor(
         chartJob?.cancel()
         localeJob?.cancel()
         awaitingTripsLoad = true
+        loadPreviousPeriod()
         loadJob = viewModelScope.launch {
             val period = _uiState.value.period
             val (from, to) = dateRangeFor(period)
@@ -355,6 +368,17 @@ class TripsViewModel @Suppress("LongParameterList") constructor(
                     rebuildChart()
                 }
             }
+        }
+    }
+
+    private fun loadPreviousPeriod() {
+        previousJob?.cancel()
+        _uiState.update { it.copy(previousTrips = null) }
+        val state = _uiState.value
+        val range = previousRange(state.period.stats ?: return, System.currentTimeMillis())
+        previousJob = viewModelScope.launch {
+            val trips = tripRepository.getTripsByDateRange(range.first, range.last).firstOrNull().orEmpty()
+            _uiState.update { it.copy(previousTrips = filterTripsByType(trips, state.filter)) }
         }
     }
 

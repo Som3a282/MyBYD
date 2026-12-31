@@ -35,9 +35,29 @@ internal object ArabicVoiceText {
     private val AFTER_WA: Set<String> = TENS.keys + setOf(
         "افتح", "فتح", "نزل", "انزل", "اخفض", "خفض", "اقفل", "قفل", "اغلق", "سكر", "ارفع", "طلع", "وارب", "هوي",
         "اضبط", "ظبط", "خلي", "حط", "اجعل", "شغل", "فعل", "اطفي", "طفي", "وقف", "اوقف", "الغي", "عطل", "سخن", "دفي",
-        "برد", "زود", "وطي", "قلل", "اكتم", "نور", "ولع", "شيل", "امسح", "حول", "خدني", "خذني", "وديني", "امن",
+        "برد", "زود", "وطي", "قلل", "اكتم", "نور", "ولع", "شيل", "امسح", "اطوي", "ضم", "افرد", "حول", "خدني", "خذني", "وديني", "امن",
         "كمان", "ايضا", "بعدين", "بعدها",
     )
+    /** Imperatives as spoken to a man; people speak to the assistant either way: «افتح», «افتحي», «افتحيلي». */
+    private val VERBS: Set<String> = setOf(
+        "افتح", "نزل", "انزل", "اخفض", "خفض", "اقفل", "قفل", "اغلق", "سكر", "ارفع", "طلع", "وارب", "اضبط", "ظبط", "حط",
+        "اجعل", "غير", "شغل", "فعل", "وقف", "اوقف", "عطل", "سخن", "برد", "زود", "قلل", "اكتم", "نور", "ولع", "شيل", "امسح",
+        "اطوي", "ضم", "لم", "افرد",
+        "حول", "روح", "رجع", "فك", "ارسم", "احسب", "جهز",
+    )
+    private val VERB_ENDINGS = listOf("يلي", "لي", "ي")
+
+    /** «ممكن تفتحي الشباك»: a request in the present tense. */
+    private val PRESENT: Map<String, String> = mapOf(
+        "تفتح" to "افتح", "تقفل" to "اقفل", "تغلق" to "اغلق", "تنزل" to "نزل", "ترفع" to "ارفع", "تشغل" to "شغل",
+        "تطفي" to "اطفي", "توقف" to "وقف", "تزود" to "زود", "تقلل" to "قلل", "توطي" to "وطي", "تخلي" to "خلي",
+        "تظبط" to "ظبط", "تحط" to "حط", "تسخن" to "سخن", "تبرد" to "برد",
+        "تطوي" to "اطوي", "تضم" to "ضم", "تلم" to "لم", "تفرد" to "افرد",
+    )
+    private val NOT_A_REQUEST = setOf("لا", "ما", "مش", "بلاش", "لم", "لن")
+
+    /** «شغلي» is also "my work": a command always goes on after its verb. */
+    private const val MY_WORK = "شغلي"
     private val TO_NUMBER = Regex("(?<!\\p{L})ل(?=\\p{Nd})")
     private const val MIN_ARTICLE_WORD = 5
     private val TEEN_SUFFIX: Set<String?> = setOf("عشر", "عشره")
@@ -56,7 +76,21 @@ internal object ArabicVoiceText {
                 addWord(raw, out)
             }
         }
-        return out
+        return out.mapIndexed { i, word ->
+            when {
+                word == MY_WORK && i == out.lastIndex -> word
+                out.getOrNull(i - 1) in NOT_A_REQUEST -> word
+                else -> imperative(word) ?: word
+            }
+        }
+    }
+
+    /** [word] as the plain imperative the command table is written in, or null when it is no such verb. */
+    fun imperative(word: String): String? {
+        PRESENT[word]?.let { return it }
+        return VERB_ENDINGS.firstNotNullOfOrNull { ending ->
+            word.removeSuffix(ending).takeIf { it != word }?.let { PRESENT[it] ?: it.takeIf(VERBS::contains) }
+        }
     }
 
     /** Number words as digits: خمسه و عشرين -> 25, خمسه عشر -> 15, حداشر -> 11. */
@@ -102,7 +136,7 @@ internal object ArabicVoiceText {
     private fun startsWithJoiningWaw(word: String): Boolean {
         if (word.length < 2 || word[0] != 'و') return false
         val rest = word.substring(1)
-        return rest in AFTER_WA || rest.startsWith("ال") && rest.length >= MIN_ARTICLE_WORD
+        return rest in AFTER_WA || imperative(rest) != null || rest.startsWith("ال") && rest.length >= MIN_ARTICLE_WORD
     }
 
     /** One word without its article: "الشباك" -> "شباك", "للنص" -> "ل", "نص", "في الميه" -> "بالميه". */

@@ -83,10 +83,10 @@ class NativeParsReaderHybridTest {
             auto, settingsWithCapacity(), helper, gateFixedAt(BatchMode.ACTIVE), kindMonitor(VehicleKind.HYBRID),
         ).fetch()
 
-        assertEquals(95 + 11, items.captured.size)
+        assertEquals(96 + 11, items.captured.size)
         assertEquals(
             FidMap.entries.map { Triple(it.transact, it.device, it.fid) },
-            items.captured.take(95).map { Triple(it.tx, it.dev, it.fid) },
+            items.captured.take(96).map { Triple(it.tx, it.dev, it.fid) },
         )
         assertEquals(
             listOf(
@@ -96,7 +96,7 @@ class NativeParsReaderHybridTest {
                 Triple(5, 1039, 1178624024), Triple(5, 1039, 1178624040),
                 Triple(5, 1039, 1178624016), Triple(5, 1039, 1178624032),
             ),
-            items.captured.drop(95).map { Triple(it.tx, it.dev, it.fid) },
+            items.captured.drop(96).map { Triple(it.tx, it.dev, it.fid) },
         )
     }
 
@@ -111,7 +111,7 @@ class NativeParsReaderHybridTest {
             auto, settingsWithCapacity(), helper, gateFixedAt(BatchMode.ACTIVE), kindMonitor(VehicleKind.UNKNOWN),
         ).fetch()
 
-        assertEquals(95, items.captured.size)
+        assertEquals(96, items.captured.size)
     }
 
     @Test

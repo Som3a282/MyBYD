@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bydmate.app.R
@@ -62,7 +61,6 @@ fun TrashZoneView(active: Boolean) {
                     text = "✕",
                     fontSize = 22.sp,
                     color = if (active) colors.onDanger else colors.socRed.copy(alpha = 0.9f),
-                    fontFamily = FontFamily.Monospace,
                 )
             }
         }
@@ -72,7 +70,6 @@ fun TrashZoneView(active: Boolean) {
                    else stringResource(R.string.widget_trash_hint),
             fontSize = 11.sp,
             color = if (active) colors.socRed else colors.textMuted,
-            fontFamily = FontFamily.Monospace,
         )
     }
 }

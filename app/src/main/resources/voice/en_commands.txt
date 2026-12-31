@@ -143,6 +143,9 @@ solo <roof> <little> => 天窗通风
 rule shade: sunshade|sunroof shade|shade
 <open_lid> (sunshade|sunroof shade) => 遮阳帘打开
 <close_lid> (sunshade|sunroof shade) => 遮阳帘关闭
+(<open_lid>|<close_lid>|<set>) (sunshade|sunroof shade) [to] <half> => 遮阳帘打开50
+(stop|halt|pause) (sunshade|sunroof shade) => 遮阳帘停止
+(stop|halt|pause) <roof> => 天窗停止
 
 # Windows and the sunroof together.
 <open_lid> <all_wins> (and|and also) <roof> => 车窗全开 + 天窗打开100
@@ -177,6 +180,9 @@ solo {seat_pre} <heat_noun> => {seat_pre}座椅加热1档
 solo {seat_pre} <heat_noun> {seat_lvl} => {seat_pre}座椅加热{seat_lvl}档
 <off> {seat_pre} <heat_noun> => {seat_pre}座椅加热关闭
 <off> <heat_noun> for {seat_for} => {seat_for}座椅加热关闭
+rule any_seat: (any|all|both) (seat|seats|seating)
+<close_lid> {seat_pre} <heat_noun> => {seat_pre}座椅加热关闭
+(<off>|<close_lid>) <any_seat> <heat_noun> => 主驾座椅加热关闭 + 副驾座椅加热关闭
 
 <on> {seat_pre} <cool_noun> => {seat_pre}座椅通风1档
 <on> <cool_noun> for {seat_for} => {seat_for}座椅通风1档
@@ -200,12 +206,17 @@ heat steering wheel and seats => 方向盘加热 + 主驾座椅加热1档 + 副�
 rule mirror_heat: mirror heating|mirror heat|mirror heater|heated mirrors|mirrors heating
 <on> <mirror_heat> => 后视镜加热
 <off> <mirror_heat> => 关闭后视镜加热
+rule mirrors: [my|side|wing|both|car] (mirrors|mirror)
+(fold|fold in|tuck in|<close_lid>) <mirrors> => 后视镜折叠
+fold <mirrors> in => 后视镜折叠
+(unfold|fold out|<open_lid>) <mirrors> => 后视镜展开
+fold <mirrors> out => 后视镜展开
 
 # ---- Climate -------------------------------------------------------------------------------
 
 rule ac: ac|air conditioning|air conditioner|climate|climate control
-<on> <ac> => 自动空调
-<off> <ac> => 关闭空调
+(<on>|<open_lid>|start) <ac> => 自动空调
+(<off>|<close_lid>|stop) <ac> => 关闭空调
 <on> auto <ac> => 自动空调 + 空调自动
 <set> <ac> to auto => 自动空调 + 空调自动
 solo <ac> auto => 自动空调 + 空调自动
@@ -215,6 +226,13 @@ solo <ac> auto => 自动空调 + 空调自动
 rule defrost: windshield defrost|windshield defroster|front defrost|front defroster
 <on> <defrost> => 吹前挡
 <off> <defrost> => 关闭吹前挡
+rule pane: window|windows|windshield|windscreen|front window|front glass|glass
+rule foggy: foggy|fogged|fogged up|fogging up|fogging|steamed up|steamy|misty|misted up
+rule fogword: fog|mist|steam
+solo [my] <pane> [is|are] [all|so|very] <foggy> => 吹前挡
+solo there is <fogword> on [my] <pane> => 吹前挡
+(clear|remove) <fogword> [from <pane>] => 吹前挡
+(defog|demist|defrost) [<pane>] => 吹前挡
 
 # Blow direction (ac_wind_mode 1..5).
 list airflow: face => 吹面 ;
@@ -227,14 +245,23 @@ solo airflow [to] {airflow} => {airflow}
 
 range temp: 16..33
 rule deg: degree|degrees
-<set> [temperature|climate|ac] [to] {temp} <deg> => 设置温度{temp}
-<set> (temperature|climate) [to] {temp} => 设置温度{temp}
+rule tprep: to|at|on
+<set> [[cabin] temperature|<ac>|<ac> temperature|temperature of <ac>] [<tprep>] {temp} <deg> => 设置温度{temp}
+<set> ([cabin] temperature|<ac>|<ac> temperature|temperature of <ac>) [<tprep>] {temp} => 设置温度{temp}
+(<on>|turn|start) <ac> <tprep> {temp} [<deg>] => 设置温度{temp}
+turn <ac> on <tprep> {temp} [<deg>] => 设置温度{temp}
+(make|keep) (it|temperature|<ac>) [<tprep>] {temp} <deg> => 设置温度{temp}
+(make|keep) (temperature|<ac>) [<tprep>] {temp} => 设置温度{temp}
+solo <ac> [<tprep>] {temp} [<deg>] => 设置温度{temp}
 solo temperature [to] {temp} [<deg>] => 设置温度{temp}
 solo {temp} <deg> => 设置温度{temp}
+rule temp_up: turn up|raise|increase
+rule temp_down: turn down|lower|decrease
+(<temp_up>|<temp_down>) (temperature|<ac>) to {temp} [<deg>] => 设置温度{temp}
 
-make it warmer|im cold|i am cold|increase temperature|temperature up => TEMP +1
+make it warmer|im cold|i am cold|<temp_up> temperature|turn temperature up|temperature up => TEMP +1
 solo warmer => TEMP +1
-make it cooler|its hot [in here]|it is hot [in here]|im hot|i am hot|decrease temperature|temperature down => TEMP -1
+make it cooler|its hot [in here]|it is hot [in here]|im hot|i am hot|<temp_down> temperature|turn temperature down|temperature down => TEMP -1
 solo cooler => TEMP -1
 
 # Fan speed 1..7.

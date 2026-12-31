@@ -9,7 +9,7 @@ import org.json.JSONObject
 
 internal val VEHICLE_DEVICES = listOf(
     "window", "sunroof", "sunshade", "climate", "seat", "steering", "light",
-    "trunk", "locks", "drive_mode", "fridge", "spoiler", "wiper", "hud", "battery_preheat",
+    "trunk", "locks", "drive_mode", "fridge", "spoiler", "wiper", "hud", "battery_preheat", "mirrors",
 )
 
 internal val AUTOMATION_TRIGGER_KINDS = listOf(
@@ -91,7 +91,7 @@ private fun JSONArray.addControlSchemas() {
             "seat(driver/passenger heat/vent 0..5; rear_left/rear_right heat 0..2); steering(heat 0..5/off); " +
             "light(ambient/drl/interior/hazard/rear_logo, on/off); trunk(rear/front, open/close); locks(lock/unlock); " +
             "drive_mode(eco/normal/sport/snow/sand/mud/mountain/rock/smart); fridge(cool -6..6/heat 35..50/off); " +
-            "spoiler(up/down/auto); wiper(up/park); hud/battery_preheat(on/off).",
+            "spoiler(up/down/auto); wiper(up/park); mirrors(fold/unfold); hud/battery_preheat(on/off).",
         JSONObject()
             .put("device", prop("string", enum = VEHICLE_DEVICES))
             .put("target", prop("string", "Зона/элемент"))

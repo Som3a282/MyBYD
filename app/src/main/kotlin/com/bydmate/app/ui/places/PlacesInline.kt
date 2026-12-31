@@ -97,7 +97,7 @@ fun PlacesInlineContent(viewModel: PlacesViewModel = hiltViewModel()) {
         Text(
             text = stringResource(R.string.places_empty),
             color = colors.textMuted,
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
@@ -124,11 +124,11 @@ fun PlacesInlineContent(viewModel: PlacesViewModel = hiltViewModel()) {
             .heightIn(min = 48.dp),
         shape = RoundedCornerShape(8.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = colors.accentGreen,
-            contentColor = colors.onAccent
+            containerColor = colors.actionFill,
+            contentColor = colors.onAction
         )
     ) {
-        Text(stringResource(R.string.places_add_button), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        Text(stringResource(R.string.places_add_button), fontSize = 15.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -159,19 +159,19 @@ private fun PlaceRow(
                 Text(
                     text = place.name,
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     text = stringResource(R.string.places_row_coords, place.lat, place.lon, place.radiusM),
                     color = colors.textSecondary,
-                    fontSize = 12.sp
+                    fontSize = 13.sp
                 )
                 if (inUse) {
                     Text(
                         text = stringResource(R.string.places_row_in_use, usageCount),
                         color = colors.textMuted,
-                        fontSize = 11.sp
+                        fontSize = 13.sp
                     )
                 }
             }
@@ -183,7 +183,7 @@ private fun PlaceRow(
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = stringResource(R.string.places_edit_content_description),
-                        tint = colors.accentGreen,
+                        tint = colors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }

@@ -27,7 +27,7 @@ internal fun cellDeltaColor(
     // subtraction noise (3.43 - 3.34 = 0.0899999…).
     val mv = Math.round(delta * 1000.0) / 1000.0
     return when {
-        mv < 0.050 -> colors.accentGreen
+        mv < 0.050 -> colors.socGreen
         mv < 0.090 -> colors.socYellow
         else -> colors.socRed
     }
@@ -44,7 +44,7 @@ internal fun cellMinVoltageColor(
     colors: BydColors = DarkBydColors,
 ): Color = when {
     min == null -> colors.textPrimary
-    min >= 3.0 -> colors.accentGreen
+    min >= 3.0 -> colors.socGreen
     min >= 2.8 -> colors.socYellow
     else -> colors.socRed
 }
@@ -55,7 +55,7 @@ internal fun calibrationLevelColor(
     colors: BydColors = DarkBydColors,
 ): Color = when (level) {
     null -> colors.textPrimary
-    BatteryCalibration.Level.GOOD -> colors.accentGreen
+    BatteryCalibration.Level.GOOD -> colors.socGreen
     BatteryCalibration.Level.WARN -> colors.socYellow
     BatteryCalibration.Level.BAD -> colors.socRed
 }
@@ -66,7 +66,7 @@ internal fun avgSocColor(
     colors: BydColors = DarkBydColors,
 ): Color = when {
     v == null -> colors.textPrimary
-    v < 65 -> colors.accentGreen
+    v < 65 -> colors.socGreen
     v <= 85 -> colors.socYellow
     else -> colors.socRed
 }
@@ -77,7 +77,7 @@ internal fun insulationColor(
     colors: BydColors = DarkBydColors,
 ): Color = when {
     mohm == null -> colors.textPrimary
-    mohm >= 1.0 -> colors.accentGreen
+    mohm >= 1.0 -> colors.socGreen
     mohm >= 0.5 -> colors.socYellow
     else -> colors.socRed
 }
@@ -90,7 +90,7 @@ internal fun voltage12vColor(
     v == null -> colors.textPrimary
     v < BatteryThresholds.V12_CRIT -> colors.socRed
     v < BatteryThresholds.V12_WARN -> colors.socYellow
-    else -> colors.accentGreen
+    else -> colors.socGreen
 }
 
 /** Battery temperature, the same rule as the home screen: cold or warm yellow, overheated red. */
@@ -101,5 +101,5 @@ internal fun batTempColor(
     null -> colors.textPrimary
     2 -> colors.socRed
     1 -> colors.socYellow
-    else -> colors.accentGreen
+    else -> colors.socGreen
 }

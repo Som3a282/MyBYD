@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -66,7 +65,7 @@ fun TripTemperatureScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Header(onBack = onBack)
@@ -106,7 +105,7 @@ private fun Header(onBack: () -> Unit) {
         Text(
             stringResource(R.string.trips_temp_period_all),
             color = colors.textMuted,
-            fontSize = 11.sp
+            fontSize = 13.sp
         )
     }
 }
@@ -123,7 +122,7 @@ private fun ChartCard(stats: TripTemperatureStats, chartHeight: Dp) {
                     stats.tripsWithTemp,
                 ),
                 color = colors.textSecondary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 modifier = Modifier.padding(top = 12.dp),
             )
             return@TechCard
@@ -136,7 +135,7 @@ private fun ChartCard(stats: TripTemperatureStats, chartHeight: Dp) {
                 Text(
                     stringResource(R.string.trips_temp_narrow_note, signed(lo), signed(hi)),
                     color = colors.textMuted,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -234,7 +233,7 @@ private fun ScatterChart(stats: TripTemperatureStats) {
             color = colors.textMuted.toArgb()
             textSize = 11f * density
             isAntiAlias = true
-            typeface = android.graphics.Typeface.MONOSPACE
+            typeface = android.graphics.Typeface.DEFAULT
         }
     }
 
@@ -335,12 +334,12 @@ private fun StatsCard(stats: TripTemperatureStats) {
         TechRow(
             stringResource(R.string.trips_temp_winter_diff),
             stats.winterHigherPercent?.let { stringResource(R.string.trips_temp_percent, signed(it)) } ?: DASH,
-            valueColor = if (stats.winterHigherPercent != null) colors.accentGreen else colors.textPrimary,
+            valueColor = if (stats.winterHigherPercent != null) colors.socGreen else colors.textPrimary,
         )
         Box(modifier = Modifier.padding(top = 10.dp)) {
             SectionHeader(stringResource(R.string.trips_temp_verdict_header))
         }
-        Text(verdictText(stats), color = colors.textSecondary, fontSize = 12.sp)
+        Text(verdictText(stats), color = colors.textSecondary, fontSize = 13.sp)
     }
 }
 

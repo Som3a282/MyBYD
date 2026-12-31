@@ -35,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -249,7 +248,7 @@ private fun LanguageNeedCard(
                 if (progress != null) {
                     LinearProgressIndicator(
                         progress = { (progress / 100f).coerceIn(0f, 1f) },
-                        color = colors.accentGreen,
+                        color = colors.accent,
                         trackColor = colors.cardSurface,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -263,13 +262,13 @@ private fun LanguageNeedCard(
                     Text(
                         text = stringResource(phaseRes, progress),
                         color = colors.textSecondary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                     )
                 } else if (errorText != null) {
                     Text(
                         text = errorText,
                         color = colors.socRed,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                     )
                 }
             }
@@ -463,7 +462,7 @@ private fun MiniMaxSettingsCard(
                     Text(
                         text = stringResource(R.string.settings_conn_api_key_label),
                         color = colors.textPrimary,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
                     )
                     Text(
@@ -471,8 +470,8 @@ private fun MiniMaxSettingsCard(
                             if (state.minimaxKeySet) R.string.setup_key_saved
                             else R.string.settings_conn_key_not_set,
                         ),
-                        color = if (state.minimaxKeySet) colors.accentGreen else colors.textSecondary,
-                        fontSize = 13.sp,
+                        color = if (state.minimaxKeySet) colors.accent else colors.textSecondary,
+                        fontSize = 14.sp,
                     )
                 }
                 FlowRow(
@@ -549,7 +548,7 @@ internal fun AssistantButtonPage(
                 Text(
                     text = stringResource(R.string.setup_btn_hint),
                     color = colors.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                 )
             }
             Text(
@@ -601,7 +600,7 @@ internal fun AssistantButtonPage(
             Icon(
                 imageVector = Icons.Outlined.RadioButtonChecked,
                 contentDescription = null,
-                tint = colors.accentGreen,
+                tint = colors.accent,
                 modifier = Modifier.size(24.dp),
             )
             Text(
@@ -647,6 +646,55 @@ internal fun AssistantMorePage(
                 onCheckedChange = { viewModel.setCloseAfterCommand(it) },
             )
             SettingDivider()
+            SettingToggleRow(
+                title = stringResource(R.string.settings_voice_seat_aware_label),
+                traceId = "seat_aware",
+                description = stringResource(R.string.settings_voice_seat_aware_description),
+                checked = state.seatAware,
+                onCheckedChange = { viewModel.setSeatAware(it) },
+            )
+            SettingDivider()
+            SettingToggleRow(
+                title = stringResource(R.string.settings_voice_wake_label),
+                traceId = "wake_word",
+                description = stringResource(R.string.settings_voice_wake_description),
+                checked = state.wakeWord,
+                onCheckedChange = { viewModel.setWakeWord(it) },
+            )
+            SettingDivider()
+            SettingToggleRow(
+                title = stringResource(R.string.settings_voice_understand_label),
+                traceId = "understand_more",
+                description = stringResource(R.string.settings_voice_understand_description),
+                checked = state.understandMore,
+                onCheckedChange = { viewModel.setUnderstandMore(it) },
+            )
+            SettingDivider()
+            BothLanguagesRow(state, viewModel)
+            SettingToggleRow(
+                title = stringResource(R.string.settings_voice_ready_greeting_label),
+                traceId = "ready_greeting",
+                description = stringResource(R.string.settings_voice_ready_greeting_description),
+                checked = state.readyGreeting,
+                onCheckedChange = { viewModel.setReadyGreeting(it) },
+            )
+            if (state.readyGreeting) {
+                SettingsTextField(
+                    label = stringResource(R.string.settings_voice_ready_greeting_text_label),
+                    value = state.readyGreetingText,
+                    onValueChange = { viewModel.setReadyGreetingText(it) },
+                    keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
+                )
+                SettingHint(
+                    stringResource(
+                        R.string.settings_voice_ready_greeting_text_hint,
+                        com.bydmate.app.voice.ReadyGreetingText.ready(VoiceLanguage.fromCode(state.voiceLanguage), null),
+                    ),
+                )
+            }
+            SettingDivider()
+            LockChimeRows(state, viewModel)
+            SettingDivider()
             SettingActionRow(
                 title = stringResource(R.string.settings_voice_journal_entry_title),
                 description = stringResource(R.string.settings_voice_journal_entry_description),
@@ -669,7 +717,7 @@ internal fun AssistantMorePage(
                 secondButtonEnabled = state.agentEnabled,
             )
             state.modelTestResult?.let {
-                Text(it, color = colors.textSecondary, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                Text(it, color = colors.textSecondary, fontSize = 13.sp)
             }
             SettingDivider()
             SettingHint(stringResource(R.string.agent_model_shared_caption))
@@ -709,12 +757,12 @@ private fun GigaAmModelCard(spec: AsrModelSpec, state: SettingsUiState, viewMode
                 Text(
                     stringResource(phaseLabel, progress),
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
                 )
                 CircularProgressIndicator(
                     modifier = Modifier.size(20.dp),
-                    color = colors.accentGreen,
+                    color = colors.accent,
                 )
             } else {
                 SettingStatusRow(
@@ -742,7 +790,7 @@ private fun GigaAmModelCard(spec: AsrModelSpec, state: SettingsUiState, viewMode
                                 stringResource(R.string.settings_asr_gigaam_download_failed)
                             },
                             color = colors.socRed,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             modifier = Modifier.padding(vertical = 4.dp),
                         )
                     }
@@ -788,7 +836,7 @@ private fun NativeAssistantCard(state: SettingsUiState, viewModel: SettingsViewM
                 Text(
                     stringResource(R.string.settings_voice_disable_native_confirm_body),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 19.sp,
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
@@ -798,7 +846,7 @@ private fun NativeAssistantCard(state: SettingsUiState, viewModel: SettingsViewM
                     onClick = { viewModel.confirmDisableNativeAssistant() },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(stringResource(R.string.settings_voice_disable_native_confirm_button), color = colors.accentGreen)
+                    Text(stringResource(R.string.settings_voice_disable_native_confirm_button), color = colors.accent)
                 }
             },
             dismissButton = {

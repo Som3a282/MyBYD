@@ -12,11 +12,11 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-@Suppress("LargeClass") // flat codec + preview contract covering all 64 allowlisted fields
+@Suppress("LargeClass") // flat codec + preview contract covering all 68 allowlisted fields
 class SetupPresetCodecTest {
 
-    @Suppress("LongMethod") // flat fixture table covering all 64 allowlisted setup fields
-    private fun full64Values(): Map<SetupField, SetupValue> = mapOf(
+    @Suppress("LongMethod") // flat fixture table covering all 68 allowlisted setup fields
+    private fun allFieldValues(): Map<SetupField, SetupValue> = mapOf(
         SetupField.APP_LANGUAGE to SetupValue.Str("ar"),
         SetupField.APP_FONT_SCALE to SetupValue.FloatVal(1.15f),
         SetupField.APP_UNITS to SetupValue.Str("km"),
@@ -82,6 +82,10 @@ class SetupPresetCodecTest {
         SetupField.ASSISTANT_AGENT_GENDER to SetupValue.Str("m"),
         SetupField.ASSISTANT_AGENT_PERSONA to SetupValue.Str("navigator"),
         SetupField.ASSISTANT_CLOSE_AFTER_COMMAND to SetupValue.Bool(true),
+        SetupField.ASSISTANT_SEAT_AWARE to SetupValue.Bool(true),
+        SetupField.ASSISTANT_WAKE_WORD to SetupValue.Bool(true),
+        SetupField.ASSISTANT_UNDERSTAND_MORE to SetupValue.Bool(false),
+        SetupField.ASSISTANT_READY_GREETING to SetupValue.Bool(true),
         SetupField.ASSISTANT_TTS_ENABLED to SetupValue.Bool(true),
         SetupField.ASSISTANT_TTS_RATE to SetupValue.FloatVal(1.1f),
         SetupField.ASSISTANT_TTS_LIVELINESS to SetupValue.IntVal(40),
@@ -109,8 +113,8 @@ class SetupPresetCodecTest {
 
     // --- Export & Round-trip ---
 
-    @Test fun `export header and full 64-field round-trip`() {
-        val input = SetupPreset(name = "Трасса", values = full64Values())
+    @Test fun `export header and every-field round-trip`() {
+        val input = SetupPreset(name = "Трасса", values = allFieldValues())
         assertEquals(SetupField.entries.size, input.values.size)
 
         val json = SetupPresetCodec.exportJson(input, "4.6.0")
@@ -124,7 +128,7 @@ class SetupPresetCodecTest {
         val parsed = SetupPresetCodec.parse(json) as SetupPresetParseResult.Ok
         assertEquals("Трасса", parsed.preset.name)
         assertTrue(parsed.preset.ignoredKeys.isEmpty())
-        assertEquals(64, parsed.preset.values.size)
+        assertEquals(68, parsed.preset.values.size)
 
         assertEquals(
             SetupValue.StrList(listOf("com.example.a", "com.example.b")),
@@ -171,8 +175,8 @@ class SetupPresetCodecTest {
 
     // --- Security / Exclusion Invariant ---
 
-    @Test fun `security exclusion invariant holds for all 64 fields`() {
-        assertEquals(64, SetupField.entries.size)
+    @Test fun `security exclusion invariant holds for all 68 fields`() {
+        assertEquals(68, SetupField.entries.size)
         val forbiddenKeys = setOf(
             "battery_capacity_kwh",
             "home_tariff",

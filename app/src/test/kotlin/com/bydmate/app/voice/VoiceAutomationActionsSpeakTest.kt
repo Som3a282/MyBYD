@@ -45,6 +45,7 @@ class VoiceAutomationActionsSpeakTest {
         ttsEngine: TtsEngine = mockk(relaxed = true) {
             every { speaking } returns MutableStateFlow(false)
             every { speak(any()) } returns speakOk
+            every { notReadyReason() } returns null
         },
         audioCapture: AudioCapture = mockk(relaxed = true),
         orchestrator: AgentOrchestrator = mockk(relaxed = true),

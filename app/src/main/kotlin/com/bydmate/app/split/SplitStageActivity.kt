@@ -92,7 +92,7 @@ class SplitStageActivity : ComponentActivity() {
                     Text(
                         text = "MyBYD",
                         color = colors.textMuted.copy(alpha = 0.25f),
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                     )
                 }
             }

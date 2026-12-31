@@ -71,7 +71,7 @@ fun PostRestoreDialog(viewModel: PostRestoreViewModel) {
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(stringResource(R.string.post_restore_intro), color = colors.textSecondary, fontSize = 13.sp)
+                    Text(stringResource(R.string.post_restore_intro), color = colors.textSecondary, fontSize = 14.sp)
                     current.items.forEach { item ->
                         when (item) {
                             PostRestoreItem.Overlay -> ActionRow(
@@ -102,7 +102,7 @@ fun PostRestoreDialog(viewModel: PostRestoreViewModel) {
                         }
                     }
                     if (PostRestoreNotice.REBOOT in current.notices) {
-                        Text(stringResource(R.string.post_restore_reboot), color = colors.textPrimary, fontSize = 13.sp)
+                        Text(stringResource(R.string.post_restore_reboot), color = colors.textPrimary, fontSize = 14.sp)
                     }
                 }
             }
@@ -119,9 +119,9 @@ fun PostRestoreDialog(viewModel: PostRestoreViewModel) {
 private fun ActionRow(label: String, button: String, onClick: () -> Unit) {
     val colors = BydTheme.colors
     Row(modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = colors.textPrimary, fontSize = 13.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
+        Text(label, color = colors.textPrimary, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
         TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(button, color = colors.accentGreen)
+            Text(button, color = colors.accent)
         }
     }
 }
@@ -139,7 +139,7 @@ private fun DownloadRow(
     if (percent == null) {
         Column {
             ActionRow(label, button, onClick)
-            if (download.failed) Text(failedText, color = colors.textSecondary, fontSize = 12.sp)
+            if (download.failed) Text(failedText, color = colors.textSecondary, fontSize = 13.sp)
         }
     } else {
         val progress = if (download.unpacking) {
@@ -148,8 +148,8 @@ private fun DownloadRow(
             stringResource(R.string.settings_voice_model_downloading, percent)
         }
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(label, color = colors.textPrimary, fontSize = 13.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
-            Text(progress, color = colors.textSecondary, fontSize = 12.sp)
+            Text(label, color = colors.textPrimary, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
+            Text(progress, color = colors.textSecondary, fontSize = 13.sp)
         }
     }
 }

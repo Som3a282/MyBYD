@@ -3,6 +3,7 @@ package com.bydmate.app.voice.online
 import android.util.Log
 import com.bydmate.app.diagnostics.Trace
 import com.bydmate.app.diagnostics.TraceArea
+import com.bydmate.app.voice.SpokenPcm
 import com.bydmate.app.voice.TtsEngine
 import com.bydmate.app.voice.TtsGender
 import kotlinx.coroutines.CancellationException
@@ -87,6 +88,8 @@ class TtsRouter @Suppress("LongParameterList") constructor( // DI-provided lambd
         return runCatching { runBlocking { backend.configured() } }.getOrDefault(false)
     }
 
+    override fun notReadyReason(): TtsEngine.NotReady? = if (onlineBackend() == null) delegate.notReadyReason() else null
+
     override fun speak(text: String): Boolean {
         if (text.isBlank()) return false
         val backend = onlineBackend()
@@ -136,6 +139,11 @@ class TtsRouter @Suppress("LongParameterList") constructor( // DI-provided lambd
     }
 
     override fun reload() = delegate.reload()
+
+    /** Always by the voice on the car: it is needed with no network too. */
+    override suspend fun render(text: String): SpokenPcm? = delegate.render(text)
+
+    override fun prepare(text: String): Boolean = onlineBackend() != null || delegate.prepare(text)
 
     /** Loads the offline model ahead of time only when it is the engine that will speak;
      *  with an online source selected the sherpa model would sit in memory unused, and the

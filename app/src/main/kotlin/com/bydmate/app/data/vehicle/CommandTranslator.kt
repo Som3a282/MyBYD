@@ -159,6 +159,10 @@ object CommandTranslator {
         "后视镜加热"   to Resolved("defrost_rear_on",  1),
         "关闭后视镜加热" to Resolved("defrost_rear_off", 0),
 
+        // ── Door mirrors ── LIVE_VALIDATED on a Sealion 06, through MirrorFoldChannel ──
+        "后视镜折叠" to Resolved("mirrors_fold",   1),
+        "后视镜展开" to Resolved("mirrors_unfold", 2),
+
         // ── Steering wheel heat ── CANDIDATE (dev=1023 carve-out, 2=on / 1=off) ──
         // VehicleApiImpl routes both through SteeringHeatChannel (state readback +
         // dev=1000 fallback) instead of a bare write.

@@ -96,10 +96,15 @@ object CarVisualCatalog {
     fun allMappedAutoTypes(): Set<Int> = autoTypeToPreset.keys
 }
 
+/** Where the picture of the picked car stands; the old silhouette is shown until it is here. */
+enum class CarPictureStatus { IDLE, DOWNLOADING, FAILED }
+
 /**
  * Concrete visual resolved from [DashboardBgState] for rendering on the dashboard.
  */
 sealed interface ResolvedDashboardBg {
+    /** The picked car: a model in the app itself, or a photo at [path] once downloaded. */
+    data class Car(val picture: CarPicture, val path: String?) : ResolvedDashboardBg
     data class Preset(val preset: CarPresetId) : ResolvedDashboardBg
     data class CustomPhoto(val path: String, val revision: Long) : ResolvedDashboardBg
     data object None : ResolvedDashboardBg
@@ -114,12 +119,30 @@ data class DashboardBgState(
     val detectedAutoType: Int? = null,
     val customPhotoPath: String? = null,
     val customPhotoRevision: Long = 0L,
+    val carId: String? = null,
+    val colour: CarColour? = null,
+    val picturePath: String? = null,
+    val pictureStatus: CarPictureStatus = CarPictureStatus.IDLE,
 ) {
+    val shownCarId: String? get() = CarPictures.carIdFor(carId, detectedAutoType)
+    val picture: CarPicture? get() = CarPictures.find(shownCarId, colour)
+
+    private fun automatic(): ResolvedDashboardBg {
+        val car = picture
+        return if (car != null && (car.model != null || picturePath != null)) {
+            ResolvedDashboardBg.Car(car, picturePath)
+        } else {
+            ResolvedDashboardBg.Preset(CarVisualCatalog.presetForAutoType(detectedAutoType))
+        }
+    }
+
+    /** A silhouette was only a stand-in: it gives way once the car itself can be shown. */
+    fun withoutStandIn(): DashboardBgState =
+        if (mode == DashboardBgMode.PRESET && picture != null) copy(mode = DashboardBgMode.AUTO) else this
+
     fun resolvedVisual(): ResolvedDashboardBg = when (mode) {
         DashboardBgMode.NONE -> ResolvedDashboardBg.None
-        DashboardBgMode.AUTO -> ResolvedDashboardBg.Preset(
-            CarVisualCatalog.presetForAutoType(detectedAutoType),
-        )
+        DashboardBgMode.AUTO -> automatic()
         DashboardBgMode.PRESET -> ResolvedDashboardBg.Preset(
             manualPreset ?: CarVisualCatalog.presetForAutoType(detectedAutoType),
         )
@@ -128,7 +151,7 @@ data class DashboardBgState(
             if (path != null) {
                 ResolvedDashboardBg.CustomPhoto(path, customPhotoRevision)
             } else {
-                ResolvedDashboardBg.Preset(CarVisualCatalog.presetForAutoType(detectedAutoType))
+                automatic()
             }
         }
     }

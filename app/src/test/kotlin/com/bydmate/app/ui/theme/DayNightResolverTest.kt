@@ -251,4 +251,25 @@ class DayNightResolverTest {
             DayNightResolver.resolve(ThemeMode.AUTO, DayNightSignals())
         )
     }
+
+    @Test
+    fun `a lit station at night stays dark, a dark place by day may go dark`() {
+        val lit = DayNightSignals(carScreenMode = 0, carDayOrNight = true, androidNightMode = true, nightHours = true)
+        assertEquals(
+            DayNightDecision(isDark = true, source = DayNightSource.ANDROID_UI_MODE),
+            DayNightResolver.resolve(ThemeMode.AUTO, lit),
+        )
+        val light = DayNightDecision(isDark = false, source = DayNightSource.CAR_SETTINGS_AUTO)
+        assertEquals(light, DayNightResolver.resolve(ThemeMode.AUTO, lit.copy(nightHours = false)))
+        assertEquals(light, DayNightResolver.resolve(ThemeMode.AUTO, lit.copy(androidNightMode = false)))
+        assertEquals(light, DayNightResolver.resolve(ThemeMode.AUTO, lit.copy(isUiPlatformized = true)))
+        // The driver fixed "day" in the car's own settings: that is a choice, not a sensor.
+        assertEquals(
+            DayNightDecision(isDark = false, source = DayNightSource.CAR_SETTINGS_FIXED),
+            DayNightResolver.resolve(ThemeMode.AUTO, lit.copy(carScreenMode = 1)),
+        )
+        val tunnel = DayNightSignals(carScreenMode = 0, carDayOrNight = false, androidNightMode = false)
+        assertEquals(true, DayNightResolver.resolve(ThemeMode.AUTO, tunnel).isDark)
+        assertEquals(listOf(true, true, false, false, true), listOf(0, 7, 8, 15, 16).map(DayNightResolver::isNightHour))
+    }
 }

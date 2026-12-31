@@ -884,40 +884,18 @@ class DashboardViewModelTest {
 
     @Test
     fun `DashboardScreen wires TRIP 1 and TRIP 2 long-press to immediate reset without confirmation`() {
-        val screenFile = listOf(
-            File("src/main/kotlin/com/bydmate/app/ui/dashboard/DashboardScreen.kt"),
-            File("app/src/main/kotlin/com/bydmate/app/ui/dashboard/DashboardScreen.kt"),
-        ).firstOrNull { it.isFile } ?: error("DashboardScreen.kt not found from ${System.getProperty("user.dir")}")
-        val src = screenFile.readText()
+        fun source(name: String): String = listOf("src", "app/src")
+            .map { File("$it/main/kotlin/com/bydmate/app/ui/dashboard/$name") }
+            .firstOrNull { it.isFile }?.readText() ?: error("$name not found from ${System.getProperty("user.dir")}")
+        val src = source("DashboardScreen.kt")
+        val panel = source("DashboardSidePanel.kt")
 
-        val trip1Call = Regex(
-            """TripCounterButton\s*\(\s*stringResource\s*\(\s*R\.string\.dashboard_trip1_label\s*\)[\s\S]*?onLongClick\s*=\s*\{([^}]*)\}"""
-        ).find(src) ?: error("TripCounterButton for TRIP 1 not found")
-        val trip2Call = Regex(
-            """TripCounterButton\s*\(\s*stringResource\s*\(\s*R\.string\.dashboard_trip2_label\s*\)[\s\S]*?onLongClick\s*=\s*\{([^}]*)\}"""
-        ).find(src) ?: error("TripCounterButton for TRIP 2 not found")
-
-        assertFalse(trip1Call.value.drop(1).contains("TripCounterButton"))
-        assertFalse(trip2Call.value.drop(1).contains("TripCounterButton"))
-
-        val trip1LongClick = trip1Call.groupValues[1].trim()
-        val trip2LongClick = trip2Call.groupValues[1].trim()
-        assertTrue(
-            "TRIP 1 long-press must call resetTripCounter(1), got: $trip1LongClick",
-            trip1LongClick.contains("viewModel.resetTripCounter(1)"),
-        )
-        assertFalse(
-            "TRIP 1 long-press must not ask for confirmation, got: $trip1LongClick",
-            trip1LongClick.contains("confirmResetTrip"),
-        )
-        assertTrue(
-            "TRIP 2 long-press must call resetTripCounter(2), got: $trip2LongClick",
-            trip2LongClick.contains("viewModel.resetTripCounter(2)"),
-        )
-        assertFalse(
-            "TRIP 2 long-press must not ask for confirmation, got: $trip2LongClick",
-            trip2LongClick.contains("confirmResetTrip"),
-        )
+        for (trip in 1..2) {
+            val row = panel.lines().single { it.contains("CounterRow(R.string.dashboard_trip${trip}_label") }
+            assertTrue("a tap on TRIP $trip opens its details: $row", row.contains("{ links.counter($trip) })"))
+            assertTrue("a long press on TRIP $trip resets it: $row", row.trimEnd().endsWith("{ links.resetCounter($trip) }"))
+        }
+        assertTrue("the reset must not ask", src.contains("resetCounter = viewModel::resetTripCounter,"))
 
         val dialog1Reset = Regex(
             """trip1Expanded[\s\S]*?TripCounterDialog\([\s\S]*?onResetClick\s*=\s*\{([^}]*)\}"""
@@ -925,7 +903,8 @@ class DashboardViewModelTest {
         val dialog2Reset = Regex(
             """trip2Expanded[\s\S]*?TripCounterDialog\([\s\S]*?onResetClick\s*=\s*\{([^}]*)\}"""
         ).find(src)?.groupValues?.get(1) ?: error("TripCounterDialog for TRIP 2 not found")
-        assertTrue(dialog1Reset.contains("confirmResetTrip = 1"))
-        assertTrue(dialog2Reset.contains("confirmResetTrip = 2"))
+        assertTrue(dialog1Reset.contains("onAskReset(1)"))
+        assertTrue(dialog2Reset.contains("onAskReset(2)"))
+        assertTrue(src.contains("TripCounterDialogs(state, viewModel) { confirmResetTrip = it }"))
     }
 }

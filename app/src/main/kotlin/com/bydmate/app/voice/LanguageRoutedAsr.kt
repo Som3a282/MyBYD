@@ -14,6 +14,7 @@ import java.util.IdentityHashMap
  * [AsrModelSpec]. Caches one engine per spec and releases the previous engine once whenever
  * the resolved spec changes, deferring release while any [transcribe] session is still collecting.
  */
+@Suppress("TooManyFunctions")
 class LanguageRoutedAsr(
     private val language: () -> VoiceLanguage,
     private val runnable: (VoiceLanguage) -> AsrModelSpec = AsrModelSpec::forLanguage,
@@ -91,6 +92,16 @@ class LanguageRoutedAsr(
     override fun isWarm(): Boolean = current().isWarm()
 
     override fun requiresWarmBeforeListening(): Boolean = current().requiresWarmBeforeListening()
+
+    override fun quickText(samples: FloatArray): String {
+        // Counted like a session: a language change must not release the model under a running decode.
+        val engine = acquireCurrent(retainSession = true).engine
+        return try {
+            engine.quickText(samples)
+        } finally {
+            finishSession(engine)
+        }
+    }
 
     private fun canRetrySameLanguageFallback(
         first: Acquired,

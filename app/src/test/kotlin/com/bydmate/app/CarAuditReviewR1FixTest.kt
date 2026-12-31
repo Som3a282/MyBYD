@@ -757,16 +757,12 @@ class CarAuditReviewR1FixTest {
     }
 
     @Test
-    fun `C28 AppNavigationRail falls back to verticalScroll on short heights under 360 dp`() {
+    fun `C28 AppNavigationRail scrolls when the window is too short for its tabs`() {
         val src = stripComments(readAppSource("ui/navigation/AppNavigation.kt"))
         val railBody = sliceBetween(src, "private fun AppNavigationRail(", "private fun NavTabIconBox(")
         assertTrue(
             "AppNavigationRail must support verticalScroll fallback for short heights",
             railBody.contains("verticalScroll"),
-        )
-        assertTrue(
-            "AppNavigationRail must guard short heights (< 360.dp) with BoxWithConstraints or 360 threshold",
-            railBody.contains("360") || railBody.contains("BoxWithConstraints"),
         )
     }
 
@@ -822,16 +818,6 @@ class CarAuditReviewR1FixTest {
             Regex("""maxLines\s*=\s*1\b""").containsMatchIn(valueBlock) &&
                 Regex("""softWrap\s*=\s*false\b""").containsMatchIn(valueBlock) &&
                 valueBlock.contains("TextOverflow.Ellipsis"),
-        )
-    }
-
-    @Test
-    fun `C38 DashboardScreen StatCard does not hardcode fillMaxHeight internally`() {
-        val dashSrc = stripComments(readAppSource("ui/dashboard/DashboardScreen.kt"))
-        val statCardBody = sliceBetween(dashSrc, "internal fun StatCard(", "private fun PlaceholderText(")
-        assertFalse(
-            "StatCard must not hardcode fillMaxHeight() inside its own Card/Column",
-            statCardBody.contains("fillMaxHeight()"),
         )
     }
 

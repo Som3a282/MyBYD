@@ -289,7 +289,7 @@ private fun WizardHeader(
         Text(
             text = stringResource(R.string.setup_step_counter, stepNumber, stepCount),
             color = colors.textMuted,
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             maxLines = 1,
         )
     }
@@ -311,9 +311,9 @@ private fun WizardStepRail(
         steps.forEachIndexed { idx, step ->
             val done = idx < currentIndex
             val active = idx == currentIndex
-            val rowBg = if (active) colors.accentGreenBg else Color.Transparent
+            val rowBg = if (active) colors.accentBg else Color.Transparent
             val labelColor = when {
-                active -> colors.accentGreen
+                active -> colors.accent
                 done -> colors.textSecondary
                 else -> colors.textMuted
             }
@@ -332,10 +332,10 @@ private fun WizardStepRail(
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(if (done) colors.accentGreen else Color.Transparent)
+                        .background(if (done) colors.selectedFill else Color.Transparent)
                         .border(
                             width = 1.5.dp,
-                            color = if (done || active) colors.accentGreen else colors.textMuted,
+                            color = if (done || active) colors.accent else colors.textMuted,
                             shape = CircleShape,
                         ),
                 ) {
@@ -343,14 +343,14 @@ private fun WizardStepRail(
                         Icon(
                             imageVector = Icons.Outlined.Check,
                             contentDescription = null,
-                            tint = colors.onAccent,
+                            tint = colors.onSelected,
                             modifier = Modifier.size(16.dp),
                         )
                     } else {
                         Text(
                             text = "${idx + 1}",
-                            color = if (active) colors.accentGreen else colors.textMuted,
-                            fontSize = 13.sp,
+                            color = if (active) colors.accent else colors.textMuted,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -497,13 +497,13 @@ private fun ConnectionStepContent(
                 Icon(
                     imageVector = Icons.Outlined.QrCode2,
                     contentDescription = null,
-                    tint = colors.accentGreen,
+                    tint = colors.accent,
                     modifier = Modifier.size(24.dp),
                 )
                 Text(
                     text = stringResource(R.string.setup_conn_no_key_prompt),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 20.sp,
                 )
             }
@@ -537,7 +537,7 @@ private fun ConnectionStepContent(
                             Text(
                                 text = getKeyUrl,
                                 color = colors.textMuted,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                             )
                         }
                     }

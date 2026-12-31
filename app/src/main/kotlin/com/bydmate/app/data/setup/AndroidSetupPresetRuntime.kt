@@ -466,6 +466,12 @@ class AndroidSetupPresetRuntime(
         out[SetupField.ASSISTANT_CLOSE_AFTER_COMMAND] = SetupValue.Bool(
             voice.getBoolean(SetupPresetApplier.KEY_CLOSE_AFTER_COMMAND, false),
         )
+        out[SetupField.ASSISTANT_SEAT_AWARE] = SetupValue.Bool(voice.getBoolean(SetupPresetApplier.KEY_SEAT_AWARE, false))
+        out[SetupField.ASSISTANT_WAKE_WORD] = SetupValue.Bool(voice.getBoolean(SetupPresetApplier.KEY_WAKE_WORD, false))
+        out[SetupField.ASSISTANT_UNDERSTAND_MORE] =
+            SetupValue.Bool(voice.getBoolean(SetupPresetApplier.KEY_UNDERSTAND_MORE, true))
+        out[SetupField.ASSISTANT_READY_GREETING] =
+            SetupValue.Bool(voice.getBoolean(SetupPresetApplier.KEY_READY_GREETING, false))
         out[SetupField.ASSISTANT_TTS_ENABLED] = SetupValue.Bool(settingsRepository.isTtsEnabled())
         out[SetupField.ASSISTANT_TTS_RATE] = SetupValue.FloatVal(
             voice.getFloat(SetupPresetApplier.KEY_TTS_RATE, DEFAULT_TTS_RATE),

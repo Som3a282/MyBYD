@@ -17,7 +17,7 @@ enum class SetupSection(val jsonKey: String) {
 }
 
 /**
- * Every share-safe setting carried by a setup preset (strictly 64 fields — zero secrets,
+ * Every share-safe setting carried by a setup preset (strictly 68 fields — zero secrets,
  * keys, tokens, personal addresses, tariffs, or hardware-bound positions/keycodes).
  */
 enum class SetupField(
@@ -102,6 +102,10 @@ enum class SetupField(
     ASSISTANT_AGENT_GENDER(SetupSection.ASSISTANT, "agent_gender"),
     ASSISTANT_AGENT_PERSONA(SetupSection.ASSISTANT, "agent_persona"),
     ASSISTANT_CLOSE_AFTER_COMMAND(SetupSection.ASSISTANT, "close_after_command"),
+    ASSISTANT_SEAT_AWARE(SetupSection.ASSISTANT, "seat_aware"),
+    ASSISTANT_WAKE_WORD(SetupSection.ASSISTANT, "wake_word"),
+    ASSISTANT_UNDERSTAND_MORE(SetupSection.ASSISTANT, "understand_more"),
+    ASSISTANT_READY_GREETING(SetupSection.ASSISTANT, "ready_greeting"),
     ASSISTANT_TTS_ENABLED(SetupSection.ASSISTANT, "tts_enabled"),
     ASSISTANT_TTS_RATE(SetupSection.ASSISTANT, "tts_rate"),
     ASSISTANT_TTS_LIVELINESS(SetupSection.ASSISTANT, "tts_liveliness"),

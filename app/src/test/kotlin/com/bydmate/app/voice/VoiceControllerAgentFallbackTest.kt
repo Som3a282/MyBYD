@@ -693,6 +693,7 @@ class VoiceControllerAgentFallbackTest {
         controller.onPttPressed()
         awaitTrue { controller.listening.value }
         awaitSubscribed(fakeAsr.events)
+        assertTrue("a new call must not show the last one", cleared.getAndSet(false))
         fakeAsr.events.tryEmit(ContinuousAsrEvent.Utterance("расскажи про маршрут"))
         awaitTrue { shown.get() != null }
 

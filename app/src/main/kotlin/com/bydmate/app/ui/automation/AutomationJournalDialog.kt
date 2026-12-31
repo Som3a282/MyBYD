@@ -118,10 +118,10 @@ private fun LogItem(log: RuleLogEntity, showRuleName: Boolean) {
                         line.status, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold,
                         color = colors.textPrimary, modifier = Modifier.weight(1f),
                     )
-                    Text(line.time, fontSize = 14.sp, color = colors.textSecondary, modifier = Modifier.padding(start = 12.dp))
+                    Text(line.time, fontSize = 15.sp, color = colors.textSecondary, modifier = Modifier.padding(start = 12.dp))
                 }
                 if (line.what.isNotEmpty()) Text(line.what, fontSize = 16.sp, lineHeight = 22.sp, color = colors.textPrimary)
-                line.why?.let { Text(it, fontSize = 14.sp, lineHeight = 20.sp, color = colors.textSecondary) }
+                line.why?.let { Text(it, fontSize = 15.sp, lineHeight = 20.sp, color = colors.textSecondary) }
             }
         }
     }

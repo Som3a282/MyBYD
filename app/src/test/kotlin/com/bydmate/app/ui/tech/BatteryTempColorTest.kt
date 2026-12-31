@@ -31,7 +31,7 @@ class BatteryTempColorTest {
         val cases = listOf(
             Case(4, DarkBydColors.socYellow),
             Case(-25, DarkBydColors.socYellow),
-            Case(20, DarkBydColors.accentGreen),
+            Case(20, DarkBydColors.socGreen),
             Case(48, DarkBydColors.socYellow),
             Case(51, DarkBydColors.socRed),
             Case(null, DarkBydColors.textPrimary),
@@ -47,7 +47,7 @@ class BatteryTempColorTest {
         val cases = listOf(
             Case(4, LightBydColors.socYellow),
             Case(-25, LightBydColors.socYellow),
-            Case(20, LightBydColors.accentGreen),
+            Case(20, LightBydColors.socGreen),
             Case(48, LightBydColors.socYellow),
             Case(51, LightBydColors.socRed),
             Case(null, LightBydColors.textPrimary),

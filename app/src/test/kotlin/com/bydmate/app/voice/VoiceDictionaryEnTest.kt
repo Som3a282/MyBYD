@@ -11,7 +11,7 @@ class VoiceDictionaryEnTest {
 
     private val catalog: Set<String> = VoiceCatalog.ALL.flatMapTo(HashSet()) { spec ->
         spec.value?.let { v -> (v.min..v.max).map { spec.command(it) } } ?: listOf(spec.command(null))
-    }
+    } + setOf("天窗停止", "遮阳帘停止", "遮阳帘打开50") // roof stops and half shade: spoken only, no fixed intent
 
     @Test fun the_en_dictionary_loads_and_reports_its_size() {
         val phrases = dictionary.phrases().map { it.first }.toSet()

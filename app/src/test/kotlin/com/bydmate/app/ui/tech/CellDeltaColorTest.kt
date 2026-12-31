@@ -14,7 +14,7 @@ class CellDeltaColorTest {
     fun `in band the delta is green below 50 mV, yellow from 50 to just under 90, red from 90`() {
         class Case(val label: String, val delta: Double, val expected: Color)
         val cases = listOf(
-            Case("delta below 50 mV is green", 0.049, DarkBydColors.accentGreen),
+            Case("delta below 50 mV is green", 0.049, DarkBydColors.socGreen),
             Case("delta at 50 mV is yellow", 0.050, DarkBydColors.socYellow),
             Case("delta just below 90 mV is yellow", 0.089, DarkBydColors.socYellow),
             Case("delta at 90 mV is red", 0.090, DarkBydColors.socRed),
@@ -30,7 +30,7 @@ class CellDeltaColorTest {
         // which without rounding would misread a true 90 mV delta as yellow.
         assertEquals(DarkBydColors.socRed, cellDeltaColor(3.43 - 3.34, soc = 50))
         assertEquals(DarkBydColors.socYellow, cellDeltaColor(3.39 - 3.34, soc = 50))
-        assertEquals(DarkBydColors.accentGreen, cellDeltaColor(3.384 - 3.34, soc = 50))
+        assertEquals(DarkBydColors.socGreen, cellDeltaColor(3.384 - 3.34, soc = 50))
     }
 
     @Test
@@ -65,7 +65,7 @@ class CellDeltaColorTest {
 
     @Test
     fun `light palette uses LightBydColors tokens`() {
-        assertEquals(LightBydColors.accentGreen, cellDeltaColor(0.049, soc = 50, colors = LightBydColors))
+        assertEquals(LightBydColors.socGreen, cellDeltaColor(0.049, soc = 50, colors = LightBydColors))
         assertEquals(LightBydColors.socYellow, cellDeltaColor(0.050, soc = 50, colors = LightBydColors))
         assertEquals(LightBydColors.socRed, cellDeltaColor(0.090, soc = 50, colors = LightBydColors))
         assertEquals(LightBydColors.textPrimary, cellDeltaColor(0.350, soc = 100, colors = LightBydColors))

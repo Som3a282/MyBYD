@@ -97,6 +97,7 @@ import com.bydmate.app.ui.theme.ThemeMode
 import com.bydmate.app.ui.theme.ThemeModeController
 import com.bydmate.app.voice.VoiceCommandLabels
 import com.bydmate.app.voice.VoiceGate
+import com.bydmate.app.voice.PlaceNames
 import com.bydmate.app.voice.VoiceLanguage
 import com.bydmate.app.voice.VoiceOverlayText
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -1574,6 +1575,23 @@ class AgentTools @Inject @Suppress("LongParameterList") constructor( // Hilt-inj
             NavOptions(go = go),
             language,
         )
+
+    /** A place by its spoken name, offline: a saved Place with its exact point, else the map app's own
+     *  search. Never geocoded: a city-level answer to the name of a mall is a route to the wrong town. */
+    suspend fun routeToName(name: String): HomeWorkRoute {
+        val places = runCatchingCancellable { placeRepository.getAllSnapshot() }.getOrNull().orEmpty()
+        val own = PlaceNames.ownPlace(name, places.map { it.name })?.let { found -> places.first { it.name == found } }
+        if (own != null) {
+            val json = dispatchRoute(own.lat, own.lon, "place", own.name, NavOptions(go = true))
+            val error = JSONObject(json).optString("error").takeIf(String::isNotEmpty)
+            return HomeWorkRoute(error, viaPlace = true, own.name, json)
+        }
+        val known = PlaceNames.known(name)
+        val result = dispatchNavigate("Навигация", JSONObject().put("query", known))
+        if (result.success) routeDestination = null
+        val error = if (result.success) null else result.reason ?: "не получилось открыть навигатор"
+        return HomeWorkRoute(error, viaPlace = false, known, "{}")
+    }
 
     // "домой"/"на работу": the BYDMate Place wins (exact coordinates, range assessment works),
     // then the Navigator's own saved Home/Work via its exported shortcut actions.

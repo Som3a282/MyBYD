@@ -11,7 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -34,6 +35,7 @@ data class TimedSnapshot(val data: DiParsData, val measuredAtElapsedMs: Long)
  * Cadence is decided per tick via [LoopFsm.classify]; backoff applies when
  * fetch() returns null.
  */
+@Suppress("TooManyFunctions")
 @Singleton
 class SharedAdaptiveLoop constructor(
     private val parsReader: ParsReader,
@@ -85,6 +87,10 @@ class SharedAdaptiveLoop constructor(
         const val HEARTBEAT_MS = 60_000L
         /** Min disk-write interval when ignition and SOC are unchanged; well inside CounterSnapshotWriter's 90 s window. */
         const val MIN_WRITE_INTERVAL_MS = 15_000L
+        private const val READY = 2
+        private const val ATTENTIVE_MS = 600_000L
+        internal const val ATTENTIVE_POLL_MS = 2_000L
+        private const val ATTENTIVE_RETRY_MS = 5_000L
         private const val TAG = "SharedAdaptiveLoop"
     }
 
@@ -96,6 +102,29 @@ class SharedAdaptiveLoop constructor(
     }
 
     fun stop() { job?.cancel(); job = null }
+
+    private val wake = Channel<Unit>(Channel.CONFLATED)
+
+    @Volatile private var attentiveUntilMs = 0L
+
+    /** Someone is at the car: reads it now instead of waiting out the slow pause of a car that was off
+     *  or unreachable, and keeps reading quickly for a while. The screen wakes when the door opens,
+     *  the start can come minutes later. */
+    fun wakeUp() {
+        attentiveUntilMs = elapsedNow() + ATTENTIVE_MS
+        wake.trySend(Unit)
+    }
+
+    /** True when [wakeUp] cut the pause short. */
+    private suspend fun pause(ms: Long): Boolean = withTimeoutOrNull(ms) { wake.receive() } != null
+
+    private fun attentive(): Boolean = elapsedNow() < attentiveUntilMs
+
+    private fun intervalAfter(data: DiParsData): Long {
+        val usual = cadence.intervalFor(LoopFsm.classify(data))
+        val waitingForStart = data.powerState != null && data.powerState != READY && attentive()
+        return if (waitingForStart) minOf(usual, ATTENTIVE_POLL_MS) else usual
+    }
 
     private suspend fun runLoop() {
         var consecutiveNull = 0
@@ -115,8 +144,8 @@ class SharedAdaptiveLoop constructor(
                 _connected.value = false
                 com.bydmate.app.diagnostics.PerfMetrics.maybeEmitSummary()
                 val backoff = (cadence.intervalFor(LoopState.IDLE) * pow15(consecutiveNull))
-                    .coerceAtMost(CadenceConfig.MAX_POLL_INTERVAL_MS)
-                delay(backoff)
+                    .coerceAtMost(if (attentive()) ATTENTIVE_RETRY_MS else CadenceConfig.MAX_POLL_INTERVAL_MS)
+                if (pause(backoff)) consecutiveNull = 0
                 continue
             }
             consecutiveNull = 0
@@ -125,7 +154,7 @@ class SharedAdaptiveLoop constructor(
             _flow.emit(data)
             runCatching { persistSnapshot(data) }
                 .onFailure { Log.w(TAG, "persistSnapshot failed, loop continues", it) }
-            delay(cadence.intervalFor(LoopFsm.classify(data)))
+            pause(intervalAfter(data))
         }
     }
 

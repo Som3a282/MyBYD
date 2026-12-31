@@ -105,36 +105,36 @@ fun UpdateDialog(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         CircularProgressIndicator(color = colors.accentBlue, modifier = Modifier.padding(8.dp))
-                                        Text(stringResource(R.string.settings_update_checking), color = colors.textSecondary, fontSize = 14.sp)
+                                        Text(stringResource(R.string.settings_update_checking), color = colors.textSecondary, fontSize = 15.sp)
                                     }
                                 }
                                 is UpdateState.UpToDate -> {
                                     Text(
                                         stringResource(R.string.settings_update_up_to_date),
-                                        color = colors.accentGreen,
-                                        fontSize = 14.sp,
+                                        color = colors.accent,
+                                        fontSize = 15.sp,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }
                                 is UpdateState.Available -> {
                                     Text(
                                         stringResource(R.string.settings_update_available_version, state.version),
-                                        color = colors.accentGreen,
+                                        color = colors.accent,
                                         fontSize = 16.sp,
                                         fontWeight = FontWeight.Bold
                                     )
                                     if (state.notes.isNotBlank()) {
-                                        Text(stringResource(R.string.settings_update_whats_new_label), color = colors.textSecondary, fontSize = 13.sp)
+                                        Text(stringResource(R.string.settings_update_whats_new_label), color = colors.textSecondary, fontSize = 14.sp)
                                         // Release notes body stays as-is (user-facing Russian plain text from GitHub)
-                                        Text(state.notes, color = colors.textPrimary, fontSize = 13.sp)
+                                        Text(state.notes, color = colors.textPrimary, fontSize = 14.sp)
                                     }
                                 }
                                 is UpdateState.Downloading -> {
                                     Text(
                                         stringResource(R.string.settings_update_downloading, state.version),
-                                        color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium
+                                        color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium
                                     )
-                                    Text(state.progress, color = colors.accentBlue, fontSize = 14.sp)
+                                    Text(state.progress, color = colors.accentBlue, fontSize = 15.sp)
                                     LinearProgressIndicator(
                                         modifier = Modifier.fillMaxWidth(),
                                         color = colors.accentBlue,
@@ -142,7 +142,7 @@ fun UpdateDialog(
                                     )
                                 }
                                 is UpdateState.Error -> {
-                                    Text(stringResource(R.string.settings_update_error, state.message), color = colors.socRed, fontSize = 13.sp)
+                                    Text(stringResource(R.string.settings_update_error, state.message), color = colors.socRed, fontSize = 14.sp)
                                 }
                             }
                         }
@@ -159,11 +159,11 @@ fun UpdateDialog(
                                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                                         shape = RoundedCornerShape(8.dp),
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = colors.accentBlue,
-                                            contentColor = colors.onAccent,
+                                            containerColor = colors.actionFill,
+                                            contentColor = colors.onAction,
                                         )
                                     ) {
-                                        Text(stringResource(R.string.settings_update_check_now_button), color = colors.onAccent)
+                                        Text(stringResource(R.string.settings_update_check_now_button), color = colors.onAction)
                                     }
                                 }
                                 is UpdateState.Available -> {
@@ -172,13 +172,13 @@ fun UpdateDialog(
                                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                                         shape = RoundedCornerShape(8.dp),
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = colors.accentGreen,
-                                            contentColor = colors.onAccent,
+                                            containerColor = colors.actionFill,
+                                            contentColor = colors.onAction,
                                         )
                                     ) {
                                         Text(
                                             stringResource(R.string.settings_update_install_button),
-                                            color = colors.onAccent,
+                                            color = colors.onAction,
                                             fontWeight = FontWeight.Bold,
                                         )
                                     }
@@ -189,11 +189,11 @@ fun UpdateDialog(
                                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                                         shape = RoundedCornerShape(8.dp),
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = colors.accentBlue,
-                                            contentColor = colors.onAccent,
+                                            containerColor = colors.actionFill,
+                                            contentColor = colors.onAction,
                                         )
                                     ) {
-                                        Text(stringResource(R.string.settings_update_retry_button), color = colors.onAccent)
+                                        Text(stringResource(R.string.settings_update_retry_button), color = colors.onAction)
                                     }
                                 }
                                 is UpdateState.Checking, is UpdateState.UpToDate, is UpdateState.Downloading -> Unit

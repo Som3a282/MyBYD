@@ -14,7 +14,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.bydmate.app.R
 import java.util.Locale
 
-/** Top-level Settings sections: 7 visible sections plus hidden [SMART_HOME] (7-tap unlock). */
+/**
+ * Top-level Settings sections, plus hidden [SMART_HOME] (7-tap unlock). [ASSISTANT] has its own tab in
+ * the main menu; it stays here so that searching Settings for it still leads there.
+ */
 enum class SettingsSection(@StringRes val labelRes: Int, val icon: ImageVector) {
     STATUS(R.string.settings_section_status_title, Icons.Outlined.MonitorHeart),
     APPEARANCE(R.string.settings_section_appearance_title, Icons.Outlined.Palette),

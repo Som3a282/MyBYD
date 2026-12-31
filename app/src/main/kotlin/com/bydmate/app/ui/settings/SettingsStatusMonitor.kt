@@ -67,7 +67,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -358,8 +357,8 @@ private fun ServiceTrafficLightCard(
         }
         Text(
             text = stringResource(R.string.settings_status_all_ok_summary, okCount, specs.size),
-            color = if (okCount == specs.size) colors.accentGreen else colors.textSecondary,
-            fontSize = 12.sp,
+            color = if (okCount == specs.size) colors.socGreen else colors.textSecondary,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             softWrap = false,
@@ -397,12 +396,12 @@ private fun TrafficCard(
 ) {
     val colors = BydTheme.colors
     val dotColor: Color = when (spec.tone) {
-        TrafficTone.OK -> colors.accentGreen
+        TrafficTone.OK -> colors.socGreen
         TrafficTone.WARN -> colors.accentOrange
         TrafficTone.OFF -> colors.textMuted
     }
     val statusColor: Color = when (spec.tone) {
-        TrafficTone.OK -> colors.accentGreen
+        TrafficTone.OK -> colors.socGreen
         TrafficTone.WARN -> colors.accentOrange
         TrafficTone.OFF -> colors.textSecondary
     }
@@ -453,7 +452,7 @@ private fun TrafficCard(
                 Text(
                     text = spec.title,
                     color = colors.textPrimary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -471,7 +470,7 @@ private fun TrafficCard(
             Text(
                 text = spec.statusText,
                 color = statusColor,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -503,7 +502,7 @@ private fun HeadUnitMonitorCard(
                 Text(
                     text = stringResource(R.string.settings_hu_loading),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                 )
                 return@Column
             }
@@ -529,7 +528,7 @@ private fun HeadUnitMonitorCard(
                         Text(
                             text = stringResource(R.string.settings_hu_degraded_banner),
                             color = colors.textPrimary,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             lineHeight = 18.sp,
                         )
                     }
@@ -557,7 +556,7 @@ private fun HeadUnitMonitorCard(
                         ?: thermalLabel,
                     subtitle = if (snapshot.cpuTempC != null) thermalLabel else null,
                     subtitleColor = if (snapshot.thermalStatus == PowerManager.THERMAL_STATUS_NONE) {
-                        colors.accentGreen
+                        colors.accent
                     } else {
                         colors.textSecondary
                     },
@@ -606,7 +605,7 @@ private fun HeadUnitMonitorCard(
                     Text(
                         text = stringResource(R.string.settings_hu_ram_label),
                         color = colors.textSecondary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                     )
                     Text(
                         text = stringResource(
@@ -624,7 +623,7 @@ private fun HeadUnitMonitorCard(
                     color = when {
                         snapshot.memUsedPercent >= 85 -> colors.socRed
                         snapshot.memUsedPercent >= 70 -> colors.accentOrange
-                        else -> colors.accentGreen
+                        else -> colors.socGreen
                     },
                     trackColor = colors.barTrack,
                     modifier = Modifier
@@ -679,7 +678,7 @@ private fun HuMetricTile(
             Text(
                 text = label,
                 color = colors.textMuted,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -695,7 +694,7 @@ private fun HuMetricTile(
                 Text(
                     text = subtitle,
                     color = subtitleColor,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -751,7 +750,7 @@ private fun HuTopProcessesTable(
                     Text(
                         text = "${stringResource(R.string.settings_hu_col_process)} (${processes.size})",
                         color = colors.textMuted,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -770,7 +769,7 @@ private fun HuTopProcessesTable(
                             .clickable(role = Role.Button) { onSortChange(HuProcessSort.CPU) }
                             .padding(vertical = 6.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(if (cpuSelected) colors.accentGreenBg else Color.Transparent)
+                            .background(if (cpuSelected) colors.accentBg else Color.Transparent)
                             .padding(horizontal = 4.dp),
                         contentAlignment = Alignment.CenterEnd,
                     ) {
@@ -780,8 +779,8 @@ private fun HuTopProcessesTable(
                             } else {
                                 stringResource(R.string.settings_hu_col_cpu)
                             },
-                            color = if (cpuSelected) colors.accentGreen else colors.textMuted,
-                            fontSize = 12.sp,
+                            color = if (cpuSelected) colors.accent else colors.textMuted,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             softWrap = false,
@@ -800,7 +799,7 @@ private fun HuTopProcessesTable(
                             .clickable(role = Role.Button) { onSortChange(HuProcessSort.RAM) }
                             .padding(vertical = 6.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(if (ramSelected) colors.accentGreenBg else Color.Transparent)
+                            .background(if (ramSelected) colors.accentBg else Color.Transparent)
                             .padding(horizontal = 4.dp),
                         contentAlignment = Alignment.CenterEnd,
                     ) {
@@ -810,8 +809,8 @@ private fun HuTopProcessesTable(
                             } else {
                                 stringResource(R.string.settings_hu_col_ram)
                             },
-                            color = if (ramSelected) colors.accentGreen else colors.textMuted,
-                            fontSize = 12.sp,
+                            color = if (ramSelected) colors.accent else colors.textMuted,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             softWrap = false,
@@ -852,7 +851,7 @@ private fun HuProcessRow(
     showSelfBadge: Boolean = true,
 ) {
     val colors = BydTheme.colors
-    val rowBg = if (proc.isSelfApp) colors.accentGreenBg else Color.Transparent
+    val rowBg = if (proc.isSelfApp) colors.accentBg else Color.Transparent
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -869,8 +868,8 @@ private fun HuProcessRow(
         ) {
             Text(
                 text = proc.displayLabel,
-                color = if (proc.isSelfApp) colors.accentGreen else colors.textPrimary,
-                fontSize = 13.sp,
+                color = if (proc.isSelfApp) colors.accent else colors.textPrimary,
+                fontSize = 14.sp,
                 fontWeight = if (proc.isSelfApp) FontWeight.SemiBold else FontWeight.Normal,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -879,13 +878,13 @@ private fun HuProcessRow(
             if (proc.isSelfApp && showSelfBadge) {
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = colors.accentGreenBg,
-                    border = BorderStroke(1.dp, colors.accentGreenBorder),
+                    color = colors.accentBg,
+                    border = BorderStroke(1.dp, colors.accentBorder),
                 ) {
                     Text(
                         text = stringResource(R.string.settings_hu_self_app_badge),
-                        color = colors.accentGreen,
-                        fontSize = 10.sp,
+                        color = colors.accent,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         softWrap = false,
@@ -927,8 +926,8 @@ private fun HuProcessRow(
                 Text(
                     text = "PSS",
                     color = colors.textMuted,
-                    fontSize = 9.sp,
-                    lineHeight = 10.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 12.sp,
                     maxLines = 1,
                     softWrap = false,
                 )
@@ -971,13 +970,13 @@ private fun SupportAndDiagnosticsCard(
                 Text(
                     text = stringResource(R.string.settings_support_summary_title),
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                 )
                 Text(
                     text = stringResource(R.string.settings_support_summary_desc),
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 16.sp,
                 )
                 BydSecondaryButton(
@@ -1025,7 +1024,7 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = stringResource(R.string.settings_log_qr_file_missing),
                             color = colors.accentOrange,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -1033,7 +1032,7 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = stringResource(R.string.settings_log_qr_start_failed),
                             color = colors.accentOrange,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -1047,7 +1046,7 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = stringResource(R.string.settings_log_qr_no_wifi),
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 20.sp,
                             textAlign = TextAlign.Center,
                         )
@@ -1063,11 +1062,11 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = stringResource(reasonRes),
                             color = if (session.endedReason == LogDownloadEndReason.DOWNLOADED) {
-                                colors.accentGreen
+                                colors.accent
                             } else {
                                 colors.textSecondary
                             },
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -1075,7 +1074,7 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = stringResource(R.string.settings_log_qr_hint, session.fileName),
                             color = colors.textSecondary,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             lineHeight = 18.sp,
                             textAlign = TextAlign.Center,
                         )
@@ -1088,8 +1087,7 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = session.url,
                             color = colors.textPrimary,
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1101,7 +1099,7 @@ private fun LogDownloadQrDialog(
                         Text(
                             text = stringResource(R.string.settings_hu_loading),
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                         )
                     }
                 }
@@ -1124,7 +1122,7 @@ private fun LogDownloadQrDialog(
             ) {
                 Text(
                     text = stringResource(R.string.settings_backup_close),
-                    color = colors.accentGreen,
+                    color = colors.accent,
                 )
             }
         },

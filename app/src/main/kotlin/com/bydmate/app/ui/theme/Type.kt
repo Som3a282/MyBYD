@@ -10,14 +10,14 @@ fun TextStyle.tabularNumbers(): TextStyle = copy(fontFeatureSettings = "tnum")
 
 val BYDMateTypography = Typography(
     displayLarge = TextStyle(
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         fontSize = 44.sp,
         lineHeight = 52.sp,
         letterSpacing = (-1).sp,
         fontFeatureSettings = "tnum",
     ),
     displayMedium = TextStyle(
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         fontSize = 32.sp,
         lineHeight = 38.sp,
         letterSpacing = (-0.5).sp,
@@ -25,47 +25,54 @@ val BYDMateTypography = Typography(
     ),
     // screenTitle
     headlineLarge = TextStyle(
-        fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
+        fontWeight = FontWeight.Medium,
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
         letterSpacing = (-0.5).sp,
     ),
     // modalTitle
     titleLarge = TextStyle(
-        fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
-        lineHeight = 24.sp,
+        fontWeight = FontWeight.Medium,
+        fontSize = 20.sp,
+        lineHeight = 26.sp,
+        fontFeatureSettings = "tnum",
     ),
     // sectionTitle
     titleMedium = TextStyle(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 15.sp,
-        lineHeight = 20.sp,
+        fontWeight = FontWeight.Medium,
+        fontSize = 17.sp,
+        lineHeight = 22.sp,
+        fontFeatureSettings = "tnum",
     ),
     bodyLarge = TextStyle(
         fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
-        lineHeight = 22.sp,
+        fontSize = 17.sp,
+        lineHeight = 24.sp,
+        fontFeatureSettings = "tnum",
     ),
     bodyMedium = TextStyle(
         fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
+        fontSize = 15.sp,
         lineHeight = 20.sp,
+        fontFeatureSettings = "tnum",
     ),
     labelLarge = TextStyle(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
+        fontWeight = FontWeight.Medium,
+        fontSize = 15.sp,
         lineHeight = 20.sp,
+        fontFeatureSettings = "tnum",
     ),
     // caption
     labelMedium = TextStyle(
         fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+        fontFeatureSettings = "tnum",
     ),
     labelSmall = TextStyle(
         fontWeight = FontWeight.Medium,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+        fontFeatureSettings = "tnum",
     ),
 )

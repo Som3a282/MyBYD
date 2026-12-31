@@ -3,6 +3,7 @@ package com.bydmate.app.ui.settings
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bydmate.app.data.car.CarColour
 import com.bydmate.app.data.car.CarPresetId
 import com.bydmate.app.data.car.DashboardBackgroundStore
 import com.bydmate.app.data.car.DashboardBgState
@@ -61,6 +62,19 @@ class AppearanceViewModel @Inject constructor(
         cancelActiveImport()
         backgroundStore.setManualPreset(preset)
     }
+
+    /** Choosing a car, or its colour, is also choosing to see it: an older background gives way. */
+    fun setCar(carId: String) {
+        setCarAutoMode()
+        backgroundStore.setCar(carId)
+    }
+
+    fun setCarColour(colour: CarColour) {
+        setCarAutoMode()
+        backgroundStore.setColour(colour)
+    }
+
+    fun retryCarPicture() = backgroundStore.refreshPicture()
 
     fun setCarNoneMode() {
         cancelActiveImport()

@@ -130,11 +130,11 @@ internal fun CallEditDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen
+        cursorColor = colors.accent
     )
 
     AppAlertDialog(
@@ -176,7 +176,7 @@ internal fun CallEditDialog(
                         checked = autoDial,
                         onCheckedChange = { autoDial = it },
                         colors = CheckboxDefaults.colors(
-                            checkedColor = colors.accentGreen,
+                            checkedColor = colors.accent,
                             uncheckedColor = colors.textMuted,
                             checkmarkColor = colors.onAccent
                         )
@@ -187,7 +187,7 @@ internal fun CallEditDialog(
                         Text(
                             stringResource(R.string.automation_call_auto_dial_hint),
                             color = colors.textSecondary,
-                            fontSize = 14.sp
+                            fontSize = 15.sp
                         )
                     }
                 }
@@ -199,7 +199,7 @@ internal fun CallEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {
@@ -341,7 +341,7 @@ private fun NavigateEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {
@@ -426,14 +426,14 @@ private fun YandexMusicEditDialog(
         title = { Text(stringResource(R.string.automation_music_dialog_title), color = colors.textPrimary, fontSize = 16.sp) },
         text = {
             Column {
-                Text(stringResource(R.string.automation_music_what_to_play), fontSize = 14.sp, color = colors.textSecondary)
+                Text(stringResource(R.string.automation_music_what_to_play), fontSize = 15.sp, color = colors.textSecondary)
                 Spacer(Modifier.height(4.dp))
                 Box {
                     val label = modes.find { it.first == selectedMode }?.second ?: selectedMode
                     Text(
                         label,
-                        fontSize = 14.sp,
-                        color = colors.accentGreen,
+                        fontSize = 15.sp,
+                        color = colors.accent,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -474,7 +474,7 @@ private fun YandexMusicEditDialog(
                         checked = minimize,
                         onCheckedChange = { minimize = it },
                         colors = CheckboxDefaults.colors(
-                            checkedColor = colors.accentGreen,
+                            checkedColor = colors.accent,
                             uncheckedColor = colors.cardBorder,
                             checkmarkColor = colors.onAccent
                         )
@@ -489,7 +489,7 @@ private fun YandexMusicEditDialog(
         },
         confirmButton = {
             TextButton(onClick = { onSave(selectedMode, minimize) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.automation_save_button), color = colors.accentGreen)
+                Text(stringResource(R.string.automation_save_button), color = colors.accent)
             }
         },
         dismissButton = {

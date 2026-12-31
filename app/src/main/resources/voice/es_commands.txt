@@ -127,6 +127,8 @@ rule wheel: volante|timon
 rule mirrors: [los] espejos [retrovisores]
 <on> [la] calefaccion de <mirrors> => 后视镜加热
 <off> [la] calefaccion de <mirrors> => 关闭后视镜加热
+(pliega|plegar|<close_lid>) <mirrors> => 后视镜折叠
+(despliega|desplegar|<open_lid>) <mirrors> => 后视镜展开
 
 # ---- Climate -------------------------------------------------------------------------------
 

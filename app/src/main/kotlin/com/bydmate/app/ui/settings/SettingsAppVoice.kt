@@ -106,7 +106,7 @@ internal fun ModelSelectionCard(state: SettingsUiState, viewModel: SettingsViewM
                         enabled = state.customBaseUrl.isNotBlank() && state.customApiKey.isNotBlank(),
                     )
                     state.customModelsError?.let {
-                        Text(it, color = colors.socRed, fontSize = 12.sp, lineHeight = 16.sp)
+                        Text(it, color = colors.socRed, fontSize = 13.sp, lineHeight = 16.sp)
                     }
                 }
                 else -> {
@@ -158,14 +158,14 @@ private fun ConnDropdown(
     val selectedLabel = options.firstOrNull { it.first == selectedId }?.second
         ?: if (allowNone) noneLabel else options.firstOrNull()?.second ?: noneLabel
     Column {
-        Text(label, color = colors.textMuted, fontSize = 12.sp)
+        Text(label, color = colors.textMuted, fontSize = 13.sp)
         Box {
             OutlinedButton(
                 onClick = { expanded = true },
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             ) {
-                Text(selectedLabel, fontSize = 13.sp, maxLines = 1)
+                Text(selectedLabel, fontSize = 14.sp, maxLines = 1)
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 ScaledDialogContent {
@@ -239,7 +239,7 @@ internal fun CustomModelPickerDialog(
                     if (loading) {
                         Text(
                             stringResource(R.string.settings_model_picker_loading),
-                            color = colors.textSecondary, fontSize = 14.sp
+                            color = colors.textSecondary, fontSize = 15.sp
                         )
                     } else {
                         LazyColumn(
@@ -253,7 +253,7 @@ internal fun CustomModelPickerDialog(
                                         .heightIn(min = 48.dp)
                                         .clickable { onSelect(id) }
                                         .background(
-                                            if (id == selectedId) colors.accentGreen.copy(alpha = 0.15f)
+                                            if (id == selectedId) colors.accent.copy(alpha = 0.15f)
                                             else Color.Transparent,
                                             RoundedCornerShape(8.dp)
                                         )
@@ -262,8 +262,8 @@ internal fun CustomModelPickerDialog(
                                 ) {
                                     Text(
                                         id,
-                                        color = if (id == selectedId) colors.accentGreen else colors.textPrimary,
-                                        fontSize = 13.sp,
+                                        color = if (id == selectedId) colors.accent else colors.textPrimary,
+                                        fontSize = 14.sp,
                                         maxLines = 1
                                     )
                                 }
@@ -338,18 +338,18 @@ internal fun ModelPickerDialog(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = colors.textPrimary,
                             unfocusedTextColor = colors.textPrimary,
-                            focusedBorderColor = colors.accentGreen,
+                            focusedBorderColor = colors.accent,
                             unfocusedBorderColor = colors.cardBorder,
-                            focusedLabelColor = colors.accentGreen,
+                            focusedLabelColor = colors.accent,
                             unfocusedLabelColor = colors.textSecondary,
-                            cursorColor = colors.accentGreen
+                            cursorColor = colors.accent
                         )
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
                     if (loading) {
-                        Text(stringResource(R.string.settings_model_picker_loading), color = colors.textSecondary, fontSize = 14.sp)
+                        Text(stringResource(R.string.settings_model_picker_loading), color = colors.textSecondary, fontSize = 15.sp)
                     } else {
                         val ordered = remember(models) { pinRecommendedModels(models) }
                         val filtered = if (searchQuery.isBlank()) ordered
@@ -372,7 +372,7 @@ internal fun ModelPickerDialog(
                                         .heightIn(min = 48.dp)
                                         .clickable { onSelect(model) }
                                         .background(
-                                            if (model.id == selectedId) colors.accentGreen.copy(alpha = 0.15f)
+                                            if (model.id == selectedId) colors.accent.copy(alpha = 0.15f)
                                             else Color.Transparent,
                                             RoundedCornerShape(8.dp)
                                         )
@@ -383,23 +383,23 @@ internal fun ModelPickerDialog(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             model.name,
-                                            color = if (model.id == selectedId) colors.accentGreen else colors.textPrimary,
-                                            fontSize = 13.sp,
+                                            color = if (model.id == selectedId) colors.accent else colors.textPrimary,
+                                            fontSize = 14.sp,
                                             maxLines = 1
                                         )
                                         if (caption != null) {
                                             Text(
                                                 caption,
                                                 color = colors.textSecondary,
-                                                fontSize = 11.sp,
+                                                fontSize = 13.sp,
                                                 maxLines = 1
                                             )
                                         }
                                     }
                                     Text(
                                         modelPriceLabel(model.pricingPrompt),
-                                        color = if (model.pricingPrompt == 0.0) colors.accentGreen else colors.textSecondary,
-                                        fontSize = 12.sp,
+                                        color = if (model.pricingPrompt == 0.0) colors.accent else colors.textSecondary,
+                                        fontSize = 13.sp,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }

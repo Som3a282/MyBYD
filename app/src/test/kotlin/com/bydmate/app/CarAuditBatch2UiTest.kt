@@ -1,6 +1,5 @@
 package com.bydmate.app
 
-import com.bydmate.app.ui.dashboard.computeLeftColumnPlacement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -48,57 +47,6 @@ class CarAuditBatch2UiTest {
     }
 
     // ── 2. Dashboard layout at Leopard 3 viewport & equal KPI heights ─────────
-
-    @Test
-    fun `computeLeftColumnPlacement keeps TRIP cards unclipped and rows below gauge at Leopard 3 viewport`() {
-        val targetHeight = 804
-        val rowsHeight = 179
-        val cardsHeight = 307
-        val placement = computeLeftColumnPlacement(
-            width = 480,
-            targetHeight = targetHeight,
-            minGaugePx = 225,
-            maxGaugePx = 270,
-            rowsHeight = rowsHeight,
-            cardsHeight = cardsHeight,
-            rowsToCardsGapPx = 12,
-        )
-
-        assertTrue(
-            "TRIP 1/2 clipped: cardsY=${placement.cardsY} + $cardsHeight > $targetHeight",
-            placement.cardsY + cardsHeight <= targetHeight,
-        )
-        assertTrue(
-            "Rows overlap SOC gauge: rowsY=${placement.rowsY} < gaugeSize=${placement.gaugeSize}",
-            placement.rowsY >= placement.gaugeSize,
-        )
-        assertTrue(
-            "Cards overlap rows: cardsY=${placement.cardsY} < rowsY=${placement.rowsY} + $rowsHeight",
-            placement.cardsY >= placement.rowsY + rowsHeight,
-        )
-    }
-
-    @Test
-    fun `DashboardScreen stat cards Row uses IntrinsicSize Min for equal KPI heights`() {
-        val dashSrc = stripComments(readAppSource("ui/dashboard/DashboardScreen.kt"))
-        val statCardsSection = sliceBetween(dashSrc, "dashboard_period_all", "dashboard_recent_trips_title")
-        assertTrue(
-            "DashboardScreen stat cards Row must use IntrinsicSize.Min",
-            Regex("""Row\s*\([\s\S]*?IntrinsicSize\.Min[\s\S]*?HybridStatCards""").containsMatchIn(statCardsSection),
-        )
-
-        val statCardBody = sliceBetween(dashSrc, "fun StatCard(", "fun PlaceholderText(")
-        val cardsSrc = stripComments(readAppSource("ui/dashboard/DashboardCards.kt"))
-        val hybridCardsBody = sliceBetween(cardsSrc, "fun RowScope.HybridStatCards(", "fun BatteryCell(")
-        val fillsHeight = statCardBody.contains("fillMaxHeight()") ||
-            (statCardsSection.contains("fillMaxHeight()") && hybridCardsBody.contains("fillMaxHeight()"))
-        assertTrue(
-            "StatCard / stat card Row children must fillMaxHeight() for equal KPI heights",
-            fillsHeight,
-        )
-    }
-
-    // ── 3. Settings clean 2-pane IA & section deduplication ───────────────────
 
     @Test
     fun `SettingsScreen gates SettingsTopBar on !isTwoPane and integrates search into SettingsRail`() {

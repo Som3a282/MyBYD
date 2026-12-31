@@ -138,11 +138,11 @@ fun PlaceEditDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen
+        cursorColor = colors.accent
     )
 
     Dialog(
@@ -265,7 +265,7 @@ fun PlaceEditDialog(
                         ) {
                             Text(
                                 stringResource(R.string.charges_edit_save_button),
-                                color = if (canSave) colors.accentGreen else colors.textMuted,
+                                color = if (canSave) colors.accent else colors.textMuted,
                             )
                         }
                     }
@@ -285,8 +285,8 @@ private fun PlacePickerMap(
     modifier: Modifier = Modifier
 ) {
     val colors = BydTheme.colors
-    val geofenceFillArgb = colors.accentGreen.copy(alpha = 0.24f).toArgb()
-    val geofenceOutlineArgb = colors.accentGreen.copy(alpha = 0.72f).toArgb()
+    val geofenceFillArgb = colors.accent.copy(alpha = 0.24f).toArgb()
+    val geofenceOutlineArgb = colors.accent.copy(alpha = 0.72f).toArgb()
     val context = LocalContext.current
     val isAmap = tileSource == "amap"
 

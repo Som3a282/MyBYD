@@ -197,8 +197,9 @@ class VoiceControllerEchoFilterTest {
 
         // announce() speaks the terse outcome phrase via ttsEngine.speak() and must stamp it in the
         // echo filter -- otherwise the agent's own spoken reply would leak back in as a fresh command.
-        verify(exactly = 1) { ttsEngine.speak(any()) }
-        verify(exactly = 1) { echoFilter.noteSpoken(any()) }
+        // It speaks right after the journal entry, on another thread.
+        verify(exactly = 1, timeout = 5_000) { ttsEngine.speak(any()) }
+        verify(exactly = 1, timeout = 5_000) { echoFilter.noteSpoken(any()) }
     }
 
     @Test fun `echo with leading agent name skips the echo filter`() {

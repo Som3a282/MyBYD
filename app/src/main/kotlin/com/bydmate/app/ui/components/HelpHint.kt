@@ -51,7 +51,7 @@ fun HintBlock(text: String) {
     Text(
         text,
         color = colors.textSecondary,
-        fontSize = 11.sp,
+        fontSize = 13.sp,
         lineHeight = 15.sp,
         modifier = Modifier
             .fillMaxWidth()

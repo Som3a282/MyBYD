@@ -173,9 +173,9 @@ private fun HolidayGiftModal(
                 Text(
                     text = "❄  " + stringResource(R.string.yir_unlock_badge),
                     color = unlockColors.gold,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp,
+                    letterSpacing = 0.12.sp,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                 )
             }
@@ -194,7 +194,7 @@ private fun HolidayGiftModal(
                 Text(
                     text = stringResource(R.string.yir_unlock_subtitle),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -363,7 +363,7 @@ private fun HolidayRolePreviewCard(
                     Text(
                         text = tag,
                         color = onAccent,
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                     )
@@ -373,7 +373,7 @@ private fun HolidayRolePreviewCard(
             Text(
                 text = description,
                 color = colors.textSecondary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 lineHeight = 18.sp,
             )
 
@@ -396,7 +396,7 @@ private fun HolidayRolePreviewCard(
                     Text(
                         text = quote,
                         color = colors.textPrimary,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         lineHeight = 17.sp,
                         fontStyle = FontStyle.Italic,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
@@ -419,7 +419,7 @@ private fun HolidayRolePreviewCard(
             ) {
                 Text(
                     text = ctaLabel,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -451,8 +451,8 @@ private fun ModalFooterRow(
     ) {
         Text(
             text = footerText,
-            color = if (selectedPersona != null) colors.accentGreen else colors.textMuted,
-            fontSize = 13.sp,
+            color = if (selectedPersona != null) colors.accent else colors.textMuted,
+            fontSize = 14.sp,
             modifier = Modifier.weight(1f),
         )
         OutlinedButton(
@@ -464,7 +464,7 @@ private fun ModalFooterRow(
             Text(
                 text = stringResource(if (selectedPersona != null) R.string.yir_unlock_done else R.string.yir_unlock_later),
                 color = colors.textPrimary,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
         }

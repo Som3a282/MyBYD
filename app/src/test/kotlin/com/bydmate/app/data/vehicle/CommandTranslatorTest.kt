@@ -115,6 +115,8 @@ class CommandTranslatorTest {
         // Mirror heat = rear defrost (one button on Leopard 3), validated 2026-05-29
         Triple("后视镜加热", "defrost_rear_on", 1),
         Triple("关闭后视镜加热", "defrost_rear_off", 0),
+        Triple("后视镜折叠", "mirrors_fold", 1),
+        Triple("后视镜展开", "mirrors_unfold", 2),
         // ac_power fid 501219364: 0=off, 1=on (live-validated 2026-07-03)
         Triple("自动空调", "ac_on", 1),
         // Temperature: dynamic parse over full 16..33 range

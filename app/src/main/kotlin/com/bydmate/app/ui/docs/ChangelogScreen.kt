@@ -40,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -97,7 +96,7 @@ fun ChangelogScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         DocsTopBar(
@@ -328,7 +327,7 @@ private fun ChangelogVersionRail(
                 Text(
                     text = stringResource(R.string.docs_versions_header),
                     color = colors.textMuted,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                 )
@@ -339,8 +338,8 @@ private fun ChangelogVersionRail(
                 contentType = { _, _ -> "version_row" },
             ) { index, release ->
                 val isSelected = selectedVersion != null && release.version == selectedVersion
-                val bg = if (isSelected) colors.accentGreenBg else Color.Transparent
-                val titleColor = if (isSelected) colors.accentGreen else colors.textPrimary
+                val bg = if (isSelected) colors.accentBg else Color.Transparent
+                val titleColor = if (isSelected) colors.accent else colors.textPrimary
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -367,7 +366,7 @@ private fun ChangelogVersionRail(
                         Text(
                             text = release.date,
                             color = colors.textMuted,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -515,7 +514,7 @@ private fun ChangelogGroupBlock(
     colors: BydColors,
 ) {
     val dotColor = when (group.kind) {
-        ChangelogGroupKind.ADDED -> colors.accentGreen
+        ChangelogGroupKind.ADDED -> colors.accent
         ChangelogGroupKind.CHANGED -> colors.accentBlue
         ChangelogGroupKind.FIXED -> colors.accentOrange
         ChangelogGroupKind.OTHER -> colors.textMuted

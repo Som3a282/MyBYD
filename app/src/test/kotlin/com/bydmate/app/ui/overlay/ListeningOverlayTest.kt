@@ -1,6 +1,7 @@
 package com.bydmate.app.ui.overlay
 
 import android.content.Context
+import com.bydmate.app.voice.SpeakerSeat
 import io.mockk.mockk
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
@@ -34,6 +35,8 @@ class ListeningOverlayTest {
     private class FakeHandle : ListeningOverlay.OverlayHandle {
         @Volatile var destroyed = false
         override fun destroy() { destroyed = true }
+        val seats = mutableListOf<SpeakerSeat>()
+        override fun moveTo(seat: SpeakerSeat) { seats += seat }
     }
 
     private val context: Context = mockk(relaxed = true)
@@ -234,5 +237,34 @@ class ListeningOverlayTest {
         ListeningOverlay.hide()
 
         assertTrue("handle must be destroyed after rapid show+hide", destroyed)
+    }
+
+    @Test fun `the pill moves only while shown, and never a newer window`() = runBlocking {
+        val first = FakeHandle()
+        val pending = mutableListOf<Runnable>()
+        ListeningOverlay.attachWindow = { _, _ -> first }
+        ListeningOverlay.poster = { pending += it }
+        ListeningOverlay.moveTo(SpeakerSeat.PASSENGER)
+        assertTrue(pending.isEmpty())
+
+        ListeningOverlay.show(context, "Listening")
+        ListeningOverlay.moveTo(SpeakerSeat.REAR_RIGHT)
+        pending.toList().forEach { it.run() }
+        assertEquals(listOf(SpeakerSeat.REAR_RIGHT), first.seats)
+
+        pending.clear()
+        ListeningOverlay.moveTo(SpeakerSeat.DRIVER)
+        ListeningOverlay.hide()
+        pending.toList().forEach { it.run() }
+        assertEquals(listOf(SpeakerSeat.REAR_RIGHT), first.seats)
+    }
+
+    @Test fun `rear seats sit lower but leave half the screen for the answer`() {
+        val height = 1080
+        val front = ListeningOverlay.seatOffset(SpeakerSeat.DRIVER, height, 1.5f)
+        val rear = ListeningOverlay.seatOffset(SpeakerSeat.REAR_LEFT, height, 1.5f)
+        assertEquals(front.first, rear.first)
+        assertTrue(rear.second > front.second)
+        assertTrue(rear.second + ListeningOverlay.PILL_OFFSET_DP * 1.5f + height / 2 <= height)
     }
 }

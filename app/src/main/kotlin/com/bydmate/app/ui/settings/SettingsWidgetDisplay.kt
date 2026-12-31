@@ -603,7 +603,7 @@ internal fun ClusterProjectionSection() {
                 text = {
                     Text(
                         stringResource(R.string.projection_extended_confirm_body),
-                        color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp,
+                        color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp,
                     )
                 },
                 confirmButton = {
@@ -615,7 +615,7 @@ internal fun ClusterProjectionSection() {
                                 context, true, entryPoint.helperClient(), entryPoint.helperBootstrap())
                         },
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text(stringResource(R.string.projection_extended_confirm_enable), color = colors.accentGreen) }
+                    ) { Text(stringResource(R.string.projection_extended_confirm_enable), color = colors.accent) }
                 },
                 dismissButton = {
                     TextButton(onClick = { extendedConfirmOpen = false }, modifier = Modifier.heightIn(min = 48.dp)) {

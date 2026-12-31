@@ -6,10 +6,7 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.provider.MediaStore
-import androidx.compose.ui.graphics.toArgb
-import androidx.core.graphics.ColorUtils
 import androidx.test.core.app.ApplicationProvider
-import com.bydmate.app.data.autoservice.AdbVerdictMonitor
 import com.bydmate.app.data.backup.TelegramBackupSink
 import com.bydmate.app.data.backup.TelegramError
 import com.bydmate.app.data.backup.TelegramSinkException
@@ -22,8 +19,6 @@ import com.bydmate.app.data.local.dao.BatterySnapshotDao
 import com.bydmate.app.data.local.dao.ChargeDao
 import com.bydmate.app.data.local.dao.IdleDrainDao
 import com.bydmate.app.data.local.dao.RuleDao
-import com.bydmate.app.data.local.dao.SettingsDao
-import com.bydmate.app.data.local.dao.TariffPeriodDao
 import com.bydmate.app.data.local.dao.TripCounterStats
 import com.bydmate.app.data.local.dao.TripDao
 import com.bydmate.app.data.local.dao.TripPointDao
@@ -33,12 +28,8 @@ import com.bydmate.app.data.local.entity.ChargeEntity
 import com.bydmate.app.data.local.entity.TripEntity
 import com.bydmate.app.data.nativestack.VehicleKind
 import com.bydmate.app.data.nativestack.kindMonitor
-import com.bydmate.app.data.remote.InsightsManager
 import com.bydmate.app.data.repository.SettingsRepository
 import com.bydmate.app.data.repository.TripRepository
-import com.bydmate.app.data.trips.TripCounterResets
-import com.bydmate.app.domain.battery.BatteryStateRepository
-import com.bydmate.app.domain.cost.CostCalculator
 import com.bydmate.app.domain.yearinreview.MiddleRightMetric
 import com.bydmate.app.domain.yearinreview.YearFact
 import com.bydmate.app.domain.yearinreview.YearInReviewCalculator
@@ -52,12 +43,9 @@ import com.bydmate.app.keypage.CarLanAddressSource
 import com.bydmate.app.keypage.ImagePreviewCopy
 import com.bydmate.app.keypage.LogDownloadMode
 import com.bydmate.app.keypage.LogDownloadServer
-import com.bydmate.app.ui.dashboard.DashboardViewModel
 import com.bydmate.app.ui.settings.SettingsDestination
 import com.bydmate.app.ui.settings.SettingsSearchIndex
 import com.bydmate.app.ui.settings.SettingsSection
-import com.bydmate.app.ui.theme.LightBydColors
-import com.bydmate.app.ui.theme.LightSeasonalBadgeColors
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -481,10 +469,6 @@ class YearInReviewCodexR1FixesTest {
         assertTrue("Expected '1 час', got ${pluralCopy.factLines}", pluralCopy.factLines[1].startsWith("1 час "))
         LocalePreferences(ctx).setLanguage("en")
 
-        val fg = LightSeasonalBadgeColors.label.toArgb()
-        assertTrue(ColorUtils.calculateContrast(fg, LightBydColors.navyDark.toArgb()) >= 4.5)
-        assertTrue(ColorUtils.calculateContrast(fg, LightBydColors.navyDeep.toArgb()) >= 4.5)
-
         val throwingDao = mockk<TripDao>(relaxed = true) {
             every { getAll() } returns flowOf(emptyList())
             every { getByDateRange(any(), any()) } returns flowOf(emptyList())
@@ -493,9 +477,6 @@ class YearInReviewCodexR1FixesTest {
             every { observeHasDrivingTripInRange(any(), any(), any(), any()) } returns flow<Boolean> { throw IllegalStateException("db broken") }
         }
         val tripRepo = TripRepository(throwingDao, mockk<TripPointDao>(relaxed = true), mockk<TripTombstoneDao>(relaxed = true), mockk<AppDatabase>(relaxed = true))
-        val vm = buildDashboardViewModel(tripRepo)
-        testDispatcher.scheduler.advanceUntilIdle()
-        assertFalse(vm.uiState.value.showSeasonal2026)
         assertNotNull(runCatching { tripRepo.observeHasDrivingTripInRange(0L, 1L) }.getOrNull())
     }
 
@@ -625,30 +606,6 @@ class YearInReviewCodexR1FixesTest {
             coEvery { load2026(any(), any()) } returns loaded
         }
         return YearInReviewViewModel(ctx, repository, exporter, mockk(relaxed = true), mockk(relaxed = true), CarLanAddressSource { "127.0.0.1" })
-    }
-
-    private fun buildDashboardViewModel(tripRepo: TripRepository): DashboardViewModel {
-        val settingsRepo = SettingsRepository(mockk<SettingsDao>(relaxed = true), mockk<LocalePreferences>(relaxed = true))
-        val adbMonitor = mockk<AdbVerdictMonitor>(relaxed = true) {
-            every { verdict } returns MutableStateFlow(null)
-            every { checking } returns MutableStateFlow(false)
-        }
-        val costCalc = mockk<CostCalculator>(relaxed = true) { every { pricingVersion } returns MutableStateFlow(0L) }
-        val tariffDao = mockk<TariffPeriodDao>(relaxed = true) { coEvery { getAllAsc() } returns emptyList() }
-        return DashboardViewModel(
-            appContext = ctx,
-            tripRepository = tripRepo,
-            settingsRepository = settingsRepo,
-            idleDrainDao = mockk<IdleDrainDao>(relaxed = true),
-            insightsManager = mockk<InsightsManager>(relaxed = true),
-            batteryStateRepository = mockk<BatteryStateRepository>(relaxed = true),
-            adbVerdictMonitor = adbMonitor,
-            tripCounterResets = TripCounterResets(settingsRepo),
-            vehicleKindMonitor = kindMonitor(VehicleKind.EV),
-            tariffPeriodDao = tariffDao,
-            costCalculator = costCalc,
-            dashboardBackgroundStore = DashboardBackgroundStore(ctx),
-        )
     }
 
     private fun pollUntil(timeoutMs: Long = 5_000L, condition: () -> Boolean) {

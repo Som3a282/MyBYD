@@ -109,7 +109,7 @@ internal fun ActionRow(
         verticalAlignment = Alignment.Top
     ) {
         Box(Modifier.width(24.dp).height(MIN_TOUCH), contentAlignment = Alignment.CenterStart) {
-            Text("${index + 1}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.accentTeal)
+            Text("${index + 1}", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.accentTeal)
         }
 
         // "Выполнить сейчас" — fire this vehicle action immediately for live testing.
@@ -120,10 +120,10 @@ internal fun ActionRow(
         if (testable) {
             IconButton(onClick = { onTest(action) }, modifier = Modifier.size(MIN_TOUCH)) {
                 Box(
-                    Modifier.size(36.dp).background(colors.accentGreenBg, CircleShape),
+                    Modifier.size(36.dp).background(colors.accentBg, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Outlined.PlayArrow, stringResource(R.string.auto_a11y_run_now), tint = colors.accentGreen, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Outlined.PlayArrow, stringResource(R.string.auto_a11y_run_now), tint = colors.accent, modifier = Modifier.size(20.dp))
                 }
             }
             Spacer(Modifier.width(4.dp))
@@ -228,7 +228,7 @@ private fun ParamActionControls(
         dropdown(Modifier.fillMaxWidth())
         Text(
             text = stringResource(R.string.automation_action_hazard_on_hint),
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             color = colors.textSecondary
         )
     }
@@ -330,7 +330,7 @@ private fun LevelStepButton(icon: ImageVector, description: String, enabled: Boo
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, description, tint = if (enabled) colors.accentGreen else colors.textMuted, modifier = Modifier.size(24.dp))
+        Icon(icon, description, tint = if (enabled) colors.accent else colors.textMuted, modifier = Modifier.size(24.dp))
     }
 }
 
@@ -527,15 +527,15 @@ private fun StateChip(label: String, selected: Boolean, onClick: () -> Unit) {
             .minimumInteractiveComponentSize()
             .heightIn(min = FIELD_HEIGHT)
             .clip(FIELD_SHAPE)
-            .background(if (selected) colors.accentGreenBg else colors.cardSurface)
-            .border(if (selected) 1.5.dp else 1.dp, if (selected) colors.accentGreen else colors.cardBorder, FIELD_SHAPE)
+            .background(if (selected) colors.accentBg else colors.cardSurface)
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) colors.accent else colors.cardBorder, FIELD_SHAPE)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label, fontSize = EDITOR_TEXT, fontWeight = FontWeight.SemiBold,
-            color = if (selected) colors.accentGreen else colors.textSecondary,
+            color = if (selected) colors.accent else colors.textSecondary,
         )
     }
 }
@@ -565,7 +565,7 @@ private fun HotspotActionControls(
         Text(
             if (isEnabled) onLabel else offLabel,
             fontSize = EDITOR_TEXT,
-            color = if (isEnabled) colors.accentGreen else colors.textSecondary
+            color = if (isEnabled) colors.accent else colors.textSecondary
         )
         Spacer(Modifier.width(8.dp))
         Switch(

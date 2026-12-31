@@ -75,7 +75,7 @@ internal fun SmartMoveConstraintBanner(onMove: () -> Unit, modifier: Modifier = 
                 )
                 Text(
                     stringResource(R.string.auto_ui_smart_move_hint),
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 20.sp,
                     color = colors.textSecondary,
                 )
@@ -200,10 +200,9 @@ private fun ConstraintsHeader(
     ) {
         Text(
             text = stringResource(R.string.auto_ui_section_only_if),
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             color = colors.accentBlue,
-            letterSpacing = 1.2.sp,
             modifier = Modifier.align(Alignment.CenterVertically),
         )
         if (showLogic) {
@@ -336,7 +335,7 @@ private fun AddConstraintMenu(
                             )
                             Text(
                                 stringResource(R.string.automation_trigger_type_place_empty_hint),
-                                fontSize = 14.sp,
+                                fontSize = 15.sp,
                                 color = colors.textSecondary,
                             )
                         }

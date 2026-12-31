@@ -45,7 +45,7 @@ class DocsDestinationMapperTest {
     @Test
     fun `resolve maps top-level settings sections`() {
         assertEquals(
-            DocsNavigationTarget.OpenSettings(SettingsDestination(SettingsSection.ASSISTANT)),
+            DocsNavigationTarget.OpenTab("assistant"),
             DocsDestinationMapper.resolve("assistant"),
         )
         assertEquals(

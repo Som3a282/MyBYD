@@ -48,7 +48,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -107,7 +106,7 @@ fun YearInReviewScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+                .background(colors.navyDark)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             YearInReviewHeader(onBack = onBack)
@@ -119,7 +118,7 @@ fun YearInReviewScreen(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(color = colors.accentGreen)
+                        CircularProgressIndicator(color = colors.accent)
                     }
                 }
                 state.loadFailed -> {
@@ -294,7 +293,7 @@ private fun YearInReviewPreviewFrame(
                 modifier = Modifier.fillMaxSize(),
             )
         } else {
-            CircularProgressIndicator(color = colors.accentGreen)
+            CircularProgressIndicator(color = colors.accent)
         }
     }
 }
@@ -346,10 +345,10 @@ private fun ShareActionTile(
 ) {
     val colors = BydTheme.colors
     val shape = RoundedCornerShape(14.dp)
-    val containerColor = if (primary) colors.accentGreen else colors.cardSurfaceElevated
-    val titleColor = if (primary) colors.onAccent else colors.textPrimary
-    val subtitleColor = if (primary) colors.onAccent.copy(alpha = 0.8f) else colors.textSecondary
-    val iconTint = if (primary) colors.onAccent else colors.accentGreen
+    val containerColor = if (primary) colors.actionFill else colors.cardSurfaceElevated
+    val titleColor = if (primary) colors.onAction else colors.textPrimary
+    val subtitleColor = if (primary) colors.onAction.copy(alpha = 0.8f) else colors.textSecondary
+    val iconTint = if (primary) colors.onAction else colors.accent
     val border = if (primary) null else BorderStroke(1.dp, colors.cardBorder)
 
     Surface(
@@ -398,7 +397,7 @@ private fun ShareActionTile(
                 Text(
                     text = subtitle,
                     color = subtitleColor,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 16.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -416,8 +415,8 @@ private fun StatusMessageBanner(
     val colors = BydTheme.colors
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = colors.accentGreenBg,
-        border = BorderStroke(1.dp, colors.accentGreenBorder),
+        color = colors.accentBg,
+        border = BorderStroke(1.dp, colors.accentBorder),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -430,7 +429,7 @@ private fun StatusMessageBanner(
             Text(
                 text = message,
                 color = colors.textPrimary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 lineHeight = 18.sp,
                 modifier = Modifier.weight(1f),
             )
@@ -485,7 +484,7 @@ private fun YearInReviewQrDialog(
             ) {
                 Text(
                     text = stringResource(R.string.settings_backup_close),
-                    color = colors.accentGreen,
+                    color = colors.accent,
                 )
             }
         },
@@ -507,7 +506,7 @@ private fun YearInReviewQrDialogBody(session: YearInReviewQrState) {
                 Text(
                     text = stringResource(R.string.yir_qr_start_failed),
                     color = colors.accentOrange,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -521,7 +520,7 @@ private fun YearInReviewQrDialogBody(session: YearInReviewQrState) {
                 Text(
                     text = stringResource(R.string.yir_qr_no_wifi),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 20.sp,
                     textAlign = TextAlign.Center,
                 )
@@ -535,14 +534,14 @@ private fun YearInReviewQrDialogBody(session: YearInReviewQrState) {
                     -> R.string.settings_log_qr_timeout
                 }
                 val reasonColor: Color = if (session.endedReason == LogDownloadEndReason.DOWNLOADED) {
-                    colors.accentGreen
+                    colors.accent
                 } else {
                     colors.textSecondary
                 }
                 Text(
                     text = stringResource(reasonRes),
                     color = reasonColor,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -550,7 +549,7 @@ private fun YearInReviewQrDialogBody(session: YearInReviewQrState) {
                 Text(
                     text = stringResource(R.string.yir_qr_dialog_hint),
                     color = colors.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 18.sp,
                     textAlign = TextAlign.Center,
                 )
@@ -564,7 +563,7 @@ private fun YearInReviewQrDialogBody(session: YearInReviewQrState) {
                     text = session.url,
                     color = colors.textPrimary,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -574,7 +573,7 @@ private fun YearInReviewQrDialogBody(session: YearInReviewQrState) {
             }
             else -> {
                 CircularProgressIndicator(
-                    color = colors.accentGreen,
+                    color = colors.accent,
                     modifier = Modifier.size(32.dp),
                 )
             }

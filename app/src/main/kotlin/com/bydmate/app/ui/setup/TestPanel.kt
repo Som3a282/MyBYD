@@ -54,9 +54,9 @@ fun TestPanel(
                 .background(
                     Brush.radialGradient(
                         colors = listOf(
-                            colors.accentGreen.copy(alpha = 0.85f),
-                            colors.accentGreen,
-                            lerp(colors.accentGreen, colors.navyDark, 0.55f),
+                            colors.accent.copy(alpha = 0.85f),
+                            colors.accent,
+                            lerp(colors.accent, colors.navyDark, 0.55f),
                         ),
                         center = Offset(44f, 38f),
                         radius = 120f,

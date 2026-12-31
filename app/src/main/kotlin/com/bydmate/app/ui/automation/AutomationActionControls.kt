@@ -122,11 +122,11 @@ private fun SpeakEditDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen
+        cursorColor = colors.accent
     )
 
     AppAlertDialog(
@@ -158,7 +158,7 @@ private fun SpeakEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {
@@ -231,11 +231,11 @@ private fun AgentQueryEditDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen
+        cursorColor = colors.accent
     )
 
     AppAlertDialog(
@@ -267,7 +267,7 @@ private fun AgentQueryEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {
@@ -325,7 +325,7 @@ internal fun TelegramReportActionControls(
             if (summary.isNotEmpty()) {
                 Text(
                     text = summary,
-                    fontSize = 14.sp, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    fontSize = 15.sp, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -386,7 +386,7 @@ private fun TelegramReportEditDialog(
                                 checked = field in selected,
                                 onCheckedChange = null,
                                 colors = CheckboxDefaults.colors(
-                                    checkedColor = colors.accentGreen,
+                                    checkedColor = colors.accent,
                                     uncheckedColor = colors.cardBorder,
                                     checkmarkColor = colors.onAccent,
                                 ),
@@ -394,11 +394,11 @@ private fun TelegramReportEditDialog(
                             Column(modifier = Modifier.padding(start = 10.dp)) {
                                 Text(
                                     stringResource(field.labelRes),
-                                    color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium,
+                                    color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium,
                                 )
                                 Text(
                                     stringResource(field.descRes),
-                                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 16.sp,
+                                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 16.sp,
                                 )
                             }
                         }
@@ -415,17 +415,17 @@ private fun TelegramReportEditDialog(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = colors.textPrimary,
                         unfocusedTextColor = colors.textPrimary,
-                        focusedBorderColor = colors.accentGreen,
+                        focusedBorderColor = colors.accent,
                         unfocusedBorderColor = colors.cardBorder,
-                        focusedLabelColor = colors.accentGreen,
+                        focusedLabelColor = colors.accent,
                         unfocusedLabelColor = colors.textSecondary,
-                        cursorColor = colors.accentGreen
+                        cursorColor = colors.accent
                     ),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text(
                     stringResource(R.string.automation_tg_report_text_hint),
-                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 16.sp,
+                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 16.sp,
                     modifier = Modifier.padding(start = 16.dp),
                 )
                 if (!tgBotConnected) {
@@ -443,7 +443,7 @@ private fun TelegramReportEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {
@@ -560,7 +560,7 @@ internal fun AppCloseActionControls(
         }
         Text(
             text = stringResource(R.string.automation_action_app_close_hint),
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             color = colors.textSecondary
         )
     }
@@ -612,7 +612,7 @@ internal fun MediaKeyActionControls(payload: String?, modifier: Modifier = Modif
         }
         Text(
             text = stringResource(R.string.automation_action_media_key_hint),
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             color = colors.textSecondary
         )
     }
@@ -685,11 +685,11 @@ private fun UrlEditDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen,
+        cursorColor = colors.accent,
         errorBorderColor = colors.socRed,
         errorLabelColor = colors.socRed
     )
@@ -724,7 +724,7 @@ private fun UrlEditDialog(
                         checked = minimize,
                         onCheckedChange = { minimize = it },
                         colors = CheckboxDefaults.colors(
-                            checkedColor = colors.accentGreen,
+                            checkedColor = colors.accent,
                             uncheckedColor = colors.cardBorder,
                             checkmarkColor = colors.onAccent
                         )
@@ -743,7 +743,7 @@ private fun UrlEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {

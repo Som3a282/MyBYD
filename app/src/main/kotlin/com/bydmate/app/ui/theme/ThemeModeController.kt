@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalTime
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -119,7 +120,7 @@ class ThemeModeController @Inject constructor(
             if (initialMode != ThemeMode.AUTO) {
                 reevaluateLocked(immediate = true)
             } else {
-                val resolved = DayNightResolver.resolve(currentMode, currentSignals)
+                val resolved = DayNightResolver.resolve(currentMode, currentSignals.atThisHour())
                 _isDark.value = hysteresis.isDark
                 _decision.value = currentDecision
                 lastSnapshot = DiagnosticsSnapshot(
@@ -202,7 +203,7 @@ class ThemeModeController @Inject constructor(
             rawUiMode = uiMode
             currentSignals = currentSignals.copy(androidNightMode = parseAndroidNightMode(uiMode))
             if (!initialCommitted) {
-                val resolved = DayNightResolver.resolve(currentMode, currentSignals)
+                val resolved = DayNightResolver.resolve(currentMode, currentSignals.atThisHour())
                 lastSnapshot = DiagnosticsSnapshot(
                     mode = currentMode,
                     isDark = hysteresis.isDark,
@@ -372,7 +373,7 @@ class ThemeModeController @Inject constructor(
 
     private fun reevaluateLocked(immediate: Boolean, minNowMs: Long = 0L): String? {
         val nowMs = maxOf(SystemClock.elapsedRealtime(), minNowMs)
-        val resolved = DayNightResolver.resolve(currentMode, currentSignals)
+        val resolved = DayNightResolver.resolve(currentMode, currentSignals.atThisHour())
         val step = hysteresis.evaluate(desiredDark = resolved.isDark, immediate = immediate, nowMs = nowMs)
         initialCommitted = true
 
@@ -527,6 +528,8 @@ class ThemeModeController @Inject constructor(
         }
     }
 }
+
+private fun DayNightSignals.atThisHour() = copy(nightHours = DayNightResolver.isNightHour(LocalTime.now().hour))
 
 private class AutoserviceFidPoller(
     private val helperClient: HelperClient,

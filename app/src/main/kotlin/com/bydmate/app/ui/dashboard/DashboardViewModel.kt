@@ -5,7 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bydmate.app.data.autoservice.AdbVerdict
 import com.bydmate.app.data.autoservice.AdbVerdictMonitor
+import com.bydmate.app.data.car.CarPictureStatus
 import com.bydmate.app.data.car.CarPresetId
+import com.bydmate.app.data.car.CarVisualCatalog
+import com.bydmate.app.data.car.DashboardBgMode
+import com.bydmate.app.data.car.EgyptCars
 import com.bydmate.app.data.car.DashboardBackgroundStore
 import com.bydmate.app.data.car.ResolvedDashboardBg
 import com.bydmate.app.data.local.entity.TripEntity
@@ -29,18 +33,15 @@ import com.bydmate.app.domain.calculator.ConsumptionState
 import com.bydmate.app.domain.calculator.Trend
 import com.bydmate.app.domain.cost.CostCalculator
 import com.bydmate.app.domain.cost.TariffSchedule
-import com.bydmate.app.domain.yearinreview.YearInReviewWindow
 import com.bydmate.app.service.TrackingService
 import com.bydmate.app.ui.trips.litersKm
 import com.bydmate.app.util.CalendarPeriods
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -49,7 +50,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.ZoneId
 import java.util.Calendar
 import javax.inject.Inject
 
@@ -130,7 +130,8 @@ data class DashboardUiState(
     val periodFuelCost: Double? = null,
     val periodElecCost: Double? = null,
     val dashboardBg: ResolvedDashboardBg = ResolvedDashboardBg.Preset(CarPresetId.GENERIC_SUV),
-    val showSeasonal2026: Boolean = false,
+    val carName: String? = null,
+    val pictureStatus: CarPictureStatus = CarPictureStatus.IDLE,
 )
 
 /** Fuel sums of a period's trips (DM-i); a sum no trip contributes to is null, never 0. */
@@ -190,7 +191,6 @@ class DashboardViewModel @Inject constructor(
         screenVisible.value = visible
     }
 
-    private var seasonal2026Job: Job? = null
 
     init {
         cleanupBadIdleDrainData()
@@ -204,7 +204,6 @@ class DashboardViewModel @Inject constructor(
         observeVehicleKind()
         observeFuelTankLiters()
         observeDashboardBackground()
-        observeSeasonal2026Visibility()
     }
 
     private fun observeFuelTankLiters() {
@@ -217,7 +216,15 @@ class DashboardViewModel @Inject constructor(
     private fun observeDashboardBackground() {
         viewModelScope.launch {
             dashboardBackgroundStore.state.collect { bgState ->
-                _uiState.update { it.copy(dashboardBg = bgState.resolvedVisual()) }
+                _uiState.update {
+                    it.copy(
+                        dashboardBg = bgState.resolvedVisual(),
+                        carName = EgyptCars.byId(bgState.shownCarId)?.name
+                            ?: CarVisualCatalog.modelLabelForAutoType(bgState.detectedAutoType),
+                        pictureStatus = bgState.pictureStatus.takeIf { bgState.mode == DashboardBgMode.AUTO }
+                            ?: CarPictureStatus.IDLE,
+                    )
+                }
             }
         }
     }
@@ -500,51 +507,17 @@ class DashboardViewModel @Inject constructor(
 
     fun enableAdbRestore() = adbVerdictMonitor.enableRestoreAndRecheck()
 
+    fun retryCarPicture() = dashboardBackgroundStore.refreshPicture()
+
     /** Refresh today's summary, can be called on pull-to-refresh or screen resume. */
     fun refresh() {
+        viewModelScope.launch {
+            val picked = settingsRepository.getString(SettingsRepository.KEY_CAR_MODEL, "")
+            dashboardBackgroundStore.setCar(picked.ifBlank { null })
+        }
         loadPeriodSummary()
         loadInsight()
-        observeSeasonal2026Visibility()
         viewModelScope.launch { loadAutoserviceFlag() }
-    }
-
-    private fun observeSeasonal2026Visibility() {
-        seasonal2026Job?.cancel()
-        seasonal2026Job = null
-        val nowMs = System.currentTimeMillis()
-        val zone = ZoneId.systemDefault()
-        if (!YearInReviewWindow.isSeasonalWindowOpen(nowMs, zone)) {
-            _uiState.update { it.copy(showSeasonal2026 = false) }
-            return
-        }
-        val from = YearInReviewWindow.startMs(zone)
-        val endCap = YearInReviewWindow.endCapMs(zone)
-        seasonal2026Job = viewModelScope.launch {
-            val hasTripFlow = runCatching {
-                tripRepository.observeHasDrivingTripInRange(from, endCap, SEASONAL_2026_MIN_TRIP_KM)
-            }.getOrNull()
-            if (hasTripFlow == null) {
-                _uiState.update { it.copy(showSeasonal2026 = false) }
-                return@launch
-            }
-            hasTripFlow
-                .catch { emit(false) }
-                .collect { hasTripIn2026 ->
-                    val showNow = if (!hasTripIn2026) {
-                        false
-                    } else {
-                        val liveTo = YearInReviewWindow.queryEndMs(System.currentTimeMillis(), zone)
-                        liveTo >= from && runCatching {
-                            tripRepository.observeHasDrivingTripInRange(
-                                from,
-                                liveTo,
-                                SEASONAL_2026_MIN_TRIP_KM,
-                            ).first()
-                        }.getOrDefault(true)
-                    }
-                    _uiState.update { it.copy(showSeasonal2026 = showNow) }
-                }
-        }
     }
 
     private suspend fun loadAutoserviceFlag() {
@@ -667,9 +640,5 @@ class DashboardViewModel @Inject constructor(
             voltage < BatteryThresholds.V12_WARN -> "warning"
             else -> "ok"
         }
-    }
-
-    private companion object {
-        const val SEASONAL_2026_MIN_TRIP_KM = 0.1
     }
 }

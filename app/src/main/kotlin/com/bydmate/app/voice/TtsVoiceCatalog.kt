@@ -34,7 +34,7 @@ data class TtsVoice(
     fun speaks(language: VoiceLanguage): Boolean = language.code in languages
 }
 
-/** The 6 Russian voices offered in Settings: 3 single-speaker piper archives
+/** The 6 Russian-speaking voices offered in Settings: 3 single-speaker piper archives
  *  (dmitri, ruslan, irina), 1 speaker (alena) of the VITS multispeaker
  *  archive, and 2 speakers (mark, sofia) of the Supertonic archive. */
 object TtsVoiceCatalog {
@@ -49,6 +49,12 @@ object TtsVoiceCatalog {
         "https://github.com/AndyShaman/BYDMate/releases/download/tts-voices-v2/vits-piper-ru_RU-dmitri-medium-int8.tar.bz2"
     private const val SUPERTONIC_URL =
         "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2"
+
+    /** The archive's other speakers: offered in English and Arabic only, where they were checked. */
+    private fun extraVoice(id: String, labelRes: Int, gender: TtsGender, speakerId: Int) = TtsVoice(
+        id = id, labelRes = labelRes, url = SUPERTONIC_URL, gender = gender, engine = TtsVoiceEngine.SUPERTONIC,
+        modelDirId = "supertonic-ru", speakerId = speakerId, sizeMb = 145, languages = setOf("en", "ar"),
+    )
 
     val ALL: List<TtsVoice> = listOf(
         TtsVoice(
@@ -83,6 +89,14 @@ object TtsVoiceCatalog {
             modelDirId = "supertonic-ru", speakerId = 3, sizeMb = 145,
             languages = SUPERTONIC_LANGUAGES,
         ),
+        extraVoice("adam", R.string.settings_tts_voice_adam, TtsGender.MALE, speakerId = 5),
+        extraVoice("omar", R.string.settings_tts_voice_omar, TtsGender.MALE, speakerId = 6),
+        extraVoice("daniel", R.string.settings_tts_voice_daniel, TtsGender.MALE, speakerId = 8),
+        extraVoice("karim", R.string.settings_tts_voice_karim, TtsGender.MALE, speakerId = 9),
+        extraVoice("nora", R.string.settings_tts_voice_nora, TtsGender.FEMALE, speakerId = 0),
+        extraVoice("layla", R.string.settings_tts_voice_layla, TtsGender.FEMALE, speakerId = 1),
+        extraVoice("emma", R.string.settings_tts_voice_emma, TtsGender.FEMALE, speakerId = 2),
+        extraVoice("maya", R.string.settings_tts_voice_maya, TtsGender.FEMALE, speakerId = 4),
     )
 
     /** Unknown/corrupted pref value -- including the retired "artem"/"denis" ids --

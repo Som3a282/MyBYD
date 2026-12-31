@@ -83,11 +83,11 @@ internal fun ShareNoteDialog(onContinue: () -> Unit, onDismiss: () -> Unit) {
         containerColor = colors.cardSurfaceElevated,
         title = { Text(stringResource(R.string.automation_share_button), color = colors.textPrimary) },
         text = {
-            Text(stringResource(R.string.automation_share_note), color = colors.textSecondary, fontSize = 14.sp, lineHeight = 18.sp)
+            Text(stringResource(R.string.automation_share_note), color = colors.textSecondary, fontSize = 15.sp, lineHeight = 18.sp)
         },
         confirmButton = {
             TextButton(onClick = onContinue, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.automation_share_continue), color = colors.accentGreen)
+                Text(stringResource(R.string.automation_share_continue), color = colors.accent)
             }
         },
         dismissButton = {
@@ -109,10 +109,10 @@ internal fun RuleDeletedDialog(onSaveAsNew: () -> Unit, onClose: () -> Unit, onD
     AppAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.cardSurfaceElevated,
-        text = { Text(stringResource(R.string.automation_rule_deleted), color = colors.textPrimary, fontSize = 14.sp) },
+        text = { Text(stringResource(R.string.automation_rule_deleted), color = colors.textPrimary, fontSize = 15.sp) },
         confirmButton = {
             TextButton(onClick = onSaveAsNew, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.automation_rule_deleted_save_new), color = colors.accentGreen)
+                Text(stringResource(R.string.automation_rule_deleted_save_new), color = colors.accent)
             }
         },
         dismissButton = {
@@ -141,7 +141,7 @@ internal fun ImportPickDialog(
         text = {
             Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                 if (files.isEmpty()) {
-                    Text(stringResource(R.string.automation_import_pick_empty), color = colors.textSecondary, fontSize = 14.sp)
+                    Text(stringResource(R.string.automation_import_pick_empty), color = colors.textSecondary, fontSize = 15.sp)
                 }
                 files.forEach { file ->
                     Column(
@@ -152,12 +152,12 @@ internal fun ImportPickDialog(
                             .clickable { onPick(file) }
                             .padding(horizontal = 4.dp, vertical = 8.dp)
                     ) {
-                        Text(file.name, color = colors.textPrimary, fontSize = 14.sp, fontFamily = FontFamily.Monospace)
-                        Text(dateFormat.format(Date(file.lastModified())), color = colors.textSecondary, fontSize = 14.sp)
+                        Text(file.name, color = colors.textPrimary, fontSize = 15.sp, fontFamily = FontFamily.Monospace)
+                        Text(dateFormat.format(Date(file.lastModified())), color = colors.textSecondary, fontSize = 15.sp)
                     }
                 }
                 if (error != null) {
-                    Text(error, color = colors.socRed, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
+                    Text(error, color = colors.socRed, fontSize = 15.sp, modifier = Modifier.padding(top = 8.dp))
                 }
             }
         },
@@ -222,14 +222,14 @@ internal fun ImportPreviewDialog(
                         .border(1.dp, colors.cardBorder, RoundedCornerShape(8.dp))
                         .padding(horizontal = 10.dp, vertical = 8.dp)
                 )
-                Text(stringResource(R.string.automation_import_conditions), color = colors.textPrimary, fontSize = 14.sp,
+                Text(stringResource(R.string.automation_import_conditions), color = colors.textPrimary, fontSize = 15.sp,
                     fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
-                Text(preview.logic, color = colors.textSecondary, fontSize = 14.sp)
+                Text(preview.logic, color = colors.textSecondary, fontSize = 15.sp)
                 preview.triggers.forEach { line ->
                     Text(
                         line,
                         color = colors.accentBlue,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         modifier = Modifier
                             .border(1.dp, colors.cardBorder, RoundedCornerShape(12.dp))
                             .padding(horizontal = 10.dp, vertical = 4.dp)
@@ -239,30 +239,30 @@ internal fun ImportPreviewDialog(
                     Text(
                         stringResource(R.string.auto_ui_section_only_if),
                         color = colors.accentBlue,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     if (preview.constraintLogic.isNotBlank()) {
-                        Text(preview.constraintLogic, color = colors.textSecondary, fontSize = 14.sp)
+                        Text(preview.constraintLogic, color = colors.textSecondary, fontSize = 15.sp)
                     }
                     preview.constraints.forEach { line ->
                         Text(
                             line,
                             color = colors.accentBlue,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             modifier = Modifier
                                 .border(1.dp, colors.accentBlue.copy(alpha = 0.55f), RoundedCornerShape(12.dp))
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                         )
                     }
                 }
-                Text(stringResource(R.string.automation_import_actions), color = colors.textPrimary, fontSize = 14.sp,
+                Text(stringResource(R.string.automation_import_actions), color = colors.textPrimary, fontSize = 15.sp,
                     fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
                 preview.actions.forEach { line ->
-                    Text(line, color = colors.accentTeal, fontSize = 14.sp)
+                    Text(line, color = colors.accentTeal, fontSize = 15.sp)
                 }
-                Text(preview.flags, color = colors.textSecondary, fontSize = 14.sp,
+                Text(preview.flags, color = colors.textSecondary, fontSize = 15.sp,
                     modifier = Modifier.padding(top = 4.dp))
 
                 if (!canEnable || strippedUrls.isNotEmpty()) {
@@ -277,7 +277,7 @@ internal fun ImportPreviewDialog(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(stringResource(R.string.automation_import_need_attention), color = colors.accentOrange,
-                            fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            fontSize = 15.sp, fontWeight = FontWeight.Bold)
                         unresolvedPlaces.forEach { index ->
                             UnresolvedRow(
                                 text = stringResource(R.string.automation_import_place_missing, rule.triggers[index].placeName.orEmpty()),
@@ -309,19 +309,19 @@ internal fun ImportPreviewDialog(
                                     shape = RoundedCornerShape(8.dp),
                                     modifier = Modifier.heightIn(min = 48.dp),
                                 ) {
-                                    Text(stringResource(R.string.automation_import_pick_contact) + " ▾", color = colors.textPrimary, fontSize = 14.sp)
+                                    Text(stringResource(R.string.automation_import_pick_contact) + " ▾", color = colors.textPrimary, fontSize = 15.sp)
                                 }
                             }
                         }
                         if (unresolvedBt.isNotEmpty()) {
-                            Text(stringResource(R.string.automation_import_bt_missing), color = colors.textPrimary, fontSize = 14.sp)
+                            Text(stringResource(R.string.automation_import_bt_missing), color = colors.textPrimary, fontSize = 15.sp)
                         }
                         if (unresolvedUrls.isNotEmpty()) {
-                            Text(stringResource(R.string.automation_import_url_required), color = colors.textPrimary, fontSize = 14.sp)
+                            Text(stringResource(R.string.automation_import_url_required), color = colors.textPrimary, fontSize = 15.sp)
                         }
                         // Softer than the rows above: the rule may still be enabled right away.
                         if (strippedUrls.isNotEmpty()) {
-                            Text(stringResource(R.string.automation_import_url_params_stripped), color = colors.textPrimary, fontSize = 14.sp)
+                            Text(stringResource(R.string.automation_import_url_params_stripped), color = colors.textPrimary, fontSize = 15.sp)
                         }
                     }
                 }
@@ -338,21 +338,21 @@ internal fun ImportPreviewDialog(
                         onCheckedChange = { onEnableNowChange(it) },
                         enabled = canEnable && idle,
                         colors = CheckboxDefaults.colors(
-                            checkedColor = colors.accentGreen,
+                            checkedColor = colors.accent,
                             uncheckedColor = colors.textMuted,
                             checkmarkColor = colors.onAccent
                         )
                     )
                     Spacer(Modifier.width(4.dp))
                     Column(modifier = Modifier.padding(top = 12.dp)) {
-                        Text(stringResource(R.string.automation_import_enable_now), fontSize = 14.sp,
+                        Text(stringResource(R.string.automation_import_enable_now), fontSize = 15.sp,
                             color = if (canEnable) colors.textPrimary else colors.textMuted)
-                        Text(stringResource(R.string.automation_import_enable_now_hint), fontSize = 14.sp, color = colors.textSecondary)
+                        Text(stringResource(R.string.automation_import_enable_now_hint), fontSize = 15.sp, color = colors.textSecondary)
                     }
                 }
 
                 if (draft.error != null) {
-                    Text(draft.error, color = colors.socRed, fontSize = 14.sp)
+                    Text(draft.error, color = colors.socRed, fontSize = 15.sp)
                 }
             }
         },
@@ -360,7 +360,7 @@ internal fun ImportPreviewDialog(
             TextButton(
                 onClick = onConfirm,
                 enabled = idle,
-                colors = ButtonDefaults.textButtonColors(containerColor = colors.accentGreen, contentColor = colors.onAccent),
+                colors = ButtonDefaults.textButtonColors(containerColor = colors.actionFill, contentColor = colors.onAction),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
@@ -394,7 +394,7 @@ internal fun ImportPreviewDialog(
 private fun UnresolvedRow(text: String, button: @Composable () -> Unit) {
     val colors = BydTheme.colors
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, color = colors.textPrimary, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
+        Text(text, color = colors.textPrimary, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
         button()
     }
 }
@@ -410,7 +410,7 @@ private fun PlacePickButton(places: List<PlaceEntity>, enabled: Boolean, onPick:
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.automation_import_pick_place) + " ▾", color = colors.textPrimary, fontSize = 14.sp)
+            Text(stringResource(R.string.automation_import_pick_place) + " ▾", color = colors.textPrimary, fontSize = 15.sp)
         }
         DropdownMenu(
             expanded = expanded,
@@ -421,7 +421,7 @@ private fun PlacePickButton(places: List<PlaceEntity>, enabled: Boolean, onPick:
                 if (places.isEmpty()) {
                     DropdownMenuItem(
                         text = {
-                            Text(stringResource(R.string.automation_trigger_type_place_empty_hint), fontSize = 14.sp, color = colors.textSecondary)
+                            Text(stringResource(R.string.automation_trigger_type_place_empty_hint), fontSize = 15.sp, color = colors.textSecondary)
                         },
                         onClick = { expanded = false },
                     )
@@ -431,10 +431,10 @@ private fun PlacePickButton(places: List<PlaceEntity>, enabled: Boolean, onPick:
                         // Coordinates tell apart two places with the same name.
                         text = {
                             Column {
-                                Text(place.name, fontSize = 14.sp, color = colors.textPrimary)
+                                Text(place.name, fontSize = 15.sp, color = colors.textPrimary)
                                 Text(
                                     String.format(Locale.US, "%.5f, %.5f", place.lat, place.lon),
-                                    fontSize = 14.sp, color = colors.textSecondary, fontFamily = FontFamily.Monospace,
+                                    fontSize = 15.sp, color = colors.textSecondary, fontFamily = FontFamily.Monospace,
                                 )
                             }
                         },

@@ -1,0 +1,5 @@
+assets/car3d/sealion_06
+This work is based on "2026 BYD SEALION 8" (https://sketchfab.com/3d-models/2026-byd-sealion-8-b218a46292464e34bf9ead9d8112a7a7)
+by GARAGISTA (https://sketchfab.com/-garagista1753d1) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changed for MyBYD: doors, windows and trunk separated so that they open, luggage space added, model badges
+removed, repainted, and rendered to still pictures. The author does not endorse MyBYD.

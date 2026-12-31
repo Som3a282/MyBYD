@@ -423,7 +423,7 @@ set temperature to 22.5 degrees	UNRECOGNIZED	climate
 Set the temperature to 40°C.	UNRECOGNIZED	climate	
 set temperature to 14 degrees	UNRECOGNIZED	climate	
 make it 2 degrees warmer	UNRECOGNIZED	climate	
-Turn on the A/C to 22°C.	UNRECOGNIZED	climate	
+Turn on the A/C to 22°C.	设置温度22	climate	
 I am not cold	UNRECOGNIZED	climate	
 not hot	UNRECOGNIZED	climate	
 cold wind from the window	UNRECOGNIZED	climate	danger
@@ -433,7 +433,7 @@ set fan speed to 10	UNRECOGNIZED	fan
 turn on the fan	UNRECOGNIZED	fan	
 turn off the fan	UNRECOGNIZED	fan	
 stronger fan	UNRECOGNIZED	fan	
-fold the mirrors	UNRECOGNIZED	mirrors	
+fold the mirrors	后视镜折叠	mirrors	
 turn on mirror cooling	UNRECOGNIZED	mirrors	
 turn on steering wheel cooling	UNRECOGNIZED	steering heat	
 turn the steering wheel left	UNRECOGNIZED	steering heat	
@@ -479,3 +479,30 @@ turn off spoiler auto mode	UNRECOGNIZED	spoiler
 raise the spoiler halfway	UNRECOGNIZED	spoiler	
 turn off sport mode	UNRECOGNIZED	drive mode	
 close the windows and sport mode	UNRECOGNIZED	drive mode	danger
+fold my mirrors	后视镜折叠	mirrors	
+close the side mirrors	后视镜折叠	mirrors	
+tuck in the mirrors	后视镜折叠	mirrors	
+fold the mirrors in	后视镜折叠	mirrors	
+unfold the mirrors	后视镜展开	mirrors	
+open the mirrors	后视镜展开	mirrors	
+fold out the wing mirrors	后视镜展开	mirrors	
+turn the temperature up	TEMP:+1	climate	
+raise the temperature	TEMP:+1	climate	
+turn down the temperature	TEMP:-1	climate	
+lower the temperature to 20 degrees	设置温度20	climate	
+set the ac to 22 degrees	设置温度22	climate	
+The window is foggy.	吹前挡	climate	
+the windshield is fogged up	吹前挡	climate	
+windows are foggy	吹前挡	climate	
+there is fog on the glass	吹前挡	climate	
+clear the fog	吹前挡	climate	
+defog the windshield	吹前挡	climate	
+Set the AC at 24 degrees.	设置温度24	climate	
+set the AC to 22	设置温度22	climate	
+put the AC on 23	设置温度23	climate	
+turn on the AC at 24	设置温度24	climate	
+turn the AC on to 21 degrees	设置温度21	climate	
+make it 24 degrees	设置温度24	climate	
+AC 20	设置温度20	climate	
+set the AC temperature to 25	设置温度25	climate	
+close any seat heating	主驾座椅加热关闭+副驾座椅加热关闭	seats	

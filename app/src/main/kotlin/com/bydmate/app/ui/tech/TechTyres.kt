@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -273,7 +272,6 @@ private fun TyreTile(pressureKpa: Int?, tempC: Int?, deviates: Boolean, pressure
             .height(IntrinsicSize.Min)
             .bydGlassSurface(
                 cornerRadius = 10.dp,
-                accentWash = if (deviates) colors.socYellowBg else null,
                 borderOverride = if (deviates) colors.socYellowBorder else null,
             )
     ) {
@@ -281,26 +279,24 @@ private fun TyreTile(pressureKpa: Int?, tempC: Int?, deviates: Boolean, pressure
             modifier = Modifier
                 .width(4.dp)
                 .fillMaxHeight()
-                .background(if (deviates) colors.socYellow else colors.accentGreen)
+                .background(if (deviates) colors.socYellow else colors.socGreen)
         )
         Column(modifier = Modifier.padding(start = 8.dp, end = 10.dp, top = 3.dp, bottom = 3.dp)) {
             Text(
                 formatTyrePressure(pressureKpa, pressureUnit),
                 color = colors.textPrimary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 // Tight lines as in the mock: the theme's 22sp would push front and rear tiles
                 // into each other at font scale 1,3.
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Monospace,
                 maxLines = 1,
             )
             Text(
                 tempC?.let { stringResource(R.string.tech_value_deg, it) } ?: DASH,
                 color = colors.textSecondary,
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
-                fontFamily = FontFamily.Monospace,
+                fontSize = 13.sp,
+                lineHeight = 15.sp,
                 maxLines = 1,
             )
         }

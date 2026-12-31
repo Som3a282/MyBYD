@@ -234,6 +234,10 @@ class SetupPresetApplier(
         internal const val KEY_AGENT_PERSONA = "agent_persona"
         internal const val KEY_AGENT_GENDER = "agent_gender"
         internal const val KEY_CLOSE_AFTER_COMMAND = "close_after_command"
+        internal const val KEY_SEAT_AWARE = "seat_aware"
+        internal const val KEY_WAKE_WORD = "wake_word"
+        internal const val KEY_UNDERSTAND_MORE = "understand_more"
+        internal const val KEY_READY_GREETING = "ready_greeting"
         internal const val KEY_TTS_RATE = "tts_rate"
         internal const val KEY_TTS_LIVELINESS = "tts_liveliness"
 
@@ -262,6 +266,10 @@ class SetupPresetApplier(
             SetupField.SYSTEM_ROUTE_NAVIGATOR to RouteNavigatorUris.KEY_ROUTE_NAVIGATOR,
             SetupField.ASSISTANT_AGENT_PERSONA to KEY_AGENT_PERSONA,
             SetupField.ASSISTANT_CLOSE_AFTER_COMMAND to KEY_CLOSE_AFTER_COMMAND,
+            SetupField.ASSISTANT_SEAT_AWARE to KEY_SEAT_AWARE,
+            SetupField.ASSISTANT_WAKE_WORD to KEY_WAKE_WORD,
+            SetupField.ASSISTANT_UNDERSTAND_MORE to KEY_UNDERSTAND_MORE,
+            SetupField.ASSISTANT_READY_GREETING to KEY_READY_GREETING,
             SetupField.ASSISTANT_TTS_ENABLED to SettingsRepository.KEY_TTS_ENABLED,
             SetupField.ASSISTANT_TTS_RATE to KEY_TTS_RATE,
             SetupField.ASSISTANT_TTS_LIVELINESS to KEY_TTS_LIVELINESS,

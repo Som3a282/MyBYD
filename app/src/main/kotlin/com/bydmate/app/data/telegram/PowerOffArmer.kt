@@ -4,6 +4,8 @@ import android.util.Log
 import com.bydmate.app.data.automation.PowerOffWiperRule
 import com.bydmate.app.data.repository.SettingsRepository
 import com.bydmate.app.data.vehicle.HelperClient
+import com.bydmate.app.helper.offreport.LockSound
+import com.bydmate.app.voice.LockPhrase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
@@ -30,7 +32,8 @@ import javax.inject.Singleton
  * daemon's pending reports (#413) within a tick of their delivery or of the hold's cap. Last, the
  * tick keeps the power-off wiper raise ([PowerOffWiperRule.wanted]) armed or disarmed in the daemon
  * the same way (re-armed every [REARM_MS], since the daemon spends an arm on each power-off; the
- * first tick always sends so an earlier process's arm is cleared).
+ * first tick always sends so an earlier process's arm is cleared), and the outside locked sound
+ * ([SettingsRepository.KEY_LOCK_CHIME]) likewise.
  *
  * Log tag `TgReport`; ids, lengths and states only, never the token, the chat or the text.
  */
@@ -41,6 +44,7 @@ class PowerOffArmer @Inject constructor(
     private val settings: SettingsRepository,
     private val state: PowerOffArmState,
     private val wiper: PowerOffWiperRule = PowerOffWiperRule(),
+    private val phrase: LockPhrase? = null,
 ) {
     companion object {
         private const val TAG = "TgReport"
@@ -69,6 +73,8 @@ class PowerOffArmer @Inject constructor(
     private var wiperArmed: Boolean? = null
     private var lastWiperArmAt = 0L
     private var wiperFailLogged = false
+    private var chimeArmed: String? = null
+    private var lastChimeArmAt = 0L
 
     /** The helper bootstrap ran (whatever its result): the loop may start. */
     fun bootstrapAttempted() {
@@ -81,10 +87,13 @@ class PowerOffArmer @Inject constructor(
         bootstrapped.await()
         coroutineScope {
             launch { settingsChanges().collect { pokes.trySend(Unit) } }
+            launch { settings.observeString(SettingsRepository.KEY_LOCK_CHIME).drop(1).collect { pokes.trySend(Unit) } }
+            launch { settings.observeString(SettingsRepository.KEY_LOCK_SOUND).drop(1).collect { pokes.trySend(Unit) } }
             while (true) {
                 guarded("refresh") { refresh() }
                 guarded("drain") { reporter.drainOutbox(TelegramReporter.REASON_TICK) }
                 guarded("wiper") { refreshWiper() }
+                guarded("chime") { refreshLockChime() }
                 withTimeoutOrNull(REFRESH_MS) { pokes.receive() }
             }
         }
@@ -167,6 +176,21 @@ class PowerOffArmer @Inject constructor(
                 Log.w(TAG, "offwiper ${if (want) "arm" else "disarm"} rc=not_confirmed, retrying every tick")
             }
         }
+    }
+
+    private suspend fun refreshLockChime() {
+        val on = settings.isLockChimeEnabled()
+        val sound = settings.lockSound()
+        val words = phrase?.takeIf { sound == LockSound.PHRASE }
+        val want = "$on $sound ${words?.key()}"
+        val now = clock()
+        if (want == chimeArmed && (!on || now - lastChimeArmAt < REARM_MS)) return
+        val spoken = if (on) words?.pcm() else null
+        val ok = helper.lockChimeArm(on, sound, spoken)
+        if (ok && chimeArmed != want) Log.i(TAG, "lockchime ${if (on) "arm" else "disarm"} sound=$sound phrase=${spoken?.size} rc=ok")
+        // The voice may still be loading: until it has spoken, every tick asks again.
+        chimeArmed = want.takeIf { ok && (spoken != null || !on || words == null) }
+        lastChimeArmAt = now
     }
 
     private fun settingsChanges(): Flow<List<String?>> = combine(

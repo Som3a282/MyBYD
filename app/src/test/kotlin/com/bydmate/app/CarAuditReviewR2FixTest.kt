@@ -407,25 +407,6 @@ class CarAuditReviewR2FixTest {
 
     // ── R2-14 (C38): DashboardScreen StatCard uses Surface + Alignment.Center
 
-    @Test
-    fun `R2-14 C38 DashboardScreen StatCard uses Surface and Alignment Center without fillMaxHeight`() {
-        val dashSrc = stripComments(readAppSource("ui/dashboard/DashboardScreen.kt"))
-        val statCardBody = sliceBetween(dashSrc, "internal fun StatCard(", "private fun PlaceholderText(")
-
-        assertTrue(
-            "StatCard must use Surface( so stretched KPI tiles center content cleanly: $statCardBody",
-            statCardBody.contains("Surface("),
-        )
-        assertTrue(
-            "StatCard must use Alignment.Center to vertically center stretched tiles: $statCardBody",
-            statCardBody.contains("Alignment.Center"),
-        )
-        assertFalse(
-            "StatCard must not call fillMaxHeight() internally",
-            statCardBody.contains("fillMaxHeight()"),
-        )
-    }
-
     // ── R2-03 Behavioral Sub-Checks ─────────────────────────────────────────
 
     private suspend fun runColdStartBeforeWarmupCheck(): String? {

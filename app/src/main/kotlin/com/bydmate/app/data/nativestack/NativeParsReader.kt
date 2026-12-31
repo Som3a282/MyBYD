@@ -452,6 +452,7 @@ class NativeParsReader : ParsReader {
                 ?: field<Int>("windowRRGen3")?.takeIf { windowRrPrimaryRaw == FEATURE_LINK_ERROR },
             sunroof             = field<Int>("sunroof"),  // percent; 7 = vent detent
             trunk               = field<Int>("trunk"),
+            mirrorFold          = field<Int>("mirrorFold"),
             frontTrunk          = field<Int>("frontTrunk"),
             hood                = field<Int>("hood"),
             seatbeltFL          = field<Int>("seatbeltFL"),

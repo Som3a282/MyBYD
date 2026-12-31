@@ -114,6 +114,7 @@ rule shade: ستارة|ستاير|ستار|ستارة سقف|ستارة فتحة
 (<open>|<close>|<set>) <shade> <half> => 遮阳帘打开50
 <open> <half_of> <shade> => 遮阳帘打开50
 (وقف|اوقف) <shade> => 遮阳帘停止
+(وقف|اوقف) <roof> => 天窗停止
 
 <open> <all_wins> و <roof> => 车窗全开 + 天窗打开100
 <open> <roof> و <all_wins> => 天窗打开100 + 车窗全开
@@ -157,6 +158,8 @@ rule mirrors: مرايا|مرايات|مراية|مرايا جانبية
 <on> <heat_noun> <mirrors> => 后视镜加热
 (سخن|دفي) <mirrors> => 后视镜加热
 <off> <heat_noun> <mirrors> => 关闭后视镜加热
+(<close>|اطوي|ضم|لم) <mirrors> [<car>] => 后视镜折叠
+(<open>|افرد) <mirrors> [<car>] => 后视镜展开
 
 # ---- Climate -------------------------------------------------------------------------------
 
@@ -177,6 +180,11 @@ rule fog: ضباب|شبورة
 (شيل|امسح|ازل) <fog> [[عن|من] <glass>] => 吹前挡
 <off> ازالة <fog> [[عن|من] <glass>] => 关闭吹前挡
 <off> مزيل <fog> => 关闭吹前挡
+rule pane: شباك|شبابيك|شباك قدام|<glass>|قزاز|قزاز قدام|قزاز امامي|بربريز
+rule foggy: مشبر|مشبرة|مشبرين|مضبب|مضببة|مغبش|مغبشة|شبر|شبرت|شبورة|ضباب|بخار
+solo <pane> [كله|كلها] <foggy> [اوي|جدا|خالص|كله] => 吹前挡
+solo [في] (شبورة|ضباب|بخار) علي <pane> => 吹前挡
+(شيل|امسح|ازل) بخار [[عن|من] <pane>] => 吹前挡
 
 # Blow direction (ac_wind_mode 1..5).
 rule face: وجه|وش|وشي|وجهي
@@ -196,7 +204,8 @@ rule up: ارفع|زود|علي
 rule down: اخفض|خفض|وطي|قلل|نزل
 <set> <tobj> [<prep>] {temp} [<deg>] => 设置温度{temp}
 <set> [<prep>] {temp} <deg> => 设置温度{temp}
-<on> <ac> علي {temp} [<deg>] => 设置温度{temp}
+<on> <ac> [علي] {temp} [<deg>] => 设置温度{temp}
+solo <ac> [علي] {temp} [<deg>] => 设置温度{temp}
 (<up>|<down>) <tobj> (الي|ل|لحد) {temp} [<deg>] => 设置温度{temp}
 solo (حرارة|درجة حرارة) [<prep>] {temp} [<deg>] => 设置温度{temp}
 solo {temp} <deg> => 设置温度{temp}

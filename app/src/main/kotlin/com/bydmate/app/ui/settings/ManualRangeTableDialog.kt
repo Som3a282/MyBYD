@@ -117,23 +117,23 @@ fun ManualRangeTableDialog(
                         Text(
                             stringResource(R.string.range_table_dialog_note1),
                             color = colors.textMuted,
-                            fontSize = 12.sp,
+                            fontSize = 13.sp,
                         )
 
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 stringResource(R.string.range_table_dialog_col_temp),
-                                color = colors.textMuted, fontSize = 11.sp,
+                                color = colors.textMuted, fontSize = 13.sp,
                                 modifier = Modifier.widthIn(min = 48.dp),
                             )
                             Text(
                                 stringResource(R.string.range_table_dialog_col_consumption),
-                                color = colors.textMuted, fontSize = 11.sp,
+                                color = colors.textMuted, fontSize = 13.sp,
                                 modifier = Modifier.weight(1f),
                             )
                             Text(
                                 stringResource(R.string.range_table_dialog_col_range),
-                                color = colors.textMuted, fontSize = 11.sp,
+                                color = colors.textMuted, fontSize = 13.sp,
                                 modifier = Modifier.weight(0.8f),
                             )
                         }
@@ -149,7 +149,7 @@ fun ManualRangeTableDialog(
                         OutlinedButton(
                             onClick = onReset,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accentGreen),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent),
                         ) { Text(stringResource(R.string.range_table_dialog_reset)) }
                     }
 
@@ -157,7 +157,7 @@ fun ManualRangeTableDialog(
                         OutlinedButton(
                             onClick = onDismiss,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accentGreen),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent),
                         ) { Text(stringResource(R.string.range_table_dialog_cancel)) }
 
                         Button(
@@ -165,8 +165,8 @@ fun ManualRangeTableDialog(
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                             enabled = canSave,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = colors.accentGreen,
-                                contentColor = colors.onAccent,
+                                containerColor = colors.actionFill,
+                                contentColor = colors.onAction,
                             ),
                         ) { Text(stringResource(R.string.range_table_dialog_save)) }
                     }
@@ -190,7 +190,7 @@ private fun RangeTableRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("${row.temperature}°", color = colors.textPrimary, fontSize = 13.sp, modifier = Modifier.widthIn(min = 48.dp))
+        Text("${row.temperature}°", color = colors.textPrimary, fontSize = 14.sp, modifier = Modifier.widthIn(min = 48.dp))
         OutlinedTextField(
             value = row.consumption,
             onValueChange = { if (it.isEmpty() || it.parseNumericSetting() != null) onConsumptionChange(it) },
@@ -200,9 +200,9 @@ private fun RangeTableRow(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.textPrimary,
                 unfocusedTextColor = colors.textPrimary,
-                focusedBorderColor = colors.accentGreen,
+                focusedBorderColor = colors.accent,
                 unfocusedBorderColor = colors.cardBorder,
-                cursorColor = colors.accentGreen,
+                cursorColor = colors.accent,
             ),
         )
         OutlinedTextField(
@@ -214,9 +214,9 @@ private fun RangeTableRow(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.textPrimary,
                 unfocusedTextColor = colors.textPrimary,
-                focusedBorderColor = colors.accentGreen,
+                focusedBorderColor = colors.accent,
                 unfocusedBorderColor = colors.cardBorder,
-                cursorColor = colors.accentGreen,
+                cursorColor = colors.accent,
             ),
         )
     }

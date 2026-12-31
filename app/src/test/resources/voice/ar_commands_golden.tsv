@@ -74,7 +74,7 @@ utterance	expected	category	danger
 اطفي تدفئة الدركسيون	关闭方向盘加热	steering heat	
 شغل تدفئة المرايا	后视镜加热	mirrors	
 أوقف تدفئة المرايا	关闭后视镜加热	mirrors	
-اقفل المرايا	UNRECOGNIZED	mirrors	
+اقفل المرايا	后视镜折叠	mirrors	
 شغل التكييف	自动空调	climate	
 شغّل المكيف	自动空调	climate	
 افتح التكييف	自动空调	climate	
@@ -141,9 +141,39 @@ utterance	expected	category	danger
 كام الحرارة جوه	ASK:cabin_temp	misc	
 التكييف على كام	ASK:ac_temp	misc	
 من فضلك افتح الشباك	主驾打开100	misc	
-لو سمحت ممكن تقفل الشباك	UNRECOGNIZED	misc	
+لو سمحت ممكن تقفل الشباك	主驾打开0	misc	
 شغل التكييف وبعدين اقفل الشبابيك	自动空调+车窗关闭	misc	
 شغل التكييف واقفل الشباك	自动空调+主驾打开0	misc	
 شغل التكييف والنور	UNRECOGNIZED	misc	
 اقفل الشباك والوضع الرياضي	UNRECOGNIZED	misc	
 السلام عليكم	UNRECOGNIZED	misc	
+افتحي الشباك	主驾打开100	windows	danger
+افتحى الشباك	主驾打开100	windows	danger
+ممكن تفتحي الشباك	主驾打开100	windows	danger
+افتحيلي الشباك	主驾打开100	windows	danger
+اقفلي الشباك	主驾打开0	windows	danger
+نزلي الشباك	主驾打开100	windows	danger
+ارفعي الشباك	主驾打开0	windows	danger
+افتحي فتحة السقف	天窗打开100	sunroof	danger
+شغلي التكييف	自动空调	misc	
+اطفي التكييف	关闭空调	misc	
+اقفلي كل الشبابيك	车窗关闭	misc	
+لا تفتحي الشباك	UNRECOGNIZED	misc	
+ما تفتحش الشباك	UNRECOGNIZED	misc	
+مش عايز تفتح الشباك	UNRECOGNIZED	misc	
+اطوي المرايا	后视镜折叠	mirrors	
+ضم المرايات	后视镜折叠	mirrors	
+لم المرايا	后视镜折叠	mirrors	
+ممكن تطوي المرايا	后视镜折叠	mirrors	
+افتح المرايا	后视镜展开	mirrors	
+افرد المرايا	后视镜展开	mirrors	
+افتحي مرايا العربية	后视镜展开	mirrors	
+الشباك مشبر	吹前挡	climate	
+الإزاز مشبر	吹前挡	climate	
+القزاز مشبر أوي	吹前挡	climate	
+في شبورة على الإزاز	吹前挡	climate	
+شيل البخار من الإزاز	吹前挡	climate	
+البربريز مضبب	吹前挡	climate	
+التكييف على 24	设置温度24	climate	
+شغل التكييف 22	设置温度22	climate	
+حط التكييف على أربعة وعشرين	设置温度24	climate	

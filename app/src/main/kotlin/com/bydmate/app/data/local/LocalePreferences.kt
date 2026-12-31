@@ -58,6 +58,21 @@ class LocalePreferences(context: Context) {
         }
     }
 
+    fun getCarPictureModel(): String? = prefs.getString(KEY_CAR_PICTURE_MODEL, null)
+
+    fun setCarPictureModel(carId: String?) = prefs.edit().putString(KEY_CAR_PICTURE_MODEL, carId).apply()
+
+    /** True the first time only. */
+    fun takeStandInCheck(): Boolean {
+        val first = !prefs.getBoolean(KEY_STAND_IN_CHECKED, false)
+        if (first) prefs.edit().putBoolean(KEY_STAND_IN_CHECKED, true).apply()
+        return first
+    }
+
+    fun getCarPictureColour(): String? = prefs.getString(KEY_CAR_PICTURE_COLOUR, null)
+
+    fun setCarPictureColour(key: String) = prefs.edit().putString(KEY_CAR_PICTURE_COLOUR, key).apply()
+
     fun getLastDetectedAutoType(): Int? = readLastDetectedAutoType(prefs)
 
     fun setLastDetectedAutoType(autoType: Int?) {
@@ -82,6 +97,9 @@ class LocalePreferences(context: Context) {
         const val KEY_SETUP_MIRROR = "setup_completed_mirror"
         const val KEY_FONT_SCALE = "font_scale"
         const val KEY_THEME_MODE = "theme_mode"
+        private const val KEY_CAR_PICTURE_MODEL = "car_picture_model"
+        private const val KEY_STAND_IN_CHECKED = "dashboard_stand_in_checked"
+        private const val KEY_CAR_PICTURE_COLOUR = "car_picture_colour"
         const val KEY_DASHBOARD_BG_MODE = "dashboard_bg_mode"
         const val KEY_DASHBOARD_BG_PRESET = "dashboard_bg_preset"
         const val KEY_LAST_DETECTED_AUTOTYPE = "last_detected_autotype"

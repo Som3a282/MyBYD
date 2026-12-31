@@ -211,7 +211,7 @@ object ConfirmOverlayManager {
                             Modifier
                                 .fillMaxWidth(left.toFloat() / seconds)
                                 .fillMaxHeight()
-                                .background(colors.accentGreen)
+                                .background(colors.accent)
                         )
                     }
                     Spacer(Modifier.height(10.dp))
@@ -243,8 +243,8 @@ object ConfirmOverlayManager {
                             modifier = Modifier.weight(1f).heightIn(min = 64.dp),
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = colors.accentGreen,
-                                contentColor = colors.onAccent,
+                                containerColor = colors.actionFill,
+                                contentColor = colors.onAction,
                             ),
                         ) {
                             Text(runLabel, fontSize = 20.sp, fontWeight = FontWeight.Bold)

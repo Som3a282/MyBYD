@@ -90,18 +90,17 @@ class TtsVoiceCatalogTest {
     }
 
     @Test fun `byGender filters by language while preserving Russian catalog order`() {
-        assertEquals(listOf("mark"), TtsVoiceCatalog.byGender(TtsGender.MALE, VoiceLanguage.EN).map { it.id })
-        assertEquals(listOf("sofia"), TtsVoiceCatalog.byGender(TtsGender.FEMALE, VoiceLanguage.EN).map { it.id })
+        assertEquals(listOf("mark", "adam", "omar", "daniel", "karim"),
+            TtsVoiceCatalog.byGender(TtsGender.MALE, VoiceLanguage.EN).map { it.id })
+        assertEquals(listOf("sofia", "nora", "layla", "emma", "maya"),
+            TtsVoiceCatalog.byGender(TtsGender.FEMALE, VoiceLanguage.AR).map { it.id })
+        assertEquals(listOf("mark"), TtsVoiceCatalog.byGender(TtsGender.MALE, VoiceLanguage.ES).map { it.id })
         assertTrue(TtsVoiceCatalog.byGender(TtsGender.MALE, VoiceLanguage.KK).isEmpty())
         assertTrue(TtsVoiceCatalog.byGender(TtsGender.FEMALE, VoiceLanguage.UZ).isEmpty())
-        assertEquals(
-            TtsVoiceCatalog.byGender(TtsGender.MALE),
-            TtsVoiceCatalog.byGender(TtsGender.MALE, VoiceLanguage.RU),
-        )
-        assertEquals(
-            TtsVoiceCatalog.byGender(TtsGender.FEMALE),
-            TtsVoiceCatalog.byGender(TtsGender.FEMALE, VoiceLanguage.RU),
-        )
+        assertEquals(listOf("dmitri", "ruslan", "mark"),
+            TtsVoiceCatalog.byGender(TtsGender.MALE, VoiceLanguage.RU).map { it.id })
+        assertEquals(listOf("alena", "irina", "sofia"),
+            TtsVoiceCatalog.byGender(TtsGender.FEMALE, VoiceLanguage.RU).map { it.id })
     }
 
     @Test fun `counterpart picks opposite-gender voice speaking the language or falls back when none speaks it`() {

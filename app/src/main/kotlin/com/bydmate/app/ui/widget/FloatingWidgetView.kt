@@ -133,7 +133,7 @@ fun FloatingWidgetView(
     val cardAlpha = alpha.coerceIn(0.3f, 1.0f).coerceAtLeast(alphaFloor)
     val style = remember(theme, colors, cardAlpha) { widgetStyle(theme, colors, cardAlpha) }
     val borderColor = when (status) {
-        Status.OK -> colors.accentGreen
+        Status.OK -> colors.socGreen
         Status.WARN -> colors.socYellow
         Status.CRIT -> colors.socRed
         Status.NO_DATA -> colors.textMuted.copy(alpha = 0.4f)
@@ -604,7 +604,7 @@ private fun RowEnergy(
 ) {
     val colors = BydTheme.colors
     val trendColor = when (data.trend) {
-        Trend.DOWN -> colors.accentGreen
+        Trend.DOWN -> colors.socGreen
         Trend.UP -> colors.socYellow
         Trend.FLAT -> style.text
         Trend.NONE -> colors.textMuted

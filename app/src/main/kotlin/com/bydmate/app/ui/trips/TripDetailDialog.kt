@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bydmate.app.ui.components.leftToRight
 import com.bydmate.app.R
 import com.bydmate.app.data.local.entity.TripEntity
 import com.bydmate.app.data.local.entity.TripPointEntity
@@ -133,7 +134,7 @@ fun TripDetailDialog(
                                             .background(colors.navyDark, RoundedCornerShape(8.dp)),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(stringResource(R.string.trip_detail_gps_unavailable), color = colors.textMuted, fontSize = 13.sp)
+                                        Text(stringResource(R.string.trip_detail_gps_unavailable), color = colors.textMuted, fontSize = 14.sp)
                                     }
                                 }
                             }
@@ -201,7 +202,7 @@ fun TripDetailDialog(
                                     }
                                     if (trip.socStart != null && trip.socEnd != null) {
                                         add(StatRow(stringResource(R.string.trip_detail_soc_label),
-                                            "${trip.socStart}% → ${trip.socEnd}%",
+                                            leftToRight("${trip.socStart}% → ${trip.socEnd}%"),
                                             note = "(${TripDetailStats.socChangeLabel(trip.socStart, trip.socEnd)})"))
                                     }
                                     if (showFuel) {
@@ -219,7 +220,7 @@ fun TripDetailDialog(
                                 add(buildList {
                                     trip.cost?.let {
                                         add(StatRow(stringResource(R.string.trip_detail_cost_label),
-                                            "%.2f %s".format(it, currencySymbol), colors.accentGreen))
+                                            "%.2f %s".format(it, currencySymbol), colors.accent))
                                     }
                                     TripDetailStats.costPer100Km(trip.cost, trip.distanceKm)?.let {
                                         add(StatRow(stringResource(R.string.trip_detail_cost_per_100_label),
@@ -282,7 +283,7 @@ private fun TripDetailHeader(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = colors.accentGreen, fontWeight = FontWeight.Bold)) { append(title) }
+                    withStyle(SpanStyle(color = colors.accent, fontWeight = FontWeight.Bold)) { append(title) }
                     withStyle(SpanStyle(color = colors.textPrimary, fontWeight = FontWeight.Medium)) { append(" · $dateLabel") }
                 },
                 fontSize = 18.sp,
@@ -292,7 +293,7 @@ private fun TripDetailHeader(
             Text(
                 "${formatTime(trip.startTs)}${trip.endTs?.let { " – ${formatTime(it)}" } ?: ""}",
                 color = colors.textSecondary,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 style = TextStyle(fontFeatureSettings = "tnum")
             )
         }
@@ -353,7 +354,7 @@ private fun DetailRow(row: StatRow) {
         Text(
             row.label,
             color = if (row.main) colors.textPrimary else colors.textSecondary,
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             style = TextStyle(lineHeight = 1.22.em),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -372,7 +373,7 @@ private fun DetailRow(row: StatRow) {
             buildAnnotatedString {
                 append(row.value)
                 row.note?.let {
-                    withStyle(SpanStyle(fontSize = 13.sp, color = colors.textMuted, fontWeight = FontWeight.Normal)) { append(" $it") }
+                    withStyle(SpanStyle(fontSize = 14.sp, color = colors.textMuted, fontWeight = FontWeight.Normal)) { append(" $it") }
                 }
             }
         }

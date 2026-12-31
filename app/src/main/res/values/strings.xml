@@ -413,7 +413,7 @@
 
     <!-- Charges screen -->
     <string name="charges_filter_all">Все</string>
-    <string name="charges_add_button">+ зарядка</string>
+    <string name="charges_add_button">Добавить зарядку</string>
     <string name="charges_empty">Нет зарядок за выбранный период</string>
     <string name="charges_col_time">время</string>
     <string name="charges_col_kwh">кВт·ч</string>
@@ -425,14 +425,14 @@
     <string name="trips_delete_dialog_title">Удалить поездку?</string>
     <string name="trips_delete_dialog_text">%1$s км - поездка и её маршрут будут удалены, восстановить будет нельзя.</string>
     <string name="charges_sentinel_empty_text">На вашей модели машины статистика зарядок недоступна - диагностические данные не читаются. SoH тоже не показывается.</string>
-    <string name="charges_stats_period_label">За выбранный период</string>
+    <string name="charges_stats_period_label">Заряжено</string>
     <string name="charges_stats_sessions">Сессий</string>
     <string name="charges_stats_cost">Стоимость</string>
-    <string name="charges_stats_lifetime_label">Lifetime (системные данные)</string>
-    <string name="charges_stats_pumped_total">Прокачано всего</string>
-    <string name="charges_stats_equiv_cycles">Эквив. циклов</string>
-    <string name="charges_stats_bms_mileage">Пробег BMS</string>
-    <string name="charges_stats_per100km">/100км lifetime</string>
+    <string name="charges_stats_lifetime_label">За всё время</string>
+    <string name="charges_stats_pumped_total">Всего заряжено</string>
+    <string name="charges_stats_equiv_cycles">Полных циклов</string>
+    <string name="charges_stats_bms_mileage">Пробег</string>
+    <string name="charges_stats_per100km">Средний расход на 100 км</string>
     <string name="charges_lifetime_waiting">Жду первого ответа от машины…</string>
     <string name="charges_stats_dynamics_label">Динамика</string>
     <string name="charges_chart_cell_delta_title">Δ ячеек (В)</string>
@@ -1409,6 +1409,18 @@
     <string name="settings_section_voice_agent">Помощник</string>
     <string name="settings_voice_close_after_command_label">Закрывать агента после выполненной команды</string>
     <string name="settings_voice_close_after_command_description">После выполненной команды или ответа агент закроется сам. Если агент задал вопрос, он дождётся ответа.</string>
+    <string name="settings_voice_seat_aware_label">Определять, кто говорит</string>
+    <string name="settings_voice_seat_aware_description">Слушать микрофоны всех мест: значок агента появляется со стороны говорящего, «open my window» открывает его окно. Проверено только на Sealion 06 EV.</string>
+    <string name="settings_voice_wake_label">Включать по фразе «Hey BYD»</string>
+    <string name="settings_voice_wake_description">Ассистент включается без кнопки. Пока машина включена, микрофон работает; звук проверяется только на этом экране, не сохраняется и не отправляется. Отключите штатного ассистента.</string>
+    <string name="settings_voice_understand_label">Понимать свободные фразы</string>
+    <string name="settings_voice_understand_description">«Тут жарко» или «хочу видеть небо»: небольшая ИИ-модель на этом экране понимает смысл без интернета. Если не уверена, сначала спросит. Только английский и арабский.</string>
+    <string name="settings_voice_both_label">Английский и арабский вместе</string>
+    <string name="settings_voice_both_description">Понимает оба языка и отвечает на том, на котором говорили. Модель второго языка скачивается один раз (%1$d МБ).</string>
+    <string name="settings_voice_ready_greeting_label">Приветствие при запуске</string>
+    <string name="settings_voice_ready_greeting_description">Говорит, что машина готова к поездке. Нужны включённый агент и озвучка ответов.</string>
+    <string name="settings_voice_ready_greeting_text_label">Ваша фраза</string>
+    <string name="settings_voice_ready_greeting_text_hint">Если пусто: «%1$s»</string>
     <string name="settings_voice_model_downloading">Загрузка… %1$d%%</string>
     <string name="settings_voice_model_unpacking">Распаковка… %1$d%%</string>
     <string name="voice_listening">Слушаю</string>
@@ -1447,6 +1459,14 @@
     <string name="settings_tts_voice_alena">Алёна</string>
     <string name="settings_tts_voice_mark">Марк</string>
     <string name="settings_tts_voice_sofia">Софья</string>
+    <string name="settings_tts_voice_adam" translatable="false">Adam</string>
+    <string name="settings_tts_voice_omar" translatable="false">Omar</string>
+    <string name="settings_tts_voice_daniel" translatable="false">Daniel</string>
+    <string name="settings_tts_voice_karim" translatable="false">Karim</string>
+    <string name="settings_tts_voice_nora" translatable="false">Nora</string>
+    <string name="settings_tts_voice_layla" translatable="false">Layla</string>
+    <string name="settings_tts_voice_emma" translatable="false">Emma</string>
+    <string name="settings_tts_voice_maya" translatable="false">Maya</string>
 
     <!-- TTS: online voices (Wave N) -->
     <string name="tts_online_failed_policy">Онлайн-голос недоступен: запрос отклонён настройками приватности в аккаунте OpenRouter (openrouter.ai/settings/privacy).</string>
@@ -1474,7 +1494,7 @@
     <string name="settings_agent_name_hint">Например: Лео. Лучше 2-3 слога, отчётливое слово</string>
     <string name="settings_agent_persona_label">Характер</string>
     <string name="settings_persona_snarky">Едкий напарник</string>
-    <string name="settings_persona_navigator">Штурман</string>
+    <string name="settings_persona_navigator">Спокойный</string>
     <string name="settings_persona_engineer">Бортинженер</string>
     <string name="settings_persona_bad_santa">Плохой Санта 18+</string>
     <string name="settings_persona_kind_reindeer">Добрый Олень</string>
@@ -1980,6 +2000,9 @@
     <string name="dispatch_voice_busy">другое голосовое действие ещё выполняется</string>
     <string name="dispatch_voice_speak_timeout">озвучка прервана по таймауту</string>
     <string name="dispatch_voice_speak_failed">озвучка не запустилась</string>
+    <string name="dispatch_voice_not_downloaded">голос ещё не скачан: Настройки &gt; Ассистент</string>
+    <string name="dispatch_voice_lacks_language">выбранный голос не говорит на языке ассистента, выберите другой</string>
+    <string name="dispatch_voice_paused">голос в прошлый раз не загрузился и проверяется, повторите через минуту</string>
     <string name="dispatch_agent_query_cooldown">запрос агенту не чаще раза в %1$d секунд</string>
     <string name="dispatch_agent_timeout">агент не ответил вовремя</string>
     <string name="dispatch_agent_off">агент выключен в настройках</string>
@@ -2989,7 +3012,6 @@
     <string name="yir_empty_state">За 2026 год пока нет поездок для итоговой карточки.</string>
     <string name="yir_settings_title">Итоги 2026</string>
     <string name="yir_settings_subtitle">Коллекционная карточка водителя за год</string>
-    <string name="yir_badge_cd">Открыть итоги 2026 года</string>
     <string name="yir_unlock_badge">Секретный подарок · 2026</string>
     <string name="yir_unlock_title">Открыты 2 новогодние роли помощника!</string>
     <string name="yir_unlock_subtitle">Спасибо, что провели 2026 год с MyBYD! Хороших праздников и отличных дорог. Попробуйте новые роли прямо сейчас:</string>
@@ -3004,8 +3026,8 @@
     <string name="yir_unlock_reindeer_quote">«Ура, готово! Помчали дальше, бубенчики звенят, всё работает!»</string>
     <string name="yir_unlock_reindeer_cta">Включить Доброго Оленя</string>
     <string name="yir_unlock_selected_btn">✓ Включена</string>
-    <string name="yir_unlock_footer_hint">Обе роли разблокированы в Настройках → Помощник</string>
-    <string name="yir_unlock_footer_picked">✓ Роль «%1$s» включена! Можно сменить в Настройках → Помощник</string>
+    <string name="yir_unlock_footer_hint">Обе роли разблокированы на экране «Помощник»</string>
+    <string name="yir_unlock_footer_picked">✓ Роль «%1$s» включена! Можно сменить на экране «Помощник»</string>
     <string name="yir_unlock_later">Позже</string>
     <string name="yir_unlock_done">Готово</string>
     <string name="local_insight_12v_trend_warn">12V слабеет: ниже 12,5 В в %1$d из %2$d последних дней, последний минимум %3$.1f В</string>
@@ -3125,4 +3147,102 @@
     <string name="egypt_fill_public_prices">Цены станций в Египте: AC %1$s, DC %2$s</string>
     <string name="charge_type_ac_home">AC дома</string>
     <string name="charge_type_ac_public">AC вне дома</string>
+    <string name="car_control_doors">Двери</string>
+    <string name="car_control_windows">Окна</string>
+    <string name="car_control_sunshade">Шторка</string>
+    <string name="car_state_locked">Заперто</string>
+    <string name="car_state_unlocked">Не заперто</string>
+    <string name="car_state_open">Открыто</string>
+    <string name="car_state_closed">Закрыто</string>
+    <string name="car_state_moving">Движется</string>
+    <string name="car_state_on">Включено</string>
+    <string name="car_state_off">Выключено</string>
+    <string name="car_state_choose">Выбрать</string>
+    <string name="car_doors_open">Открыто дверей: %1$d</string>
+    <string name="car_windows_open">Открыто окон: %1$d</string>
+    <string name="car_trunk_open">Багажник открыт</string>
+    <string name="car_action_lock">Запереть</string>
+    <string name="car_action_unlock">Отпереть</string>
+    <string name="car_action_open">Открыть</string>
+    <string name="car_action_close">Закрыть</string>
+    <string name="car_action_half">Наполовину</string>
+    <string name="car_action_vent">Приоткрыть</string>
+    <string name="car_action_stop">Стоп</string>
+    <string name="car_action_turn_on">Включить</string>
+    <string name="car_action_turn_off">Выключить</string>
+    <string name="car_confirm_unlock">Отпереть все двери?</string>
+    <string name="car_confirm_trunk">Открыть багажник?</string>
+    <string name="car_command_running">Отправляю…</string>
+    <string name="car_command_sent">Машина приняла команду</string>
+    <string name="car_picture_downloading">Загружаю фото вашей машины…</string>
+    <string name="car_picture_failed">Фото машины не загрузилось</string>
+    <string name="car_picture_retry">Повторить</string>
+    <string name="car_colour_label">Цвет на экране</string>
+    <string name="car_colour_sand">Песочный</string>
+    <string name="car_colour_white">Белый</string>
+    <string name="car_colour_grey">Серый</string>
+    <string name="dashboard_this_drive">Эта поездка</string>
+    <string name="dashboard_unit_per100">кВтч/100 км</string>
+    <string name="dashboard_cabin_outside">Салон / улица</string>
+    <string name="dashboard_battery_title">Батарея</string>
+    <string name="dashboard_battery_health">состояние</string>
+    <string name="stats_vs_day">чем вчера к этому времени</string>
+    <string name="stats_vs_week">чем за те же дни прошлой недели</string>
+    <string name="stats_vs_month">чем за те же дни прошлого месяца</string>
+    <string name="stats_vs_year">чем за те же дни прошлого года</string>
+    <string name="stats_more">На %1$d%% больше, %2$s</string>
+    <string name="stats_less">На %1$d%% меньше, %2$s</string>
+    <string name="stats_same">Не больше и не меньше, %1$s</string>
+    <string name="stats_cost_per_km">Цена километра</string>
+    <string name="stats_price_per_kwh">Средняя цена кВтч</string>
+    <string name="stats_drive_time">В пути</string>
+    <string name="stats_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="stats_home">Дома</string>
+    <string name="stats_public_ac">Станции AC</string>
+    <string name="stats_fast_dc">Быстрая DC</string>
+    <string name="stats_average_line">Среднее %1$s</string>
+    <string name="assistant_talk">Говорить</string>
+    <string name="assistant_stop">Стоп</string>
+    <string name="assistant_mood_off">Помощник выключен</string>
+    <string name="assistant_mood_ready">Нажмите «Говорить»</string>
+    <string name="assistant_mood_ready_wake">Скажите «Hey BYD» или нажмите «Говорить»</string>
+    <string name="assistant_mood_listening">Слушаю</string>
+    <string name="assistant_mood_speaking">Отвечаю</string>
+    <string name="assistant_examples">«Открой моё окно»\n«Закрой шторку»\n«Сколько осталось заряда?»</string>
+    <string name="gate_mirrors_moving">Зеркала складываются, только когда машина стоит</string>
+    <string name="gate_mirrors_speed_unknown">Скорость неизвестна, зеркала не складываются</string>
+    <string name="auto_act_mirrors_fold">Сложить зеркала</string>
+    <string name="auto_act_mirrors_unfold">Разложить зеркала</string>
+    <string name="car_control_mirrors">Зеркала</string>
+    <string name="car_state_folded">Сложены</string>
+    <string name="car_action_fold">Сложить</string>
+    <string name="car_temp_lower">Холоднее</string>
+    <string name="car_temp_raise">Теплее</string>
+    <string name="car_temp_note">Новая температура включает климат</string>
+    <string name="settings_lock_chime_title">Звук снаружи при запирании</string>
+    <string name="settings_lock_chime_description">Короткий сигнал из внешнего динамика, когда машина выключена и заперта</string>
+    <string name="settings_lock_chime_test_title">Проверить внешний динамик</string>
+    <string name="settings_lock_chime_test_description">Проиграет тот же сигнал сейчас</string>
+    <string name="settings_lock_chime_test_button">Проиграть</string>
+    <string name="settings_lock_chime_test_played">Сигнал отправлен. Он должен звучать снаружи</string>
+    <string name="settings_lock_chime_test_failed">Не получилось: машина не ответила</string>
+    <string name="car_control_trunk">Багажник</string>
+    <string name="settings_lock_sound_title">Звук после закрытия</string>
+    <string name="settings_lock_sound_description">Что слышно снаружи, когда машина закрылась. Кнопка ниже проиграет выбранный</string>
+    <string name="settings_lock_sound_two_tone">Два тона</string>
+    <string name="settings_lock_sound_bell">Колокольчик</string>
+    <string name="settings_lock_sound_rising">Вверх</string>
+    <string name="settings_lock_sound_falling">Вниз</string>
+    <string name="settings_lock_sound_double_beep">Два коротких сигнала</string>
+    <string name="settings_agent_persona_explained">Меняет слова, которыми помощник отвечает после команды</string>
+    <string name="settings_lock_sound_car_brand">Звук BYD</string>
+    <string name="settings_lock_sound_phrase">Своя фраза</string>
+    <string name="settings_lock_phrase_label">Что сказать снаружи</string>
+    <string name="settings_lock_phrase_hint">Пусто: «%1$s». Говорит голос помощника на его языке</string>
+    <string name="charge_place_question">Зарядка AC, %1$.1f кВт·ч, %2$s. Дома или на станции?</string>
+    <string name="charge_place_home">Дома</string>
+    <string name="charge_place_public">Станция</string>
+    <string name="settings_live_car_title">Машина в 3D</string>
+    <string name="settings_live_car_description">Берёт модель из приложения BYD «Моя машина», которое уже есть в автомобиле. Проведите пальцем, чтобы повернуть.</string>
+    <string name="settings_live_car_failed">3D-модель здесь не запустилась, показаны картинки. Выключите и включите, чтобы попробовать снова.</string>
 </resources>

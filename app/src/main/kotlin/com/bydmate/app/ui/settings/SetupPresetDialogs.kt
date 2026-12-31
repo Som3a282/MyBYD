@@ -26,10 +26,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bydmate.app.ui.components.forwardArrow
 import com.bydmate.app.R
 import com.bydmate.app.data.setup.SetupChange
 import com.bydmate.app.data.setup.SetupPresetCodec
@@ -66,17 +66,17 @@ internal fun SavePresetNameDialog(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = colors.textPrimary,
                         unfocusedTextColor = colors.textPrimary,
-                        focusedBorderColor = colors.accentGreen,
+                        focusedBorderColor = colors.accent,
                         unfocusedBorderColor = colors.cardBorder,
-                        focusedLabelColor = colors.accentGreen,
+                        focusedLabelColor = colors.accent,
                         unfocusedLabelColor = colors.textSecondary,
-                        cursorColor = colors.accentGreen,
+                        cursorColor = colors.accent,
                     ),
                 )
                 Text(
                     stringResource(R.string.settings_preset_save_note),
                     color = colors.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 18.sp,
                 )
             }
@@ -86,7 +86,7 @@ internal fun SavePresetNameDialog(
                 onClick = { onSave(name.trim().ifBlank { "MyBYD" }) },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(stringResource(R.string.settings_config_save_button), color = colors.accentGreen)
+                Text(stringResource(R.string.settings_config_save_button), color = colors.accent)
             }
         },
         dismissButton = {
@@ -117,20 +117,19 @@ internal fun SavedPresetDialog(
                 Text(
                     stringResource(R.string.settings_preset_saved_file, file.name),
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
-                    fontFamily = FontFamily.Monospace,
+                    fontSize = 15.sp,
                 )
                 Text(
                     stringResource(R.string.settings_preset_save_note),
                     color = colors.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 18.sp,
                 )
             }
         },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.settings_backup_close), color = colors.accentGreen)
+                Text(stringResource(R.string.settings_backup_close), color = colors.accent)
             }
         },
         dismissButton = {
@@ -162,7 +161,7 @@ internal fun PresetPickerDialog(
                     Text(
                         stringResource(R.string.settings_preset_pick_empty),
                         color = colors.textSecondary,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                     )
                 }
                 files.forEach { file ->
@@ -177,13 +176,12 @@ internal fun PresetPickerDialog(
                         Text(
                             file.name,
                             color = colors.textPrimary,
-                            fontSize = 14.sp,
-                            fontFamily = FontFamily.Monospace,
+                            fontSize = 15.sp,
                         )
                         Text(
                             dateFormat.format(Date(file.lastModified())),
                             color = colors.textSecondary,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                         )
                     }
                 }
@@ -191,7 +189,7 @@ internal fun PresetPickerDialog(
                     Text(
                         error,
                         color = colors.socRed,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         lineHeight = 19.sp,
                         modifier = Modifier.padding(top = 8.dp),
                     )
@@ -247,7 +245,7 @@ internal fun PresetPreviewDialog(
                         )
                     },
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 19.sp,
                 )
 
@@ -269,14 +267,14 @@ internal fun PresetPreviewDialog(
                         Text(
                             stringResource(R.string.settings_preset_preview_warnings_title),
                             color = colors.accentOrange,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                         preview.warnings.forEach { warning ->
                             Text(
                                 "• ${SetupPresetLabels.formatWarning(context, warning)}",
                                 color = colors.accentOrange,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 lineHeight = 18.sp,
                             )
                         }
@@ -290,8 +288,8 @@ internal fun PresetPreviewDialog(
                     ) {
                         Text(
                             stringResource(SetupPresetLabels.sectionTitleRes(section)),
-                            color = colors.accentGreen,
-                            fontSize = 13.sp,
+                            color = colors.accent,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                         changes.forEach { change ->
@@ -306,8 +304,8 @@ internal fun PresetPreviewDialog(
                 onClick = onApply,
                 enabled = canApply,
                 colors = ButtonDefaults.textButtonColors(
-                    containerColor = if (canApply) colors.accentGreen else colors.cardBorder,
-                    contentColor = if (canApply) colors.onAccent else colors.textMuted,
+                    containerColor = if (canApply) colors.actionFill else colors.cardBorder,
+                    contentColor = if (canApply) colors.onAction else colors.textMuted,
                 ),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
@@ -340,16 +338,16 @@ private fun PresetChangeRow(change: SetupChange) {
         Text(
             stringResource(SetupPresetLabels.fieldTitleRes(change.field)),
             color = colors.textPrimary,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(beforeText, color = colors.textSecondary, fontSize = 13.sp)
-            Text("→", color = colors.textMuted, fontSize = 13.sp)
-            Text(afterText, color = colors.accentGreen, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text(beforeText, color = colors.textSecondary, fontSize = 14.sp)
+            Text(forwardArrow(), color = colors.textMuted, fontSize = 14.sp)
+            Text(afterText, color = colors.accent, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
     }
 }

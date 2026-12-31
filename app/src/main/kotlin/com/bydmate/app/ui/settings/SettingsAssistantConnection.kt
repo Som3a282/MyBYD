@@ -404,8 +404,8 @@ private fun connCheckSummary(status: CheckStatus?): Pair<String, Color> {
     val colors = BydTheme.colors
     val locale = activeLocale()
     return when (val line = KeyCheckLine.of(status ?: CheckStatus.Unchecked, locale = locale)) {
-        is KeyCheckLine.Today -> stringResource(R.string.settings_conn_status_ok_today, line.time) to colors.accentGreen
-        is KeyCheckLine.OnDate -> stringResource(R.string.settings_conn_status_ok_date, line.date) to colors.accentGreen
+        is KeyCheckLine.Today -> stringResource(R.string.settings_conn_status_ok_today, line.time) to colors.accent
+        is KeyCheckLine.OnDate -> stringResource(R.string.settings_conn_status_ok_date, line.date) to colors.accent
         KeyCheckLine.Failed -> stringResource(R.string.settings_conn_status_failed) to colors.socYellow
         KeyCheckLine.Unchecked -> stringResource(R.string.settings_conn_status_unchecked) to colors.textSecondary
     }
@@ -432,8 +432,8 @@ private fun ConnectionSlotCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = BydTheme.colors
-    val borderColor = if (selected) colors.accentGreen else colors.cardBorder
-    val bgColor = if (selected) colors.accentGreen.copy(alpha = 0.07f) else colors.navyMid
+    val borderColor = if (selected) colors.accent else colors.cardBorder
+    val bgColor = if (selected) colors.accent.copy(alpha = 0.07f) else colors.navyMid
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = bgColor,
@@ -455,7 +455,7 @@ private fun ConnectionSlotCard(
                         .size(20.dp)
                         .border(
                             width = if (selected) 6.dp else 2.dp,
-                            color = if (selected) colors.accentGreen else colors.textMuted,
+                            color = if (selected) colors.accent else colors.textMuted,
                             shape = CircleShape,
                         ),
                 )
@@ -470,14 +470,14 @@ private fun ConnectionSlotCard(
             Text(
                 text = statusText,
                 color = statusColor,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 lineHeight = 18.sp,
             )
             if (!warningText.isNullOrBlank()) {
                 Text(
                     text = warningText,
                     color = colors.socYellow,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 18.sp,
                 )
             }
@@ -485,7 +485,7 @@ private fun ConnectionSlotCard(
                 Text(
                     text = testResult,
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 16.sp,
                 )
             }
@@ -686,7 +686,7 @@ private fun CustomConnectionFormCard(
                 enabled = state.customBaseUrl.isNotBlank() && state.customApiKey.isNotBlank(),
             )
             state.customModelsError?.let {
-                Text(it, color = colors.socRed, fontSize = 12.sp, lineHeight = 16.sp)
+                Text(it, color = colors.socRed, fontSize = 13.sp, lineHeight = 16.sp)
             }
             SettingsTextField(
                 label = stringResource(R.string.settings_custom_extra_json_label),
@@ -702,7 +702,7 @@ private fun CustomConnectionFormCard(
                 Text(
                     stringResource(R.string.settings_custom_extra_json_invalid),
                     color = colors.socRed,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 16.sp,
                 )
             }
@@ -748,7 +748,7 @@ private fun ExaKeyCard(
                         text = if (hasKey) maskApiKey(state.exaApiKey)
                         else stringResource(R.string.settings_exa_search_hint),
                         color = colors.textSecondary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         lineHeight = 18.sp,
                     )
                 }

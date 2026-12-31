@@ -10,6 +10,11 @@ interface TtsEngine {
     /** True when a voice model is downloaded and usable. */
     fun isReady(): Boolean
 
+    /** Why [isReady] is false, or null when it is true or the engine cannot tell. */
+    fun notReadyReason(): NotReady? = null
+
+    enum class NotReady { VOICE_NOT_DOWNLOADED, VOICE_LACKS_LANGUAGE, PAUSED_AFTER_CRASH }
+
     /** Synthesize and play [text]. No-op when blank or not ready.
      *  @return true if playback was actually enqueued, false on a no-op -- callers use this to
      *  know whether a mute window stamped around the call corresponds to real audio in flight. */
@@ -31,6 +36,10 @@ interface TtsEngine {
      *  the model load; no-op when not ready or already created. */
     fun warmUp() {}
 
+    /** Synthesizes [text] ahead of time, silently, so that speak() starts at once. One at a time: false
+     *  when the last one is still being made. A waiting line here would make every spoken answer wait too. */
+    fun prepare(text: String): Boolean = true
+
     /** Opens the network connection to an online voice ahead of the reply (push-to-talk);
      *  no-op for engines that synthesize locally. */
     fun prewarmNetwork() {}
@@ -47,6 +56,9 @@ interface TtsEngine {
      *  and hear the driver, while still muting real playback. Default falls back to the
      *  logical flag for engines that never go physically silent mid-utterance. */
     fun audible(): Boolean = speaking.value
+
+    /** [text] as sound to play somewhere else, or null when this engine cannot make it now. */
+    suspend fun render(text: String): SpokenPcm? = null
 
     /** Plays raw mono PCM float samples through the same track/mute machinery as speak().
      *  Returns false when not ready / superseded. */

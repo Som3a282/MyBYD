@@ -32,6 +32,7 @@ import com.bydmate.app.data.vehicle.CommandTranslator
 import com.bydmate.app.data.vehicle.DriveMode
 import com.bydmate.app.data.vehicle.FrontSeatHeatState
 import com.bydmate.app.data.vehicle.HelperClient
+import com.bydmate.app.data.vehicle.RoofShade
 import com.bydmate.app.data.vehicle.RearSeatHeat
 import com.bydmate.app.data.vehicle.SPOILER_ANTI_PINCH
 import com.bydmate.app.data.vehicle.SPOILER_STANDING
@@ -453,6 +454,7 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
                 if (err.details == WiperServiceChannel.AUTO_WIPERS_VERDICT) R.string.wiper_service_auto_wipers_on
                 else R.string.wiper_service_only_park,
             )
+            err.action == "mirrors_fold" -> strings.get(R.string.gate_mirrors_moving)
             err.action == "front_trunk_open" -> strings.get(R.string.gate_frunk_not_parked)
             err.action in REAR_TRUNK_OPEN_ACTIONS -> strings.get(R.string.gate_trunk_not_parked)
             else -> null
@@ -491,10 +493,10 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
         }
 
         /** True when [command] is allowed or refused by speed: frunk open, rear trunk open,
-         *  unlock, terrain drive modes, window and sunroof opens. */
+         *  unlock, mirror fold, terrain drive modes, window and sunroof opens. */
         internal fun isSpeedGated(command: String): Boolean =
             isFrontTrunkOpenCommand(command) || isRearTrunkOpenCommand(command) ||
-                isDoorUnlockCommand(command) ||
+                isDoorUnlockCommand(command) || isMirrorFoldCommand(command) ||
                 driveModeOf(command)?.terrain == true ||
                 isSunroofOpenCommand(command) || isWindowOpenCommand(command)
 
@@ -505,8 +507,20 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
             frontTrunkGateBlockReason(command, speed)?.let { return it }
             rearTrunkGateBlockReason(command, speed)?.let { return it }
             unlockGateBlockReason(command, speed)?.let { return it }
+            mirrorFoldGateBlockReason(command, speed)?.let { return it }
             driveModeGateBlockReason(command, speed)?.let { return it }
             return speedGateBlockReason(command, speed)
+        }
+
+        /** Folding the door mirrors; opening them is allowed at any speed. */
+        internal fun isMirrorFoldCommand(command: String): Boolean = command.contains("后视镜折叠")
+
+        /** Mirrors fold only with the car standing still; unknown speed refuses too. */
+        internal fun mirrorFoldGateBlockReason(command: String, speed: Int?): BlockReason? = when {
+            !isMirrorFoldCommand(command) -> null
+            speed == null -> BlockReason.MirrorsSpeedUnknown
+            speed > 0 -> BlockReason.MirrorsMoving
+            else -> null
         }
 
         /** How long the direct speed read before a gated step may take. */
@@ -632,6 +646,7 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
             // Door unlock is a safety gate like the frunk: checked BEFORE the
             // data==null guard so unknown speed blocks the unlock.
             unlockGateBlockReason(command, data?.speed)?.let { return it }
+            mirrorFoldGateBlockReason(command, data?.speed)?.let { return it }
             // Terrain drive modes fail closed on unknown speed too.
             driveModeGateBlockReason(command, data?.speed)?.let { return it }
             if (data == null) return null
@@ -726,6 +741,16 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
             override fun render(lc: Context) = lc.getString(R.string.gate_trunk_not_parked)
         }
 
+        data object MirrorsSpeedUnknown : BlockReason() {
+            override val errorCode = "speed_unknown"
+            override fun render(lc: Context) = lc.getString(R.string.gate_mirrors_speed_unknown)
+        }
+
+        data object MirrorsMoving : BlockReason() {
+            override val errorCode = "speed_limit"
+            override fun render(lc: Context) = lc.getString(R.string.gate_mirrors_moving)
+        }
+
         data object DriveModeSpeedUnknown : BlockReason() {
             override val errorCode = "speed_unknown"
             override fun render(lc: Context) = lc.getString(R.string.gate_drive_mode_speed_unknown)
@@ -814,6 +839,9 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
 
     /** Package of the last session a «pause» step paused while it was playing; never persisted (#275). */
     @Volatile private var lastPausedPkg: String? = null
+
+    /** The sunshade reports no position: 1 after we opened it, 0 after we closed it or at start. */
+    @Volatile private var shadeState: Int = 0
 
     init {
         createUserChannels()
@@ -1072,7 +1100,7 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
     private suspend fun toggleState(target: String, live: DiParsData?): Int? = when (target) {
         TOGGLE_TRUNK -> live?.trunk
         TOGGLE_FRONT_TRUNK -> live?.frontTrunk
-        TOGGLE_SUNROOF -> live?.sunroof
+        TOGGLE_SUNROOF -> if (RoofShade.hasNoSunroof()) shadeState else live?.sunroof
         TOGGLE_LOCKS -> live?.lockFL
         TOGGLE_HAZARD -> live?.turnSignal
         TOGGLE_CLIMATE -> live?.acStatus
@@ -1279,7 +1307,9 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
      * fresh from the car right now (never a cached poll snapshot) and fail closed when the read
      * fails or times out; front and rear trunk open additionally read fresh gear and require Park (1).
      */
-    suspend fun gateCommand(command: String): BlockReason? {
+    suspend fun gateCommand(command: String): BlockReason? = gateForThisCar(RoofShade.forThisCar(command))
+
+    private suspend fun gateForThisCar(command: String): BlockReason? {
         if (BLOCKED_PATTERNS.any { command.contains(it) }) return BlockReason.Forbidden
         if (isFrontTrunkOpenCommand(command)) {
             val speed = gateSpeed(command)
@@ -1305,11 +1335,19 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
         val success = result.isSuccess
         // A seat step the driver asked for is the one a later «toggle» brings back.
         if (success) seatLevelMemory.remember(action.command)
+        if (success) rememberShade(action.command)
         val err = result.exceptionOrNull()
         val reason = if (!success) paramFailureReason(err, appStrings) else null
         val errorCode = if (!success) paramFailureErrorCode(err) else null
         if (!success) Log.w(TAG, "param '${action.command}' failed: ${err?.message}")
         return DispatchResult(success, reason, errorCode = errorCode)
+    }
+
+    private fun rememberShade(command: String) {
+        when (RoofShade.forThisCar(command)) {
+            RoofShade.OPEN, RoofShade.HALF_OPEN -> shadeState = 1
+            RoofShade.CLOSE -> shadeState = 0
+        }
     }
 
     /** Direct fresh gear read (1=Park) through the daemon; cancellation-safe, never uses cached snapshots. */
@@ -1628,7 +1666,8 @@ class ActionDispatcher @Inject @Suppress("LongParameterList") constructor( // Hi
         Log.i(TAG, "navigate: chosen=${RouteNavigatorUris.normalize(chosen)} resolved=$resolved")
         return when {
             resolved == null -> ResolvedNavigator(null, appStrings.get(R.string.dispatch_navigator_missing))
-            requested != null -> ResolvedNavigator(
+            // Nobody chose the missing one: it is only the default.
+            requested != null && chosen != null -> ResolvedNavigator(
                 resolved,
                 appStrings.get(R.string.dispatch_navigator_fallback, navigatorName(requested), navigatorName(resolved)),
             )

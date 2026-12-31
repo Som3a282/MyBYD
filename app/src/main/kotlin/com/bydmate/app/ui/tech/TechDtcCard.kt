@@ -68,7 +68,7 @@ internal fun DiagnosticsCard(
                 TechRow(
                     stringResource(R.string.tech_label_dash_warnings),
                     if (n == 0) stringResource(R.string.tech_value_none) else n.toString(),
-                    valueColor = if (n == 0) colors.accentGreen else colors.socYellow,
+                    valueColor = if (n == 0) colors.socGreen else colors.socYellow,
                 )
             }
             if (state.hasServiceRow) {
@@ -105,7 +105,7 @@ private fun ColumnScope.DtcScanBlock(state: TechPanelUiState, onScan: () -> Unit
         Box(modifier = Modifier.weight(1f))
         val at = state.dtcCheckedAt
         if (summary != null && at != null && !scanning) {
-            Text(stringResource(R.string.tech_dtc_checked_card, dtcWhen(context, at)), color = colors.textMuted, fontSize = 10.sp)
+            Text(stringResource(R.string.tech_dtc_checked_card, dtcWhen(context, at)), color = colors.textMuted, fontSize = 12.sp)
         }
     }
     val error = dtcErrorText(state.dtcScan.error)
@@ -136,13 +136,13 @@ private fun ColumnScope.DtcScanBlock(state: TechPanelUiState, onScan: () -> Unit
                     Text(
                         groups[codes.first().addr].orEmpty().joinToString(", ") { "0x%X".format(it) },
                         color = colors.textMuted,
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                         fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         codes.first().block.let { if (it.block == DtcBlock.UNKNOWN) "" else dtcBlockShort(context, it) },
                         color = colors.textSecondary,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).padding(horizontal = 6.dp),
@@ -159,7 +159,7 @@ private fun ColumnScope.DtcScanBlock(state: TechPanelUiState, onScan: () -> Unit
                             if (codes.size > DTC_CARD_CODES) append(" +${codes.size - DTC_CARD_CODES}")
                         },
                         color = colors.textMuted,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = FontFamily.Monospace,
                         maxLines = 1,
@@ -168,7 +168,7 @@ private fun ColumnScope.DtcScanBlock(state: TechPanelUiState, onScan: () -> Unit
             }
             val more = blocks.size - DTC_CARD_BLOCKS
             if (more > 0) {
-                Text(stringResource(R.string.tech_dtc_more, more), color = colors.textMuted, fontSize = 11.sp, modifier = Modifier.padding(top = 2.dp))
+                Text(stringResource(R.string.tech_dtc_more, more), color = colors.textMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
             }
         }
     }
@@ -180,7 +180,7 @@ private fun ColumnScope.DtcScanBlock(state: TechPanelUiState, onScan: () -> Unit
         Text(
             stringResource(R.string.tech_dtc_only_on_p),
             color = colors.textMuted,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
         )
@@ -232,7 +232,7 @@ private fun FirmwareRow(fw: FirmwareUiState, onOpen: () -> Unit) {
     Text(
         "$text ›",
         color = if (fw.huChanged && fw.phase == FirmwarePhase.IDLE) colors.accentBlue else colors.textSecondary,
-        fontSize = 12.sp,
+        fontSize = 13.sp,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier
@@ -248,7 +248,7 @@ private fun DtcNote(res: Int) = DtcNote(stringResource(res))
 
 @Composable
 private fun DtcNote(text: String) {
-    Text(text, color = BydTheme.colors.textMuted, fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp))
+    Text(text, color = BydTheme.colors.textMuted, fontSize = 13.sp, modifier = Modifier.padding(vertical = 4.dp))
 }
 
 /** Blocks the card lists before «+N ещё», and codes per block before «+N». */

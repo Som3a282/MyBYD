@@ -122,4 +122,5 @@ data class DiParsData(
     val evRangeKm: Int? = null,           // range on battery as the car reports it, km (meaning unconfirmed)
     // ADAS ACC/ICC/NOA mode (#383): 3..7 = active cruise (5 = throttle override), 2 = off.
     val cruiseMode: Int? = null,
+    val mirrorFold: Int? = null,          // door mirrors: 1=folded, 2=open
 )

@@ -10,7 +10,9 @@ import com.bydmate.app.helper.dtc.writeDtcScanStatus
 import com.bydmate.app.helper.dtc.writeFirmwareStatus
 import com.bydmate.app.helper.dtc.writeTpmsStatus
 import com.bydmate.app.helper.offreport.OffReport
+import com.bydmate.app.helper.offreport.OffLockChime
 import com.bydmate.app.helper.offreport.OffWiper
+import com.bydmate.app.helper.offreport.OutsideChime
 import com.bydmate.app.helper.offreport.readOffReportArm
 import com.bydmate.app.helper.offreport.writeOffReportStatus
 import com.bydmate.app.helper.push.readRecStartRequest
@@ -109,6 +111,50 @@ internal fun handleOffWiperTransact(data: Parcel, reply: Parcel?): Boolean {
     }
     return true
 }
+
+/** Locked sound verb (TX_LOCK_CHIME): disarm, arm, or play now. */
+internal fun handleLockChimeTransact(data: Parcel, reply: Parcel?): Boolean {
+    runCatching {
+        val mode = data.readInt()
+        val lockDev = data.readInt()
+        val lockFid = data.readInt()
+        val sound = com.bydmate.app.helper.offreport.LockSound.of(if (data.dataAvail() >= Int.SIZE_BYTES) data.readInt() else null)
+        val phrase = if (data.dataAvail() > 0) data.createByteArray() else null
+        val ok = when (mode) {
+            // As the daemon itself, the way the lock plays it, not as the calling app.
+            LOCK_CHIME_PLAY -> {
+                val caller = android.os.Binder.clearCallingIdentity()
+                try { OutsideChime.play(sound, phrase) } finally { android.os.Binder.restoreCallingIdentity(caller) }
+            }
+            LOCK_CHIME_ARM -> { OffLockChime.arm(lockDev, lockFid, sound, phrase); true }
+            else -> { OffLockChime.disarm(); true }
+        }
+        reply?.writeInt(if (ok) 0 else -1)
+    }.onFailure { e ->
+        android.util.Log.w("OffLockChime", "lockchime: tx failed: ${e.javaClass.simpleName}")
+        reply?.setDataSize(0)
+        reply?.writeInt(-1)
+    }
+    return true
+}
+
+/** Start watch verb (TX_START_WATCH): keeps the helper listening and tells when the car was started. */
+internal fun handleStartWatchTransact(reply: Parcel?): Boolean {
+    runCatching {
+        com.bydmate.app.helper.offreport.OffReport.listen()
+        reply?.writeInt(0)
+        reply?.writeLong(com.bydmate.app.helper.offreport.StartWatch.startedAtMs)
+    }.onFailure { e ->
+        android.util.Log.w("StartWatch", "tx failed: ${e.javaClass.simpleName}")
+        reply?.setDataSize(0)
+        reply?.writeInt(-1)
+    }
+    return true
+}
+
+internal const val LOCK_CHIME_DISARM = 0
+internal const val LOCK_CHIME_ARM = 1
+internal const val LOCK_CHIME_PLAY = 2
 
 /**
  * The manual fault-code scan and erase verbs, the tyre-sensor read and write, and the block

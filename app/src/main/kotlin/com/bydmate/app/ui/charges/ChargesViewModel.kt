@@ -17,6 +17,11 @@ import com.bydmate.app.domain.cost.TariffSchedule
 import com.bydmate.app.data.repository.equivalentFullCycles
 import com.bydmate.app.data.repository.fullCycleKwh
 import com.bydmate.app.domain.battery.BatteryStateRepository
+import com.bydmate.app.domain.stats.ChargeShare
+import com.bydmate.app.domain.stats.StatsPeriod
+import com.bydmate.app.domain.stats.chargeShares
+import com.bydmate.app.domain.stats.previousRange
+import com.bydmate.app.domain.stats.pricePerKwh
 import com.bydmate.app.util.CalendarPeriods
 import com.bydmate.app.util.appLocalizedContext
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,6 +32,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,7 +46,13 @@ import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
-enum class ChargesPeriod { TODAY, WEEK, MONTH, YEAR, ALL }
+enum class ChargesPeriod(val stats: StatsPeriod?) {
+    TODAY(StatsPeriod.DAY),
+    WEEK(StatsPeriod.WEEK),
+    MONTH(StatsPeriod.MONTH),
+    YEAR(StatsPeriod.YEAR),
+    ALL(null),
+}
 enum class ChargeTypeFilter { ALL, AC, DC }
 
 data class ChargesMonthGroup(
@@ -69,6 +81,11 @@ data class ChargesUiState(
     val expandedMonths: Set<String> = emptySet(),
     val expandedDays: Set<String> = emptySet(),
     val periodSummary: ChargeSummary = ChargeSummary(0, 0.0, 0.0),
+    /** Where the period's energy came from and its average price. */
+    val shares: List<ChargeShare> = emptyList(),
+    val pricePerKwh: Double? = null,
+    /** Energy of the same stretch of the period before; null while unknown or for "all time". */
+    val previousKwh: Double? = null,
     val currencySymbol: String = SettingsRepository.DEFAULT_CURRENCY,
     val initialAutoserviceCheckDone: Boolean = false,
     val autoserviceConnected: Boolean = false,
@@ -471,6 +488,7 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
     val uiState: StateFlow<ChargesUiState> = _uiState.asStateFlow()
 
     private var loadJob: Job? = null
+    private var previousJob: Job? = null
 
     init {
         refreshPricing()
@@ -526,6 +544,12 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
         }
     }
 
+    /** The list and totals again, after a charge was changed outside this screen's own dialogs. */
+    fun reload() {
+        loadAll()
+        loadLifetimeStats()
+    }
+
     private fun loadAll(
         period: ChargesPeriod = _uiState.value.period,
         typeFilter: ChargeTypeFilter = _uiState.value.typeFilter
@@ -533,18 +557,11 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             val (from, to) = dateRangeFor(period)
+            loadPreviousPeriod(period, typeFilter)
 
             chargeRepository.getChargesByDateRange(from, to).collect { rawCharges ->
-                val (months, periodSummary) = withContext(computeDispatcher) {
-                    val nonEmpty = rawCharges.filter { (it.kwhCharged ?: 0.0) >= 0.05 }
-                    val filtered = when (typeFilter) {
-                        ChargeTypeFilter.ALL -> nonEmpty
-                        // gunState is the raw autoservice value and on Leopard 3 returns
-                        // sentinel -10011 (FID_GUN_CONNECT_STATE closed). Filter by `type`
-                        // which the classifier resolves correctly (gun→observed power→heuristic).
-                        ChargeTypeFilter.AC -> nonEmpty.filter { it.type == "AC" }
-                        ChargeTypeFilter.DC -> nonEmpty.filter { it.type == "DC" }
-                    }
+                val (months, periodSummary, filtered) = withContext(computeDispatcher) {
+                    val filtered = filterCharges(rawCharges, typeFilter)
 
                     val grouped = groupChargesByMonthDay(filtered)
                     val summary = ChargeSummary(
@@ -552,7 +569,7 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
                         totalKwh = filtered.sumOf { it.kwhCharged ?: 0.0 },
                         totalCost = filtered.sumOf { it.cost ?: 0.0 }
                     )
-                    grouped to summary
+                    Triple(grouped, summary, filtered)
                 }
 
                 val autoExpandMonth = months.firstOrNull()?.yearMonth
@@ -562,6 +579,8 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
                     s.copy(
                         months = months,
                         periodSummary = periodSummary,
+                        shares = chargeShares(filtered),
+                        pricePerKwh = pricePerKwh(filtered),
                         expandedMonths = if (s.expandedMonths.isEmpty() && autoExpandMonth != null)
                             setOf(autoExpandMonth) else s.expandedMonths,
                         expandedDays = if (s.expandedDays.isEmpty() && autoExpandDay != null)
@@ -569,6 +588,17 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
                     )
                 }
             }
+        }
+    }
+
+    private fun loadPreviousPeriod(period: ChargesPeriod, typeFilter: ChargeTypeFilter) {
+        previousJob?.cancel()
+        _uiState.update { it.copy(previousKwh = null) }
+        val range = previousRange(period.stats ?: return, System.currentTimeMillis())
+        previousJob = viewModelScope.launch {
+            val charges = chargeRepository.getChargesByDateRange(range.first, range.last).firstOrNull().orEmpty()
+            val kwh = filterCharges(charges, typeFilter).sumOf { it.kwhCharged ?: 0.0 }
+            _uiState.update { it.copy(previousKwh = kwh) }
         }
     }
 
@@ -797,4 +827,16 @@ class ChargesViewModel @Suppress("LongParameterList") constructor(
             loadLifetimeStats()
         }
     }
+}
+
+private const val MIN_SESSION_KWH = 0.05
+
+/**
+ * gunState is the raw autoservice value and on Leopard 3 returns sentinel -10011
+ * (FID_GUN_CONNECT_STATE closed), so this goes by `type`, which the classifier resolves
+ * correctly (gun, then observed power, then a heuristic).
+ */
+private fun filterCharges(charges: List<ChargeEntity>, filter: ChargeTypeFilter): List<ChargeEntity> {
+    val real = charges.filter { (it.kwhCharged ?: 0.0) >= MIN_SESSION_KWH }
+    return if (filter == ChargeTypeFilter.ALL) real else real.filter { it.type == filter.name }
 }

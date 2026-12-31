@@ -98,6 +98,8 @@ object AgentCommandCatalog {
         // Mirrors
         Cmd("mirror_heat_on", "включить обогрев зеркал и заднего стекла", { "后视镜加热" }),
         Cmd("mirror_heat_off", "выключить обогрев зеркал и заднего стекла", { "关闭后视镜加热" }),
+        Cmd("mirrors_fold", "сложить зеркала (только когда машина стоит)", { "后视镜折叠" }),
+        Cmd("mirrors_unfold", "разложить зеркала", { "后视镜展开" }),
         // Steering wheel
         Cmd("steering_heat_on", "включить подогрев руля", { "方向盘加热" }),
         Cmd("steering_heat_off", "выключить подогрев руля", { "关闭方向盘加热" }),
@@ -252,10 +254,13 @@ private object StructuredVehicleCommandResolver {
     private val TOGGLE_DEVICES = mapOf(
         "hud" to ("hud_on" to "hud_off"),
         "battery_preheat" to ("battery_preheat_on" to "battery_preheat_off"),
-        "mirror" to ("mirror_heat_on" to "mirror_heat_off"),
-        "mirrors" to ("mirror_heat_on" to "mirror_heat_off"),
     )
     private val SIMPLE_ACTIONS: Map<String, Map<String, String>> = mapOf(
+        "mirrors" to mapOf(
+            "on" to "mirror_heat_on", "off" to "mirror_heat_off",
+            "fold" to "mirrors_fold", "close" to "mirrors_fold",
+            "unfold" to "mirrors_unfold", "open" to "mirrors_unfold",
+        ),
         "sunroof" to mapOf(
             "open" to "sunroof_open", "close" to "sunroof_close", "half" to "sunroof_half",
             "stop" to "sunroof_stop", "vent" to "sunroof_updip", "updip" to "sunroof_updip",
@@ -283,7 +288,7 @@ private object StructuredVehicleCommandResolver {
     )
     private val DEVICE_ALIASES = mapOf(
         "windows" to "window", "lights" to "light", "lock" to "locks",
-        "doors" to "locks", "wipers" to "wiper",
+        "doors" to "locks", "wipers" to "wiper", "mirror" to "mirrors",
     )
     private val TRUNK_ACTIONS = mapOf(
         ("rear" to "open") to "trunk_open", ("rear" to "close") to "trunk_close",

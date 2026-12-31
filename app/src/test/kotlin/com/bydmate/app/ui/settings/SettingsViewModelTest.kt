@@ -1328,6 +1328,7 @@ class SettingsViewModelTest {
                 directDisplayId = -1, overlayAttached = false, attemptInProgress = false, lastFailure = null,
                 directDensityDpi = -1,
             )
+        io.mockk.every { com.bydmate.app.cluster.ClusterProjectionManager.journalLines(any()) } returns emptyList()
         // Every time in the header is printed in the default zone: pin it so the test is the same on any machine.
         val zone = java.util.TimeZone.getDefault()
         java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))

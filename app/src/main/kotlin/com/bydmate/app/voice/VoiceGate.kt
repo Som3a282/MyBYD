@@ -22,4 +22,13 @@ interface VoiceGate {
 
     /** True when the session closes itself after a done command or a final agent answer. */
     fun closeAfterCommand(): Boolean = false
+
+    /** True when the user turned on "know who is speaking" (the seat microphones). */
+    fun seatAware(): Boolean = false
+
+    /** Option "wake up with Hey BYD". */
+    fun wakeWord(): Boolean = false
+
+    /** "How can I help?" instead of the start beep. */
+    fun spokenPrompt(): Boolean = false
 }

@@ -317,7 +317,7 @@ private fun KeyQrColumn(
                         Text(
                             text = stringResource(R.string.settings_log_qr_start_failed),
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 20.sp,
                             textAlign = TextAlign.Center,
                         )
@@ -350,7 +350,7 @@ private fun KeyQrColumn(
                         Text(
                             text = stringResource(R.string.setup_key_no_wifi),
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 20.sp,
                             textAlign = TextAlign.Center,
                         )
@@ -365,14 +365,14 @@ private fun KeyQrColumn(
                 Text(
                     text = stringResource(R.string.setup_key_wifi_caption),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 19.sp,
                     textAlign = TextAlign.Center,
                 )
                 Text(
                     text = stringResource(R.string.setup_key_qr_troubleshoot_hint),
                     color = colors.textMuted,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 17.sp,
                     textAlign = TextAlign.Center,
                 )
@@ -380,8 +380,8 @@ private fun KeyQrColumn(
             keyState.ended == EndReason.ACCEPTED -> {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = colors.accentGreenBg,
-                    border = BorderStroke(1.dp, colors.accentGreen),
+                    color = colors.accentBg,
+                    border = BorderStroke(1.dp, colors.accent),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(
@@ -392,7 +392,7 @@ private fun KeyQrColumn(
                         Icon(
                             imageVector = Icons.Outlined.CheckCircle,
                             contentDescription = null,
-                            tint = colors.accentGreen,
+                            tint = colors.accent,
                             modifier = Modifier.size(24.dp),
                         )
                         SetupSecondaryButton(
@@ -422,7 +422,7 @@ private fun KeyQrColumn(
                         Text(
                             text = endedText,
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 19.sp,
                             textAlign = TextAlign.Center,
                         )
@@ -458,7 +458,7 @@ private fun KeyStatusBlock(
                 CircularProgressIndicator(
                     modifier = Modifier.size(20.dp),
                     strokeWidth = 2.dp,
-                    color = colors.accentGreen,
+                    color = colors.accent,
                 )
                 Text(
                     text = stringResource(R.string.setup_key_checking),
@@ -557,11 +557,11 @@ private fun keyFieldColors() = BydTheme.colors.let { colors ->
     OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen,
+        cursorColor = colors.accent,
         focusedContainerColor = colors.navyMid,
         unfocusedContainerColor = colors.navyMid,
     )

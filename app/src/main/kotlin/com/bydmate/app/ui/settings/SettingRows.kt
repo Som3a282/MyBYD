@@ -2,8 +2,10 @@ package com.bydmate.app.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -58,6 +59,8 @@ import com.bydmate.app.ui.components.BydDropdownField
 import com.bydmate.app.ui.components.bydSwitchColors
 import com.bydmate.app.ui.theme.BydTheme
 
+private const val CHIPS_SHARE = 0.66f
+
 /** Button styles for [SettingActionRow]. */
 enum class SettingButtonStyle { Primary, Secondary, Warning }
 
@@ -76,7 +79,7 @@ private fun RowLabel(
             Text(
                 text = title,
                 color = if (enabled) colors.textPrimary else colors.textMuted,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
             )
             // Optional "?" next to the title (not the switch) — the badge explains the feature.
@@ -86,7 +89,7 @@ private fun RowLabel(
             Text(
                 text = description,
                 color = if (enabled) colors.textSecondary else colors.textMuted,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 lineHeight = 16.sp,
                 modifier = Modifier.padding(top = 2.dp),
             )
@@ -172,16 +175,16 @@ fun SettingSliderRow(
             enabled = enabled,
             onValueChangeFinished = onValueChangeFinished,
             colors = SliderDefaults.colors(
-                thumbColor = colors.accentGreen,
-                activeTrackColor = colors.accentGreen,
+                thumbColor = colors.accent,
+                activeTrackColor = colors.accent,
                 inactiveTrackColor = colors.cardBorder,
             ),
             modifier = Modifier.width(280.dp),
         )
         Text(
             text = valueLabel,
-            color = if (enabled) colors.accentGreen else colors.textMuted,
-            fontSize = 13.sp,
+            color = if (enabled) colors.accent else colors.textMuted,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.End,
             modifier = Modifier.widthIn(min = 64.dp),
@@ -233,11 +236,11 @@ private fun SettingRowButton(
             enabled = enabled,
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = colors.accentGreen,
-                contentColor = colors.onAccent,
+                containerColor = colors.actionFill,
+                contentColor = colors.onAction,
             ),
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         SettingButtonStyle.Secondary -> Button(
             onClick = onClick,
             enabled = enabled,
@@ -248,7 +251,7 @@ private fun SettingRowButton(
             ),
             border = BorderStroke(1.dp, colors.cardBorder),
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         SettingButtonStyle.Warning -> OutlinedButton(
             onClick = onClick,
             enabled = enabled,
@@ -256,7 +259,7 @@ private fun SettingRowButton(
             colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accentOrange),
             border = BorderStroke(1.dp, colors.accentOrange.copy(alpha = 0.45f)),
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        ) { Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }
 
@@ -281,8 +284,8 @@ fun SettingValueRow(
         RowLabel(title, description, enabled, Modifier.weight(1f))
         Text(
             text = value,
-            color = if (enabled) colors.accentGreen else colors.textMuted,
-            fontSize = 13.sp,
+            color = if (enabled) colors.accent else colors.textMuted,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
         )
         Text(
@@ -294,7 +297,8 @@ fun SettingValueRow(
     }
 }
 
-/** Row "title + hint + UnitChip group on the right" (scrolls horizontally if long). */
+/** Row "title + hint + UnitChip group on the right" (wraps if long). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingChipRow(
     title: String,
@@ -305,25 +309,29 @@ fun SettingChipRow(
     enabled: Boolean = true,
     onHelp: (() -> Unit)? = null,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RowLabel(title, description, enabled, Modifier.weight(1f))
-        if (onHelp != null) SettingHelpBadge(onHelp)
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        // Long names go to a second line, never over the title.
+        val chipsWidth = maxWidth * CHIPS_SHARE
         Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            options.forEachIndexed { index, label ->
-                UnitChip(
-                    label = label,
-                    selected = index == selectedIndex,
-                    onClick = { if (enabled) onSelect(index) },
-                )
+            RowLabel(title, description, enabled, Modifier.weight(1f))
+            if (onHelp != null) SettingHelpBadge(onHelp)
+            FlowRow(
+                modifier = Modifier.widthIn(max = chipsWidth),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
+            ) {
+                options.forEachIndexed { index, label ->
+                    UnitChip(
+                        label = label,
+                        selected = index == selectedIndex,
+                        onClick = { if (enabled) onSelect(index) },
+                    )
+                }
             }
         }
     }
@@ -401,7 +409,7 @@ fun SettingStatusRow(
         Box(
             modifier = Modifier
                 .size(8.dp)
-                .background(if (ok) colors.accentGreen else colors.accentOrange, CircleShape),
+                .background(if (ok) colors.socGreen else colors.accentOrange, CircleShape),
         )
         Spacer(modifier = Modifier.width(10.dp))
         RowLabel(title, description, enabled = true, Modifier.weight(1f))
@@ -418,7 +426,7 @@ fun SettingHint(text: String) {
     Text(
         text = text,
         color = colors.textMuted,
-        fontSize = 12.sp,
+        fontSize = 13.sp,
         lineHeight = 16.sp,
         modifier = Modifier
             .fillMaxWidth()
@@ -433,16 +441,15 @@ fun SettingDivider() {
     HorizontalDivider(color = colors.cardBorder.copy(alpha = 0.55f), thickness = 1.dp)
 }
 
-/** Small uppercase caption that groups rows inside a card. */
+/** Small caption that groups rows inside a card. */
 @Composable
 fun SettingSubhead(text: String) {
     val colors = BydTheme.colors
     Text(
-        text = text.uppercase(),
-        color = colors.textMuted,
-        fontSize = 12.sp,
+        text = text,
+        color = colors.textSecondary,
+        fontSize = 15.sp,
         fontWeight = FontWeight.Medium,
-        letterSpacing = 0.5.sp,
         modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
     )
 }
@@ -496,7 +503,7 @@ fun SettingCollapsibleCard(
                 Text(
                     text = subtitle,
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 16.sp,
                     modifier = Modifier.padding(top = 2.dp),
                 )
@@ -529,12 +536,12 @@ internal fun UnitChip(
         selected = selected,
         onClick = onClick,
         label = {
-            Text(text = label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(text = label, fontSize = 15.sp, fontWeight = FontWeight.Medium)
         },
-        shape = RoundedCornerShape(8.dp),
+        shape = CircleShape,
         colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = colors.accentGreen,
-            selectedLabelColor = colors.onAccent,
+            selectedContainerColor = colors.selectedFill,
+            selectedLabelColor = colors.onSelected,
             containerColor = colors.cardSurfaceElevated,
             labelColor = colors.textSecondary
         ),

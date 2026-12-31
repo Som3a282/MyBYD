@@ -7,6 +7,7 @@ import com.bydmate.app.data.local.LocalePreferences
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -27,8 +29,10 @@ import javax.inject.Singleton
  * Single source of truth for the dashboard car visual / custom background state.
  */
 @Singleton
+@Suppress("TooManyFunctions")
 class DashboardBackgroundStore @Inject constructor(
     @ApplicationContext private val context: Context,
+    http: OkHttpClient = OkHttpClient(),
 ) {
     private val localePreferences = LocalePreferences(context)
     private val stateLock = Any()
@@ -39,13 +43,67 @@ class DashboardBackgroundStore @Inject constructor(
     private val _state: MutableStateFlow<DashboardBgState> = MutableStateFlow(loadInitialState())
     val state: StateFlow<DashboardBgState> = _state.asStateFlow()
 
+    private val pictures = CarPictureDownloader(http, File(context.filesDir, "car_pictures"))
+    private var pictureJob: Job? = null
+
     init {
+        refreshPicture()
         storeScope.launch {
             CarAutoType.detected.collect { code ->
                 if (code != null) {
                     onAutoTypeDetected(code)
                 }
             }
+        }
+    }
+
+    /** Remembers the picked car and gets its picture. The same car again only repeats a failed download. */
+    fun setCar(carId: String?) {
+        synchronized(stateLock) {
+            if (_state.value.carId == carId) {
+                if (_state.value.pictureStatus == CarPictureStatus.FAILED) refreshPicture()
+                return
+            }
+            localePreferences.setCarPictureModel(carId)
+            _state.update {
+                it.copy(carId = carId, picturePath = null, pictureStatus = CarPictureStatus.IDLE).withoutStandIn()
+            }
+            localePreferences.setDashboardBgMode(_state.value.mode)
+        }
+        refreshPicture()
+    }
+
+    fun setColour(colour: CarColour) {
+        localePreferences.setCarPictureColour(colour.key)
+        _state.update { it.copy(colour = colour, picturePath = null, pictureStatus = CarPictureStatus.IDLE) }
+        refreshPicture()
+    }
+
+    /** Finds the picture on the car's screen or downloads it; also the "try again" of a failed download. */
+    fun refreshPicture() {
+        synchronized(stateLock) {
+            pictureJob?.cancel()
+            val picture = _state.value.picture ?: return
+            if (picture.model != null) return
+            val local = pictures.localFile(picture)
+            _state.update {
+                it.copy(
+                    picturePath = local?.absolutePath,
+                    pictureStatus = if (local == null) CarPictureStatus.DOWNLOADING else CarPictureStatus.IDLE,
+                )
+            }
+            if (local == null) pictureJob = storeScope.launch { downloadPicture(picture) }
+        }
+    }
+
+    private suspend fun downloadPicture(picture: CarPicture) {
+        val ok = pictures.fetch(picture)
+        _state.update {
+            if (it.picture != picture) return@update it
+            it.copy(
+                picturePath = pictures.localFile(picture)?.absolutePath,
+                pictureStatus = if (ok) CarPictureStatus.IDLE else CarPictureStatus.FAILED,
+            )
         }
     }
 
@@ -195,14 +253,21 @@ class DashboardBackgroundStore @Inject constructor(
         CarAutoType.seedFromCache(cachedAutoType)
         val existingFile = CustomPhotoDownscaler.customPhotoFile(context.filesDir)
             .takeIf { it.isFile && it.length() > 0L }
-        return DashboardBgState(
+        val stored = DashboardBgState(
             mode = localePreferences.getDashboardBgMode(),
             manualPreset = localePreferences.getDashboardBgPreset(),
             detectedAutoType = CarAutoType.detected.value ?: cachedAutoType,
             customPhotoPath = existingFile?.absolutePath,
             customPhotoRevision = if (existingFile != null) 1L else 0L,
+            carId = localePreferences.getCarPictureModel(),
+            colour = CarColour.fromKey(localePreferences.getCarPictureColour()),
         )
+        return if (localePreferences.takeStandInCheck()) replaceStandIn(stored) else stored
     }
+
+    /** Once after the update that brought the cars' own pictures; a silhouette picked later stays. */
+    private fun replaceStandIn(stored: DashboardBgState): DashboardBgState =
+        stored.withoutStandIn().also { localePreferences.setDashboardBgMode(it.mode) }
 
     private fun streamUriToTempFile(uri: Uri): Result<File> {
         val tempDir = context.cacheDir.takeIf { it.exists() || it.mkdirs() } ?: context.filesDir

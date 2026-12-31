@@ -13,9 +13,13 @@ import com.bydmate.app.data.nativestack.FidAddresses
 import com.bydmate.app.diagnostics.DumpDiagnostics
 import com.bydmate.app.diagnostics.Trace
 import com.bydmate.app.diagnostics.TraceArea
+import com.bydmate.app.helper.offreport.LockSound
 import com.bydmate.app.helper.HelperBinderHolder
 import com.bydmate.app.helper.DisplayDevice
 import com.bydmate.app.helper.HelperBinderProtocol
+import com.bydmate.app.helper.LOCK_CHIME_ARM
+import com.bydmate.app.helper.LOCK_CHIME_DISARM
+import com.bydmate.app.helper.LOCK_CHIME_PLAY
 import com.bydmate.app.helper.cells.CellListenResult
 import com.bydmate.app.helper.cells.CellStreamSnapshot
 import com.bydmate.app.helper.cells.readCellListenReply
@@ -776,6 +780,16 @@ interface HelperClient {
      * know the verb.
      */
     suspend fun offWiperArm(armed: Boolean): Boolean = false
+
+    /** Arms or disarms the outside chime at the next lock (TX_LOCK_CHIME). False = not confirmed. */
+    suspend fun lockChimeArm(armed: Boolean, sound: LockSound = LockSound.TWO_TONE, phrase: ByteArray? = null): Boolean = false
+
+    /** Plays the outside chime now; true once it played. */
+    suspend fun lockChimePlay(sound: LockSound = LockSound.TWO_TONE, phrase: ByteArray? = null): Boolean = false
+
+    /** When the car was started since its last power-off (elapsedRealtime, 0 = not yet), null when unknown.
+     *  Asking also keeps the helper watching for the next start (TX_START_WATCH). */
+    suspend fun carStartedAt(): Long? = null
 
     /**
      * BYDAutoInstrumentDevice.sendAutoNaviStatus([status]) inside the daemon (TX_HUD_NAVI_STATUS);
@@ -1668,6 +1682,34 @@ open class HelperClientImpl @Inject constructor() : HelperClient {
         ) { reply -> reply.dataAvail() >= 4 && reply.readInt() == 0 } ?: false
     }
 
+    override suspend fun lockChimeArm(armed: Boolean, sound: LockSound, phrase: ByteArray?): Boolean =
+        lockChime(if (armed) LOCK_CHIME_ARM else LOCK_CHIME_DISARM, sound, phrase)
+
+    override suspend fun lockChimePlay(sound: LockSound, phrase: ByteArray?): Boolean =
+        lockChime(LOCK_CHIME_PLAY, sound, phrase, LOCK_SOUND_TIMEOUT_MS)
+
+    override suspend fun carStartedAt(): Long? =
+        transactParsed(HelperBinderProtocol.TX_START_WATCH, {}) { reply ->
+            if (reply.dataAvail() >= Int.SIZE_BYTES + Long.SIZE_BYTES && reply.readInt() == 0) reply.readLong() else null
+        }
+
+    private suspend fun lockChime(
+        mode: Int, sound: LockSound, phrase: ByteArray?, timeoutMs: Long = REQ_TIMEOUT_MS,
+    ): Boolean {
+        val lock = FidAddresses.of("lockFL")
+        return transactParsed(
+            HelperBinderProtocol.TX_LOCK_CHIME,
+            { p ->
+                p.writeInt(mode)
+                p.writeInt(lock.device)
+                p.writeInt(lock.fid)
+                p.writeInt(sound.code)
+                p.writeByteArray(phrase)
+            },
+            timeoutMs = timeoutMs,
+        ) { reply -> reply.dataAvail() >= 4 && reply.readInt() == 0 } ?: false
+    }
+
     override suspend fun hudNaviStatus(status: Int): HudNaviReply? {
         val reply = transact(HelperBinderProtocol.TX_HUD_NAVI_STATUS) { it.writeInt(status) }
             ?.let { (outcome, sdkReturn) -> HudNaviReply(outcome, sdkReturn) }
@@ -1938,6 +1980,8 @@ open class HelperClientImpl @Inject constructor() : HelperClient {
 
         private const val TAG = "HelperClient"
         private const val REQ_TIMEOUT_MS = 2000L
+        /** The whole sound is played inside the call. */
+        private const val LOCK_SOUND_TIMEOUT_MS = 12_000L
         /** The start verbs' answer (dtc scan / erase, tpms read / write, firmware) from a daemon that does not know the code. */
         private const val DTC_SCAN_NOT_HANDLED = -2
         /** Budget for a [writeStatus] beforeSend guard (e.g. DriveModeChannel's terrain speed

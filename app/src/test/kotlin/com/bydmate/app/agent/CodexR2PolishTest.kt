@@ -823,10 +823,11 @@ class CodexR2PolishTest {
             val store = CarPassportStore(settings, places, ruleDao, kindMonitor, gate)
 
             assertTrue(
-                "CarPassportStore did not populate places/rules/model",
+                "CarPassportStore did not populate places/rules/model/currency",
                 waitUntil(2_000L) {
                     val p = store.current()
-                    p.contains("квартира Анны") && p.contains("секрет") && p.contains("Leopard 3")
+                    p.contains("квартира Анны") && p.contains("секрет") && p.contains("Leopard 3") &&
+                        p.contains("BYN")
                 },
             )
 

@@ -34,13 +34,13 @@ internal fun DtcEraseProgress(erase: DtcEraseState) {
     Text(
         stringResource(R.string.tech_dtc_erasing, erase.done, erase.total),
         color = colors.textMuted,
-        fontSize = 12.sp,
+        fontSize = 13.sp,
         modifier = Modifier.padding(vertical = 4.dp),
     )
     if (erase.total > 0) {
         LinearProgressIndicator(
             progress = { (erase.done.toFloat() / erase.total).coerceIn(0f, 1f) },
-            color = colors.accentGreen,
+            color = colors.socGreen,
             trackColor = colors.cardBorder,
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         )
@@ -83,13 +83,13 @@ internal fun EraseConfirm(target: EraseTarget, enabled: Boolean, onConfirm: () -
                         if (target is EraseTarget.Block) R.string.tech_dtc_erase_text_block else R.string.tech_dtc_erase_text_all,
                     ),
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 19.sp,
                 )
                 Text(
                     stringResource(R.string.tech_dtc_erase_warning),
                     color = colors.socYellow,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     lineHeight = 19.sp,
                     modifier = Modifier.padding(top = 12.dp),
                 )
@@ -131,14 +131,14 @@ internal fun EraseResults(erase: DtcEraseState, names: Map<Int, DtcBlockName>) {
     Column(modifier = Modifier.padding(vertical = 4.dp)) {
         verdicts.forEach { (r, verdict) ->
             Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(vertical = 3.dp)) {
-                Text("0x%X".format(r.addr), color = colors.textMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                Text("0x%X".format(r.addr), color = colors.textMuted, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
                 Text(
                     dtcBlockShort(context, names[r.addr] ?: DtcBlockName(DtcBlock.UNKNOWN, r.addr)),
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     modifier = Modifier.padding(horizontal = 10.dp),
                 )
-                Text(stringResource(dtcEraseVerdictText(verdict)), color = dtcEraseVerdictColor(verdict, colors), fontSize = 12.sp)
+                Text(stringResource(dtcEraseVerdictText(verdict)), color = dtcEraseVerdictColor(verdict, colors), fontSize = 13.sp)
             }
         }
     }

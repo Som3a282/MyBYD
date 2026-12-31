@@ -86,6 +86,8 @@ object VoiceCatalog {
         // Mirrors
         VoiceCommandSpec(ON, MIRROR_HEAT) { "后视镜加热" },
         VoiceCommandSpec(OFF, MIRROR_HEAT) { "关闭后视镜加热" },
+        VoiceCommandSpec(CLOSE, MIRROR_FOLD) { "后视镜折叠" },
+        VoiceCommandSpec(OPEN, MIRROR_FOLD) { "后视镜展开" },
         // Steering wheel heat
         VoiceCommandSpec(ON, STEERING_HEAT) { "方向盘加热" },
         VoiceCommandSpec(OFF, STEERING_HEAT) { "关闭方向盘加热" },

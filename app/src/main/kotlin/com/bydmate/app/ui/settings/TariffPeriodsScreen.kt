@@ -39,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -110,7 +109,7 @@ fun TariffPeriodsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         // Header with standard top-left back button; the hint sits on the trailing side.
@@ -129,7 +128,7 @@ fun TariffPeriodsScreen(
             Text(
                 stringResource(R.string.settings_tariff_periods_hint),
                 color = colors.textMuted,
-                fontSize = 11.sp
+                fontSize = 13.sp
             )
         }
         Row(modifier = Modifier.fillMaxWidth().weight(1f)) {
@@ -175,19 +174,19 @@ fun TariffPeriodsScreen(
                             Text(
                                 stringResource(R.string.settings_tariff_period_delete),
                                 color = colors.accentOrange,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                             )
                         }
                     }
                     state.tariffRecalcStatus?.let {
-                        Text(it, color = colors.accentGreen, fontSize = 12.sp, modifier = Modifier.padding(start = 12.dp))
+                        Text(it, color = colors.accent, fontSize = 13.sp, modifier = Modifier.padding(start = 12.dp))
                     }
                     state.tariffPeriodError?.let {
-                        Text(it, color = colors.accentOrange, fontSize = 12.sp, modifier = Modifier.padding(start = 12.dp))
+                        Text(it, color = colors.accentOrange, fontSize = 13.sp, modifier = Modifier.padding(start = 12.dp))
                     }
                     Spacer(modifier = Modifier.weight(1f))
                     TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 14.sp)
+                        Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 15.sp)
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
@@ -195,15 +194,15 @@ fun TariffPeriodsScreen(
                         enabled = draft != null,
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.accentGreen,
-                            contentColor = colors.onAccent,
+                            containerColor = colors.actionFill,
+                            contentColor = colors.onAction,
                         ),
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
                         Text(
                             stringResource(R.string.charges_edit_save_button),
-                            color = colors.onAccent,
-                            fontSize = 14.sp,
+                            color = colors.onAction,
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -228,7 +227,7 @@ fun TariffPeriodsScreen(
                         },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text(stringResource(R.string.charges_edit_save_button), color = colors.accentGreen, fontSize = 14.sp)
+                        Text(stringResource(R.string.charges_edit_save_button), color = colors.accent, fontSize = 15.sp)
                     }
                 }
             },
@@ -238,7 +237,7 @@ fun TariffPeriodsScreen(
                         onClick = { showDatePicker = false },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 14.sp)
+                        Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 15.sp)
                     }
                 }
             },
@@ -285,8 +284,8 @@ private fun PeriodList(
                 ) {
                     Text(
                         periodDateLabel(period.startTs),
-                        color = if (selected) colors.accentGreen else colors.textPrimary,
-                        fontSize = 13.sp,
+                        color = if (selected) colors.accent else colors.textPrimary,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
@@ -298,12 +297,12 @@ private fun PeriodList(
                             period.fuelPricePerLiter, hybrid, stringResource(R.string.dashboard_unit_liters),
                         ),
                         color = colors.textMuted,
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                     )
                 }
             }
             TextButton(onClick = onAdd, modifier = Modifier.padding(top = 4.dp).heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.settings_tariff_period_add), color = colors.accentGreen, fontSize = 13.sp)
+                Text(stringResource(R.string.settings_tariff_period_add), color = colors.accent, fontSize = 14.sp)
             }
         }
         measuredLosses?.takeIf { it.hasAny }?.let { losses ->
@@ -314,7 +313,7 @@ private fun PeriodList(
                     losses.dcPct?.let { "%.0f".format(it) } ?: "—", losses.dcSamples,
                 ),
                 color = colors.textSecondary,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 modifier = Modifier.padding(top = 8.dp, start = 4.dp),
             )
         }
@@ -348,13 +347,13 @@ private fun PeriodForm(
             Text(
                 stringResource(R.string.settings_tariff_period_start_label),
                 color = colors.textSecondary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 modifier = Modifier.widthIn(min = FIELD_LABEL_MIN_WIDTH).padding(end = 12.dp),
             )
             Text(
                 periodDateLabel(period.startTs),
                 color = colors.textPrimary,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(vertical = 8.dp, horizontal = 4.dp),
             )
@@ -397,7 +396,7 @@ private fun PeriodForm(
             Text(
                 stringResource(R.string.settings_tariff_public_ac_hint),
                 color = colors.textMuted,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -420,8 +419,8 @@ private fun PeriodForm(
             ) {
                 Text(
                     stringResource(R.string.egypt_fill_public_prices, EgyptTariffs.PUBLIC_AC, EgyptTariffs.PUBLIC_DC),
-                    color = colors.accentGreen,
-                    fontSize = 13.sp,
+                    color = colors.accent,
+                    fontSize = 14.sp,
                 )
             }
         }
@@ -443,7 +442,7 @@ private fun PeriodForm(
                 Text(
                     stringResource(R.string.settings_fuel_price_hint),
                     color = colors.textMuted,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -472,7 +471,7 @@ private fun PeriodForm(
         Text(
             stringResource(R.string.settings_tariff_loss_hint),
             color = colors.textMuted,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             modifier = Modifier.padding(top = 10.dp),
         )
     }
@@ -511,7 +510,7 @@ private fun PeriodForm(
         Text(
             stringResource(R.string.settings_tariff_trip_desc),
             color = colors.textMuted,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             modifier = Modifier.padding(top = 10.dp),
         )
     }
@@ -523,15 +522,15 @@ private fun RuleChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .heightIn(min = 48.dp)
-            .background(if (selected) colors.accentGreen else colors.cardSurfaceElevated, RoundedCornerShape(8.dp))
+            .background(if (selected) colors.selectedFill else colors.cardSurfaceElevated, RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
-            color = if (selected) colors.onAccent else colors.textSecondary,
-            fontSize = 12.sp,
+            color = if (selected) colors.onSelected else colors.textSecondary,
+            fontSize = 13.sp,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
         )
     }
@@ -560,7 +559,7 @@ private fun NumberField(
         Text(
             label,
             color = colors.textSecondary,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             modifier = Modifier.weight(1f).widthIn(min = FIELD_LABEL_MIN_WIDTH).padding(end = 8.dp),
         )
         OutlinedTextField(
@@ -575,9 +574,9 @@ private fun NumberField(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.textPrimary,
                 unfocusedTextColor = colors.textPrimary,
-                focusedBorderColor = colors.accentGreen,
+                focusedBorderColor = colors.accent,
                 unfocusedBorderColor = colors.cardBorder,
-                cursorColor = colors.accentGreen,
+                cursorColor = colors.accent,
             ),
             singleLine = true,
         )

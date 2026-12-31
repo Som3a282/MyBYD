@@ -277,6 +277,9 @@ private fun dispatchLegacyDomainTransact(code: Int, data: Parcel, reply: Parcel?
 
         HelperBinderProtocol.TX_OFF_WIPER_ARM -> handleOffWiperTransact(data, reply)
 
+        HelperBinderProtocol.TX_LOCK_CHIME -> handleLockChimeTransact(data, reply)
+        HelperBinderProtocol.TX_START_WATCH -> handleStartWatchTransact(reply)
+
         HelperBinderProtocol.TX_HUD_NAVI_STATUS,
         HelperBinderProtocol.TX_HUD_SDK,
         HelperBinderProtocol.TX_WRITE_BUFFER -> handleHudTransact(code, data, reply, env.svc, env.autoIface)

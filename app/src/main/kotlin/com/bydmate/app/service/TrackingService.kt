@@ -124,7 +124,9 @@ class TrackingService : Service(), LocationListener {
     @Inject lateinit var voiceGate: com.bydmate.app.voice.VoiceGate
     @Named("ttsLoadGuard") @Inject lateinit var ttsLoadGuard: com.bydmate.app.voice.AsrLoadGuard
     @Inject lateinit var ttsModelManager: dagger.Lazy<com.bydmate.app.voice.TtsModelManager>
+    @Inject lateinit var voiceController: dagger.Lazy<com.bydmate.app.voice.VoiceController>
     @Inject lateinit var ttsEngine: dagger.Lazy<com.bydmate.app.voice.TtsEngine>
+    @Inject lateinit var meaningModel: dagger.Lazy<com.bydmate.app.voice.MeaningModel>
     @Inject lateinit var audioCapture: com.bydmate.app.voice.AudioCapture
     @Inject lateinit var autoVoiceDuck: com.bydmate.app.voice.AutoVoiceDuck
     @Inject lateinit var hudController: com.bydmate.app.hud.HudController
@@ -142,6 +144,8 @@ class TrackingService : Service(), LocationListener {
     @Inject lateinit var vehicleKindMonitor: com.bydmate.app.data.nativestack.VehicleKindMonitor
     @Inject lateinit var counterSnapshotWriter: com.bydmate.app.data.trips.CounterSnapshotWriter
     @Inject lateinit var lastStateDao: com.bydmate.app.data.local.dao.LastStateDao
+    @Inject lateinit var readyGreeter: com.bydmate.app.voice.ReadyGreeter
+    @Inject lateinit var wakeListener: com.bydmate.app.voice.WakeListener
     @Inject lateinit var dailyBatteryRecorder: com.bydmate.app.data.repository.DailyBatteryRecorder
     @Inject lateinit var cellSnapshotCoordinator: com.bydmate.app.data.repository.CellSnapshotCoordinator
     @Inject lateinit var dashboardBackgroundStore: dagger.Lazy<com.bydmate.app.data.car.DashboardBackgroundStore>
@@ -299,6 +303,8 @@ class TrackingService : Service(), LocationListener {
     internal data class LocationFix(val location: Location, val isLive: Boolean)
 
     companion object {
+        private const val PHRASES_START_MS = 45_000L
+        private const val PHRASES_PAUSE_MS = 2_000L
         private const val TAG = "TrackingService"
         private const val NOTIFICATION_ID = 1
         private const val A11Y_ATTEMPTS_ANDROID10 = 2
@@ -884,6 +890,20 @@ class TrackingService : Service(), LocationListener {
                     // model load. Gated on both toggles so a driver who never speaks (or muted
                     // the replies) does not pay the memory.
                     ttsEngine.get().warmUp()
+                    ttsEngine.get().prepare(com.bydmate.app.voice.VoiceController.howCanIHelp(
+                        com.bydmate.app.voice.VoiceLanguage.fromCode(
+                            getSharedPreferences("voice", Context.MODE_PRIVATE)
+                                .getString(com.bydmate.app.voice.VoiceLanguage.PREF_KEY, null),
+                        ),
+                    ))
+                    serviceScope.launch { speakAheadOfTime() }
+                }
+            }
+            // Ready for the first phrase after the car starts: loading takes longer than saying it.
+            // After the voice, whose first words are the greeting.
+            runCatching {
+                if (voiceGate.isEnabled() && com.bydmate.app.voice.VoicePrewarmPolicy.canPrewarm(this@TrackingService)) {
+                    meaningModel.get().warmUp()
                 }
             }
         }
@@ -936,6 +956,8 @@ class TrackingService : Service(), LocationListener {
         serviceScope.launch { logTelegramSender.get().run() }
         // Car type (EV / DM-i hybrid): cache first, then a read round; the poll tick continues it.
         serviceScope.launch { vehicleKindMonitor.onServiceStart(System.currentTimeMillis()) }
+        readyGreeter.onServiceStart(serviceScope)
+        wakeListener.start()
         // Car model code (AutoType): read once per process, logged for the DTC descriptions
         // and cached for the dashboard car visual.
         serviceScope.launch {
@@ -969,6 +991,7 @@ class TrackingService : Service(), LocationListener {
                 sessionStartedAt = _sessionStartedAt,
                 scope = serviceScope,
             )
+            pushDispatcher.onSnapshot = { runCatching { readyGreeter.onSample(serviceScope, it) } }
             fidPushChannel.batches.collect { pushDispatcher.onBatch(it) }
         }
         // Blind-spot pipeline: idle until the poll below reports the car near the speed
@@ -1070,6 +1093,30 @@ class TrackingService : Service(), LocationListener {
         }
     }
 
+    /** The answers the assistant gives every day, made one by one while nobody waits, once per voice. */
+    private suspend fun speakAheadOfTime() {
+        val prefs = getSharedPreferences("voice", Context.MODE_PRIVATE)
+        val language = com.bydmate.app.voice.VoiceLanguage.fromCode(
+            prefs.getString(com.bydmate.app.voice.VoiceLanguage.PREF_KEY, null),
+        )
+        val both = prefs.getBoolean(com.bydmate.app.di.VoiceModule.KEY_BOTH_LANGUAGES, false)
+        val persona = com.bydmate.app.voice.AgentPersona.fromId(prefs.getString("agent_persona", null))
+        kotlinx.coroutines.delay(PHRASES_START_MS)
+        val other = if (language == com.bydmate.app.voice.VoiceLanguage.AR) com.bydmate.app.voice.VoiceLanguage.EN
+            else com.bydmate.app.voice.VoiceLanguage.AR
+        val fixed = (if (both) listOf(language, other) else listOf(language))
+            .flatMap { com.bydmate.app.voice.SpokenPhrases.fixed(it, persona) }
+        val phrases = readyGreeter.phrases() + fixed
+        // Twice: a phrase that stepped aside for a conversation gets another turn.
+        (phrases + phrases).forEach {
+            // Never while someone talks to the assistant: the voice makes one thing at a time.
+            while (voiceController.get().sessionActive() || ttsEngine.get().speaking.value || !ttsEngine.get().prepare(it)) {
+                kotlinx.coroutines.delay(PHRASES_PAUSE_MS)
+            }
+            kotlinx.coroutines.delay(PHRASES_PAUSE_MS)
+        }
+    }
+
     /**
      * Reads the firmware's fid catalog and re-registers the subscriptions if it moved any of
      * their addresses. On its own IO coroutine, because it ends in a probe round on the car
@@ -1136,8 +1183,9 @@ class TrackingService : Service(), LocationListener {
         val coldBoot = AutostartTrace.serviceColdBoot(
             android.os.Build.VERSION.SDK_INT, intent != null, intent?.getBooleanExtra(AutostartTrace.KEY_COLD_BOOT, false) == true)
         val quickBootOff = AutostartTrace.isQuickBootOffNow()
-        Trace.event(TraceArea.APP, "service-trigger",
-            "trigger" to AutostartTrace.startTrigger(intent != null, intent?.getStringExtra(AutostartTrace.EXTRA_TRIGGER)),
+        val trigger = AutostartTrace.startTrigger(intent != null, intent?.getStringExtra(AutostartTrace.EXTRA_TRIGGER))
+        readyGreeter.onStartTrigger(serviceScope, trigger)
+        Trace.event(TraceArea.APP, "service-trigger", "trigger" to trigger,
             "n" to n, "cold_boot" to coldBoot, "quickboot_off" to quickBootOff)
         val wasArmed = coldBootGuard.armed
         val interactive = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
@@ -1370,6 +1418,7 @@ class TrackingService : Service(), LocationListener {
         Trace.event(TraceArea.APP, "service-stop")
         com.bydmate.app.ui.widget.WidgetController.detach("service_destroy")
         ChainLog.append(this, "TrackingService onDestroy")
+        runCatching { wakeListener.stop() }
         pollingJob?.cancel()
         hudController.stop()
         ConsumptionAggregator.reset()
@@ -1552,6 +1601,8 @@ class TrackingService : Service(), LocationListener {
             runCatching { tripRecorder.reconcileColdStart() }
                 .onFailure { Log.w(TAG, "Cold-start reconciliation failed", it) }
 
+            // The app starts with the head unit, which mostly means somebody just opened the car.
+            sharedAdaptiveLoop.wakeUp()
             sharedAdaptiveLoop.start(serviceScope)
 
             launch {
@@ -1582,6 +1633,8 @@ class TrackingService : Service(), LocationListener {
                     _lastData.value = data
                     lastDataAtMs = System.currentTimeMillis()
                     lastSample = sample
+                    runCatching { readyGreeter.onSample(serviceScope, data) }
+                        .onFailure { Log.w(TAG, "greeting tick failed", it) }
                     blindSpotController.onPollSnapshot(data)
                     beltProbeLog.onSnapshot(data)
                     probeBatteryCurrent(data)
@@ -2084,6 +2137,8 @@ class TrackingService : Service(), LocationListener {
     private val screenWakeReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             cameraStateMonitor.onScreenWake()
+            sharedAdaptiveLoop.wakeUp()
+            readyGreeter.onScreenOn(serviceScope)
             serviceScope.launch { ensureStarServiceRunning("wake:${intent?.action}") }
             serviceScope.launch { notificationListenerGrant.ensure("wake:${intent?.action}") }
             // Trigger 4: the wireless-debugging dialog can only be confirmed on an awake screen,
@@ -2099,6 +2154,7 @@ class TrackingService : Service(), LocationListener {
     // A no-op unless the cold-boot guard is armed: a normal drive with a dark screen is not touched.
     private val screenOffReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
+            readyGreeter.onScreenOff()
             if (!coldBootGuard.armed) return
             val interactive = (getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
             val quickBootOff = AutostartTrace.isQuickBootOffNow()

@@ -71,7 +71,7 @@ private val PrimaryCtaHeight = 52.dp
 private val CloseHitbox = 56.dp
 private val CloseCircle = 48.dp
 private val IconSize = 24.dp
-private val RadiusCard = 12.dp
+private val RadiusCard = 26.dp
 private val RadiusField = 10.dp
 private val RadiusPill = 99.dp
 private const val LARGE_FONT_SCALE = 1.25f
@@ -242,8 +242,8 @@ fun BydPrimaryButton(
     destructive: Boolean = false,
 ) {
     val colors = BydTheme.colors
-    val container = if (destructive) colors.socRed else colors.accentGreen
-    val content = if (destructive) colors.onDanger else colors.onAccent
+    val container = if (destructive) colors.socRed else colors.actionFill
+    val content = if (destructive) colors.onDanger else colors.onAction
     Button(
         onClick = onClick,
         enabled = enabled,
@@ -300,7 +300,6 @@ fun BydSecondaryButton(
             disabledContainerColor = colors.cardSurfaceElevated.copy(alpha = 0.5f),
             disabledContentColor = colors.textMuted,
         ),
-        border = BorderStroke(1.dp, colors.cardBorder),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         modifier = modifier
             .heightIn(min = TouchTargetMin)
@@ -326,7 +325,7 @@ fun BydSecondaryButton(
 }
 
 /**
- * Single-select pill chip (>= 48 dp height) with WCAG-verified [BydColors.onAccent] contrast when selected.
+ * Single-select pill chip (>= 48 dp height) with WCAG-verified [BydColors.onSelected] contrast when selected.
  */
 @Composable
 fun BydSegmentedChip(
@@ -339,9 +338,9 @@ fun BydSegmentedChip(
 ) {
     val colors = BydTheme.colors
     val shape = RoundedCornerShape(RadiusPill)
-    val bg = if (selected) colors.accentGreen else colors.cardSurfaceElevated
-    val fg = if (selected) colors.onAccent else colors.textSecondary
-    val borderColor = if (selected) colors.accentGreen else colors.cardBorder
+    val bg = if (selected) colors.selectedFill else colors.cardSurfaceElevated
+    val fg = if (selected) colors.onSelected else colors.textSecondary
+    val borderColor = if (selected) colors.selectedFill else colors.cardSurfaceElevated
 
     Surface(
         shape = shape,
@@ -422,7 +421,7 @@ fun <T> BydDropdownField(
                     .alpha(if (enabled) 1f else 0.45f)
                     .clip(shape)
                     .background(colors.cardSurface)
-                    .border(1.dp, if (expanded) colors.accentGreen else colors.cardBorder, shape)
+                    .border(1.dp, if (expanded) colors.accent else colors.cardBorder, shape)
                     .semantics(mergeDescendants = true) {
                         role = Role.DropdownList
                         contentDescription = accessibilityLabel
@@ -464,7 +463,7 @@ fun <T> BydDropdownField(
                                 Text(
                                     text = optionLabel(item),
                                     style = MaterialTheme.typography.bodyLarge,
-                                    color = if (selectedItem) colors.accentGreen else colors.textPrimary,
+                                    color = if (selectedItem) colors.accent else colors.textPrimary,
                                     fontWeight = if (selectedItem) FontWeight.SemiBold else FontWeight.Normal,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
@@ -476,7 +475,7 @@ fun <T> BydDropdownField(
                             },
                             modifier = Modifier
                                 .heightIn(min = TouchTargetMin)
-                                .background(if (selectedItem) colors.accentGreenBg else Color.Transparent),
+                                .background(if (selectedItem) colors.accentBg else Color.Transparent),
                         )
                     }
                 }
@@ -578,7 +577,7 @@ fun SummaryTile(
             Text(
                 text = value,
                 style = MaterialTheme.typography.titleMedium,
-                color = if (accentValue) colors.accentGreen else colors.textPrimary,
+                color = if (accentValue) colors.accent else colors.textPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -596,7 +595,7 @@ fun SummaryTile(
                 Text(
                     text = actionLabel,
                     style = MaterialTheme.typography.labelLarge,
-                    color = colors.accentGreen,
+                    color = colors.accent,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 4.dp),
@@ -715,8 +714,8 @@ fun OptionCardGrid(
             ) {
                 rowItems.forEach { item ->
                     val isSelected = item.id == selectedId
-                    val bg = if (isSelected) colors.accentGreenBg else colors.cardSurfaceElevated
-                    val border = if (isSelected) colors.accentGreenBorder else colors.cardBorder
+                    val bg = if (isSelected) colors.accentBg else colors.cardSurfaceElevated
+                    val border = if (isSelected) colors.accentBorder else colors.cardBorder
                     val borderWidth = if (isSelected) 1.5.dp else 1.dp
 
                     Surface(
@@ -746,14 +745,14 @@ fun OptionCardGrid(
                                     Icon(
                                         imageVector = item.icon,
                                         contentDescription = null,
-                                        tint = if (isSelected) colors.accentGreen else colors.textSecondary,
+                                        tint = if (isSelected) colors.accent else colors.textSecondary,
                                         modifier = Modifier.size(IconSize),
                                     )
                                 }
                                 Text(
                                     text = item.title,
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = if (isSelected) colors.accentGreen else colors.textPrimary,
+                                    color = if (isSelected) colors.accent else colors.textPrimary,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false),
@@ -762,13 +761,13 @@ fun OptionCardGrid(
                                     Text(
                                         text = item.badge,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = if (isSelected) colors.accentGreen else colors.textSecondary,
+                                        color = if (isSelected) colors.accent else colors.textSecondary,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier
                                             .border(
                                                 1.dp,
-                                                if (isSelected) colors.accentGreenBorder else colors.cardBorder,
+                                                if (isSelected) colors.accentBorder else colors.cardBorder,
                                                 RoundedCornerShape(RadiusPill),
                                             )
                                             .padding(horizontal = 8.dp, vertical = 2.dp),

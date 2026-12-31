@@ -26,15 +26,15 @@ class BydColorsContrastTest {
     }
 
     @Test
-    fun `dark and light palettes match approved mock anchors`() {
+    fun `dark and light palettes keep the car's own colours`() {
         assertFalse(DarkBydColors.isLight)
         assertTrue(LightBydColors.isLight)
 
-        assertEquals(Color(0xFF0A1628), DarkBydColors.navyDark)
-        assertEquals(Color(0xFFE8EEF5), LightBydColors.navyDark)
+        assertEquals(Color(0xFF0A1016), DarkBydColors.navyDark)
+        assertEquals(Color(0xFFF1F3F5), LightBydColors.navyDark)
         assertEquals(Color(0xFFFFFFFF), LightBydColors.cardSurface)
-        assertEquals(Color(0xFF4ADE80), DarkBydColors.accentGreen)
-        assertEquals(Color(0xFF15803D), LightBydColors.accentGreen)
+        assertEquals(Color(0xFF74ADEE), DarkBydColors.accent)
+        assertEquals(Color(0xFF1F5FA8), LightBydColors.accent)
     }
 
     @Test
@@ -48,13 +48,17 @@ class BydColorsContrastTest {
     }
 
     private fun assertPaletteContrast(paletteName: String, colors: BydColors) {
-        assertWcagAa("$paletteName onAccent on accentGreen", colors.onAccent, colors.accentGreen)
+        assertWcagAa("$paletteName onAccent on accent", colors.onAccent, colors.accent)
+        assertWcagAa("$paletteName onAction on actionFill", colors.onAction, colors.actionFill)
+        assertWcagAa("$paletteName onSelected on selectedFill", colors.onSelected, colors.selectedFill)
+        assertWcagAa("$paletteName accent on background", colors.accent, colors.navyDark)
+        assertWcagAa("$paletteName textSecondary on background", colors.textSecondary, colors.navyDark)
         assertWcagAa("$paletteName onDanger on socRed", colors.onDanger, colors.socRed)
         assertWcagAa("$paletteName textPrimary on cardSurface", colors.textPrimary, colors.cardSurface)
         assertWcagAa("$paletteName textPrimary on cardSurfaceElevated", colors.textPrimary, colors.cardSurfaceElevated)
         assertWcagAa("$paletteName textPrimary on navyDark", colors.textPrimary, colors.navyDark)
         assertWcagAa("$paletteName textSecondary on cardSurface", colors.textSecondary, colors.cardSurface)
         assertWcagAa("$paletteName textSecondary on cardSurfaceElevated", colors.textSecondary, colors.cardSurfaceElevated)
-        assertWcagAa("$paletteName accentGreen on cardSurface", colors.accentGreen, colors.cardSurface)
+        assertWcagAa("$paletteName accent on cardSurface", colors.accent, colors.cardSurface)
     }
 }

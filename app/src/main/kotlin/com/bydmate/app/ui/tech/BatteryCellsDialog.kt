@@ -46,7 +46,6 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -146,7 +145,7 @@ internal fun BatteryCellsDialog(onDismiss: () -> Unit, viewModel: BatteryCellsVi
                             Text(
                                 stringResource(R.string.cells_unavailable),
                                 color = colors.textSecondary,
-                                fontSize = 14.sp,
+                                fontSize = 15.sp,
                                 lineHeight = 20.sp,
                                 textAlign = TextAlign.Center,
                             )
@@ -221,7 +220,7 @@ private fun CellTile(
     val colors = BydTheme.colors
     val shape = RoundedCornerShape(7.dp)
     val (bg, border, valueColor) = when (level) {
-        CellTileLevel.OK -> Triple(colors.accentGreenBg, colors.accentGreenBorder, colors.textPrimary)
+        CellTileLevel.OK -> Triple(colors.socGreenBg, colors.socGreenBorder, colors.textPrimary)
         CellTileLevel.WARN -> Triple(colors.socYellowBg, colors.socYellowBorder, colors.socYellow)
         CellTileLevel.CRIT -> Triple(colors.socRedBg, colors.socRedBorder, colors.socRed)
         CellTileLevel.NEUTRAL -> Triple(colors.navyMid, colors.cardBorder, colors.textPrimary)
@@ -235,14 +234,14 @@ private fun CellTile(
             .padding(horizontal = 6.dp, vertical = 3.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            MonoText("#$index1Based", colors.textMuted, 9.sp, Modifier.weight(1f))
+            MonoText("#$index1Based", colors.textMuted, 12.sp, Modifier.weight(1f))
             when (marker) {
-                Marker.MIN -> MonoText("▼", if (level == CellTileLevel.CRIT) colors.socRed else colors.accentBlue, 9.sp, bold = true)
-                Marker.MAX -> MonoText("▲", colors.accentGreen, 9.sp, bold = true)
+                Marker.MIN -> MonoText("▼", if (level == CellTileLevel.CRIT) colors.socRed else colors.accentBlue, 12.sp, bold = true)
+                Marker.MAX -> MonoText("▲", colors.socGreen, 12.sp, bold = true)
                 null -> Unit
             }
         }
-        MonoText(if (mv > 0) "%.3f".format(mv / 1000.0) else DASH, valueColor, 12.sp, bold = true)
+        MonoText(if (mv > 0) "%.3f".format(mv / 1000.0) else DASH, valueColor, 13.sp, bold = true)
     }
 }
 
@@ -254,7 +253,7 @@ private fun RowScope.HeaderSummary(eval: PackEvaluation, tempsC: List<Int>) {
         !honest -> colors.textPrimary
         eval.deltaMv >= CellAnalyzer.SPREAD_CRIT_MV -> colors.socRed
         eval.deltaMv >= CellAnalyzer.SPREAD_WARN_MV -> colors.socYellow
-        else -> colors.accentGreen
+        else -> colors.socGreen
     }
     val minColor = when (eval.tileLevels.getOrNull(eval.minCellIndex1Based - 1)) {
         CellTileLevel.CRIT -> colors.socRed
@@ -267,7 +266,7 @@ private fun RowScope.HeaderSummary(eval: PackEvaluation, tempsC: List<Int>) {
         SummaryItem("Δ", stringResource(R.string.tech_value_mv, eval.deltaMv), deltaColor, null)
         val sensors = tempsC.filter { it != CellStreamProtocol.TEMP_MISSING }
         if (sensors.isNotEmpty()) {
-            MonoText(stringResource(R.string.cells_temp_range, sensors.min(), sensors.max()), colors.textPrimary, 13.sp, bold = true)
+            MonoText(stringResource(R.string.cells_temp_range, sensors.min(), sensors.max()), colors.textPrimary, 14.sp, bold = true)
         }
     }
 }
@@ -276,9 +275,9 @@ private fun RowScope.HeaderSummary(eval: PackEvaluation, tempsC: List<Int>) {
 private fun SummaryItem(label: String, value: String, valueColor: Color, cell: String?) {
     val colors = BydTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
-        Text(label, color = colors.textMuted, fontSize = 11.sp, maxLines = 1, softWrap = false)
-        MonoText(value, valueColor, 13.sp, bold = true)
-        cell?.let { MonoText(it, colors.textMuted, 11.sp) }
+        Text(label, color = colors.textMuted, fontSize = 13.sp, maxLines = 1, softWrap = false)
+        MonoText(value, valueColor, 14.sp, bold = true)
+        cell?.let { MonoText(it, colors.textMuted, 13.sp) }
     }
 }
 
@@ -290,7 +289,7 @@ private fun CellDetailStrip(detail: CellDetail, eval: PackEvaluation?, batTempMi
         eval?.honestConditions != true -> colors.accentBlue
         abs(detail.deviationMv) > CellAnalyzer.TILE_CRIT_MV -> colors.socRed
         abs(detail.deviationMv) >= warnMv -> colors.socYellow
-        else -> colors.accentGreen
+        else -> colors.socGreen
     }
     val points = detail.series
     val trend = when {
@@ -320,10 +319,10 @@ private fun CellDetailStrip(detail: CellDetail, eval: PackEvaluation?, batTempMi
             MonoText(
                 stringResource(R.string.cells_cell_detail, detail.cellIndex1Based, detail.voltageMv / 1000.0, detail.deviationMv),
                 colors.textPrimary,
-                13.sp,
+                14.sp,
                 bold = true,
             )
-            Text(trend, color = colors.textSecondary, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(trend, color = colors.textSecondary, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (points.size < 2) {
             Spacer(modifier = Modifier.weight(1f))
@@ -395,8 +394,8 @@ private fun TemperatureStrip(tempsC: List<Int>) {
                         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.Bottom,
                     ) {
-                        MonoText("#${i + 1}", colors.textMuted, 9.sp)
-                        MonoText(if (missing) DASH else "$t°", valueColor, 12.sp, bold = true)
+                        MonoText("#${i + 1}", colors.textMuted, 12.sp)
+                        MonoText(if (missing) DASH else "$t°", valueColor, 13.sp, bold = true)
                     }
                 }
             }
@@ -410,7 +409,6 @@ private fun MonoText(text: String, color: Color, size: TextUnit, modifier: Modif
         text,
         color = color,
         fontSize = size,
-        fontFamily = FontFamily.Monospace,
         fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal,
         maxLines = 1,
         softWrap = false,
@@ -425,13 +423,13 @@ private fun verdictLine(state: BatteryCellsUiState, colors: BydColors): Pair<Str
     if (state.phase == CellsPhase.COLLECTING) return stringResource(R.string.cells_verdict_collecting) to colors.textSecondary
     val eval = state.evaluation ?: return null to colors.textSecondary
     return when (eval.verdict) {
-        PackVerdictKind.OK -> stringResource(R.string.cells_verdict_ok) to colors.accentGreen
+        PackVerdictKind.OK -> stringResource(R.string.cells_verdict_ok) to colors.socGreen
         PackVerdictKind.WARN_SPREAD -> stringResource(R.string.cells_verdict_warn_spread, eval.deltaMv) to colors.socYellow
         PackVerdictKind.CRIT_SPREAD -> stringResource(R.string.cells_verdict_crit_spread, eval.deltaMv) to colors.socRed
         PackVerdictKind.PERSISTENT_LAGGARD -> {
             val lag = eval.topLaggard
             if (lag == null) {
-                stringResource(R.string.cells_verdict_ok) to colors.accentGreen
+                stringResource(R.string.cells_verdict_ok) to colors.socGreen
             } else {
                 stringResource(R.string.cells_verdict_laggard, lag.cellIndex1Based, lag.timesLow, lag.snapshots) to colors.socYellow
             }

@@ -28,7 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material.icons.outlined.Place
@@ -47,7 +47,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,7 +85,7 @@ fun AutomationScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+                .background(colors.navyDark)
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
             // Header: title and filters on the left; «Места» / «Журнал», a divider, then «Импорт» /
@@ -120,10 +119,10 @@ fun AutomationScreen(
                     HeaderOutlinedButton(stringResource(R.string.automation_import_button), Icons.Outlined.FileOpen) { viewModel.openImport() }
                     Button(
                         onClick = { viewModel.openNewRule() },
-                        colors = ButtonDefaults.buttonColors(containerColor = colors.accentGreen, contentColor = colors.onAccent),
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                    ) { Text(stringResource(R.string.automation_create_button), fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+                        colors = ButtonDefaults.buttonColors(containerColor = colors.actionFill, contentColor = colors.onAction),
+                        shape = CircleShape,
+                        contentPadding = PaddingValues(horizontal = 20.dp),
+                    ) { Text(stringResource(R.string.automation_create_button), fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
                     ViewModeToggle(state.viewMode, viewModel::setViewMode)
                 }
             }

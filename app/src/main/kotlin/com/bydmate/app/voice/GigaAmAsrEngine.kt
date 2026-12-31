@@ -95,7 +95,7 @@ private class RealRecognizerHandle(modelManager: GigaAmModelManager) : Recognize
 }
 
 private class RealVadHandle(modelManager: GigaAmModelManager) : VadHandle {
-    // Trade-off: minSilenceDuration=0.8s finalizes an utterance ~0.55s later than the sherpa-onnx
+    // Trade-off: minSilenceDuration=0.6s finalizes an utterance ~0.35s later than the sherpa-onnx
     // default (0.25s), a deliberate cost to stop mid-sentence splits (field defect APK 335).
     private val vad = Vad(
         config = VadModelConfig(
@@ -164,6 +164,7 @@ private class NoiseGate {
  *  leak or clobber a VAD handle. With [warmVad] that per-collection VAD is built ahead of the
  *  session instead of on its path (see spareVad), while [requireWarmBeforeListening] independently
  *  controls whether cold-start PTT waits in the "thinking" prewarm state (Android 10 head units). */
+@Suppress("TooManyFunctions")
 internal class GigaAmAsrEngine @Suppress("LongParameterList") constructor(
     private val modelManager: GigaAmModelManager,
     private val recognizerFactory: () -> RecognizerHandle = {
@@ -183,7 +184,13 @@ internal class GigaAmAsrEngine @Suppress("LongParameterList") constructor(
     private val integrityExecutor: Executor = Executor { task ->
         thread(name = "gigaam-integrity", isDaemon = true) { task.run() }
     },
-) : ContinuousAsr {
+    /** The other language's recognizer while "English and Arabic together" is on. */
+    private val second: () -> SecondOpinion? = { null },
+) : ContinuousAsr, SecondOpinion {
+
+    override fun decode(samples: FloatArray): String = if (isReady()) obtainRecognizer().decode(samples) else ""
+
+    override fun quickText(samples: FloatArray): String = decode(samples)
 
     // A tripped guard means the last loads aborted the whole process from native code
     // (corrupt .onnx/.tzf): reporting not-ready blocks every load path (warmUp and transcribe
@@ -216,8 +223,13 @@ internal class GigaAmAsrEngine @Suppress("LongParameterList") constructor(
 
     /** Pre-builds the cached recognizer so the first PTT's transcribe() starts the mic immediately
      *  instead of waiting on model load. With [warmVad] also builds the spare VAD. */
-    @Synchronized
     override fun warmUp() {
+        warmUpOwn()
+        runCatching { second()?.warmUp() }
+    }
+
+    @Synchronized
+    private fun warmUpOwn() {
         if (!isReady()) return
         val recognizer = runCatching { obtainRecognizer() }
         if (warmVad && recognizer.isSuccess && spareVad == null) runCatching { spareVad = buildVad() }
@@ -335,7 +347,7 @@ internal class GigaAmAsrEngine @Suppress("LongParameterList") constructor(
             Trace.event(TraceArea.VOICE, "vad-ready", "ms" to vadMs, "prebuilt" to (spare != null))
             if (warmVad) prewarmNextVad()
             val preRoll = if (preRollMs > 0) SpeechPreRoll(preRollMs * SAMPLE_RATE / 1000) else null
-            collectFrames(pcm, vad, preRoll, noise) { segment -> decodeSegment(segment, recognizer) }
+            collectFrames(pcm, vad, preRoll, noise) { segment -> decodeSegment(segment, recognizer, second()) }
         } finally {
             noise.summary()
             vad.close()   // recognizer intentionally NOT closed: cached for the next session
@@ -352,7 +364,7 @@ internal class GigaAmAsrEngine @Suppress("LongParameterList") constructor(
         // speech onsets ("лышишь меня"); default minSilenceDuration=0.25s split phrases
         // mid-sentence ("в том это где").
         internal const val VAD_THRESHOLD = 0.4f
-        internal const val VAD_MIN_SILENCE_SEC = 0.8f
+        internal const val VAD_MIN_SILENCE_SEC = 0.6f // 0.8 felt slow to the owner
         internal const val VAD_MIN_SPEECH_SEC = 0.25f
         internal const val VAD_MAX_SPEECH_SEC = 15.0f
     }
@@ -418,7 +430,13 @@ private fun popSegment(vad: VadHandle, preRoll: SpeechPreRoll?): FloatArray {
 private fun decodeSegment(
     segment: FloatArray,
     recognizer: RecognizerHandle,
+    second: SecondOpinion?,
 ): ContinuousAsrEvent? {
     val text = recognizer.decode(segment)
+    if (second != null) {
+        val other by lazy { runCatching { second.decode(segment) }.getOrDefault("") }
+        if (text.isBlank() && other.isBlank()) return null
+        return ContinuousAsrEvent.Utterance(text) { other }
+    }
     return text.takeIf { it.isNotBlank() }?.let { ContinuousAsrEvent.Utterance(it) }
 }

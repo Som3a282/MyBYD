@@ -1263,7 +1263,8 @@ internal fun isSpeedGatedAction(action: ActionDef): Boolean = when (action.kind)
     "param" -> ActionDispatcher.isWindowOpenCommand(action.command) ||
         ActionDispatcher.isSunroofOpenCommand(action.command) ||
         ActionDispatcher.isFrontTrunkOpenCommand(action.command) ||
-        ActionDispatcher.isDoorUnlockCommand(action.command)
+        ActionDispatcher.isDoorUnlockCommand(action.command) ||
+        ActionDispatcher.isMirrorFoldCommand(action.command)
     "toggle" -> action.payload in SPEED_GATED_TOGGLES
     else -> false
 }

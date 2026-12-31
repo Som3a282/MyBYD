@@ -117,9 +117,9 @@ import com.bydmate.app.ui.theme.BydTheme
 
 // --- Rule list: rows and cards ---
 
-private val RULE_CARD_SHAPE = RoundedCornerShape(12.dp)
+private val RULE_CARD_SHAPE = RoundedCornerShape(16.dp)
 /** Card and row buttons: 20dp icon over a 14sp label, no frame. */
-internal val ACTION_LABEL_STYLE = TextStyle(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
+internal val ACTION_LABEL_STYLE = TextStyle(fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold)
 /** A labeled list button: at least this wide, else its label plus 8dp each side. */
 private val ROW_CELL_MIN = 56.dp
 private val ROW_CELL_PADDING = 8.dp
@@ -155,8 +155,7 @@ internal fun ruleActions(
 
 private fun RuleAction.contentColor(colors: BydColors): Color = when {
     !enabled -> colors.textMuted
-    destructive -> colors.accentOrange
-    else -> colors.accentGreen
+    else -> colors.textSecondary
 }
 
 /** Widths of [labels] on one line at the current text size. */
@@ -258,7 +257,7 @@ internal fun RuleStatusKind.icon(): ImageVector = when (this) {
 }
 
 internal fun RuleStatusKind.color(colors: BydColors): Color = when (this) {
-    RuleStatusKind.OK -> colors.accentGreen
+    RuleStatusKind.OK -> colors.socGreen
     RuleStatusKind.CANCELLED, RuleStatusKind.SKIPPED -> colors.accentOrange
     RuleStatusKind.ERROR -> colors.socRed
     RuleStatusKind.NEVER -> colors.textSecondary
@@ -288,7 +287,7 @@ private fun RuleStatusChip(rule: RuleEntity, last: RuleLogEntity?, onClick: () -
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(status.kind.icon(), null, tint = status.kind.color(colors), modifier = Modifier.size(18.dp))
-        Text(status.text, fontSize = 14.sp, lineHeight = 18.sp, color = colors.textSecondary)
+        Text(status.text, fontSize = 15.sp, lineHeight = 18.sp, color = colors.textSecondary)
         Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = colors.textSecondary, modifier = Modifier.size(18.dp))
     }
 }
@@ -300,8 +299,8 @@ private fun RuleDot(enabled: Boolean) {
         modifier = Modifier
             .size(8.dp)
             .clip(CircleShape)
-            .background(if (enabled) colors.accentGreen else Color.Transparent)
-            .border(1.5.dp, if (enabled) colors.accentGreen else colors.textSecondary, CircleShape)
+            .background(if (enabled) colors.socGreen else Color.Transparent)
+            .border(1.5.dp, if (enabled) colors.socGreen else colors.textSecondary, CircleShape)
     )
 }
 
@@ -332,10 +331,6 @@ private fun RuleContainer(
             containerColor = if (rule.enabled) colors.cardSurface else colors.cardSurface.copy(alpha = 0.55f)
         ),
         shape = RULE_CARD_SHAPE,
-        border = androidx.compose.foundation.BorderStroke(
-            1.5.dp,
-            if (rule.enabled) colors.accentGreen.copy(alpha = 0.25f) else colors.cardBorder
-        ),
         content = content,
     )
 }
@@ -504,33 +499,17 @@ internal fun HeaderLayout(content: @Composable () -> Unit) {
 /** Two-button list/grid switch at the right end of the header: 48x40dp each, 48dp to touch. */
 @Composable
 internal fun ViewModeToggle(mode: RuleViewMode, onChange: (RuleViewMode) -> Unit) {
-    val colors = BydTheme.colors
-    val shape = RoundedCornerShape(8.dp)
     Box(Modifier.height(48.dp)) {
         Row {
             ViewModeCell(
                 Icons.AutoMirrored.Outlined.ViewList, stringResource(R.string.automation_view_list),
-                mode == RuleViewMode.LIST, RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp),
+                mode == RuleViewMode.LIST, CircleShape,
             ) { onChange(RuleViewMode.LIST) }
             ViewModeCell(
                 Icons.Outlined.GridView, stringResource(R.string.automation_view_grid),
-                mode == RuleViewMode.GRID, RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp),
+                mode == RuleViewMode.GRID, CircleShape,
             ) { onChange(RuleViewMode.GRID) }
         }
-        // The outline and the middle line are drawn over the 40dp visible part only.
-        Box(
-            Modifier
-                .matchParentSize()
-                .padding(vertical = 4.dp)
-                .border(1.5.dp, colors.cardBorder, shape)
-        )
-        Box(
-            Modifier
-                .align(Alignment.Center)
-                .width(1.5.dp)
-                .height(40.dp)
-                .background(colors.cardBorder)
-        )
     }
 }
 
@@ -542,10 +521,10 @@ private fun ViewModeCell(icon: ImageVector, label: String, selected: Boolean, sh
             .size(48.dp)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(vertical = 4.dp)
-            .background(if (selected) colors.accentGreenBg else Color.Transparent, shape),
+            .background(if (selected) colors.selectedFill else Color.Transparent, shape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, label, tint = if (selected) colors.accentGreen else colors.textSecondary, modifier = Modifier.size(22.dp))
+        Icon(icon, label, tint = if (selected) colors.onSelected else colors.textSecondary, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -554,13 +533,11 @@ internal fun HeaderOutlinedButton(label: String, icon: androidx.compose.ui.graph
     val colors = BydTheme.colors
     Button(
         onClick = onClick,
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.textSecondary),
-        shape = RoundedCornerShape(8.dp),
-        contentPadding = PaddingValues(horizontal = 14.dp),
-        // On the 40dp button itself, not around its 48dp touch area.
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, colors.cardBorder),
+        colors = ButtonDefaults.buttonColors(containerColor = colors.cardSurfaceElevated, contentColor = colors.textPrimary),
+        shape = CircleShape,
+        contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
-        Text(label, fontSize = 14.sp)
+        Text(label, fontSize = 15.sp)
         if (icon != null) {
             Spacer(Modifier.width(6.dp))
             Icon(icon, null, modifier = Modifier.size(18.dp))

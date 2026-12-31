@@ -70,6 +70,9 @@ object VoiceModule {
     // Enabled on every Android SDK so Silero VAD's onset latency never clips the first syllable.
     private const val SPEECH_PRE_ROLL_MS = 400
 
+    /** Option "English and Arabic together". */
+    internal const val KEY_BOTH_LANGUAGES = "both_languages"
+
     /** Direct offline-engine builder, kept as a non-Hilt entry point for the head-unit tests. */
     fun provideContinuousAsr(mm: GigaAmModelManager, guard: AsrLoadGuard): ContinuousAsr =
         GigaAmAsrEngine(
@@ -88,10 +91,23 @@ object VoiceModule {
     ): ContinuousAsr {
         val prefs = { ctx.getSharedPreferences("voice", Context.MODE_PRIVATE) }
         val language = { VoiceLanguage.fromCode(prefs().getString(VoiceLanguage.PREF_KEY, null)) }
+        val seconds = java.util.concurrent.ConcurrentHashMap<AsrModelSpec, GigaAmAsrEngine>()
+        val second: () -> GigaAmAsrEngine? = {
+            language().pair()?.takeIf { prefs().getBoolean(KEY_BOTH_LANGUAGES, false) }
+                ?.let(models::runnableSpec)
+                ?.let { spec -> seconds.getOrPut(spec) { GigaAmAsrEngine(models.manager(spec), loadGuard = guard) } }
+                ?.takeIf { it.isReady() }
+        }
         return LanguageRoutedAsr(
             language = language,
             runnable = models::runnableSpec,
-            engineFor = { spec -> provideContinuousAsr(models.manager(spec), guard) },
+            engineFor = { spec ->
+                GigaAmAsrEngine(
+                    models.manager(spec), loadGuard = guard, warmVad = true,
+                    requireWarmBeforeListening = LegacyHeadUnit.isAndroid10, preRollMs = SPEECH_PRE_ROLL_MS,
+                    second = second,
+                )
+            },
         )
     }
 
@@ -130,6 +146,7 @@ object VoiceModule {
             marker = marker,
             loadGuard = ttsGuard,
             voiceLanguage = { VoiceLanguage.fromCode(prefs().getString(VoiceLanguage.PREF_KEY, null)) },
+            store = com.bydmate.app.voice.PhraseStore(java.io.File(ctx.filesDir, "spoken")),
         )
         // Tells the driver why the online voice went quiet, once per voice and reason.
         val failureNotifier = OnlineTtsFailureNotifier { kind, spokenOffline ->
@@ -253,6 +270,13 @@ object VoiceModule {
         override fun closeAfterCommand(): Boolean =
             ctx.getSharedPreferences("voice", Context.MODE_PRIVATE)
                 .getBoolean("close_after_command", false)
+        override fun seatAware(): Boolean =
+            ctx.getSharedPreferences("voice", Context.MODE_PRIVATE)
+                .getBoolean(AudioCapture.KEY_SEAT_AWARE, false)
+        override fun wakeWord(): Boolean =
+            ctx.getSharedPreferences("voice", Context.MODE_PRIVATE)
+                .getBoolean(AudioCapture.KEY_WAKE_WORD, false)
+        override fun spokenPrompt(): Boolean = true
     }
 
     @Provides @Singleton

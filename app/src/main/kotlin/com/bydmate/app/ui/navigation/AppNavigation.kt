@@ -1,16 +1,15 @@
 package com.bydmate.app.ui.navigation
 
-import android.content.Intent
+import com.bydmate.app.ui.assistant.AssistantScreen
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -63,9 +62,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -120,6 +116,8 @@ private val NavRailWidth = 88.dp
 
 // Indicator (24 dp icon + 2 x 4 dp), 4 dp to the label, 2 x 4 dp minimum item padding.
 private val NavBarItemChrome = 40.dp
+private val NavMenuWidth = 208.dp
+private const val LABELLED_MENU_MIN_WIDTH_DP = 1100
 private const val ROUTE_ASSISTANT_SETUP = "assistant_setup"
 private const val ROUTE_INAPP_CHANGELOG = "inapp_changelog"
 private const val ROUTE_INAPP_GUIDE = "inapp_guide"
@@ -127,6 +125,7 @@ private const val ROUTE_YEAR_IN_REVIEW = "year_in_review_2026"
 
 enum class Screen(val route: String, val labelRes: Int, val icon: ImageVector) {
     Dashboard("dashboard", R.string.nav_tab_dashboard, Icons.Outlined.Home),
+    Assistant("assistant", R.string.settings_section_voice_agent, Icons.Outlined.SmartToy),
     Tech("tech_panel", R.string.tech_title, Icons.Outlined.DirectionsCar),
     Trips("trips", R.string.nav_tab_trips, Icons.Outlined.Route),
     Charges("charges", R.string.nav_tab_charges, Icons.Outlined.BatteryChargingFull),
@@ -351,8 +350,8 @@ fun AppNavigation(
                                     switchTab(screen.route)
                                 },
                                 colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = colors.accentGreen,
-                                    selectedTextColor = colors.accentGreen,
+                                    selectedIconColor = colors.textPrimary,
+                                    selectedTextColor = colors.textPrimary,
                                     unselectedIconColor = colors.navInactive,
                                     unselectedTextColor = colors.navInactive,
                                     indicatorColor = colors.navIndicator
@@ -383,6 +382,7 @@ fun AppNavigation(
     }
 }
 
+/** Side menu like the car's settings: icon and name on one line, a grey pill behind the open screen. */
 @Composable
 private fun AppNavigationRail(
     currentDestination: NavDestination?,
@@ -390,107 +390,60 @@ private fun AppNavigationRail(
     onSelect: (Screen) -> Unit,
 ) {
     val colors = BydTheme.colors
-    val polish = BydTheme.polish
-    val renderRailItem: @Composable (Screen, Modifier) -> Unit = { screen, itemModifier ->
-        val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
-        val contentColor = if (isSelected) colors.accentGreen else colors.navInactive
-        val pillShape = RoundedCornerShape(16.dp)
-        val indicatorModifier = if (isSelected) {
-            Modifier
-                .size(width = 52.dp, height = 32.dp)
-                .clip(pillShape)
-                .background(Brush.verticalGradient(listOf(polish.pillActiveTop, polish.pillActiveBottom)), pillShape)
-                .border(1.dp, polish.pillActiveBorder, pillShape)
-                .drawWithContent {
-                    drawContent()
-                    val insetX = 12.dp.toPx()
-                    val strokePx = 1.dp.toPx()
-                    if (size.width > insetX * 2f) {
-                        drawLine(
-                            color = polish.glassHighlight,
-                            start = Offset(insetX, strokePx * 0.5f),
-                            end = Offset(size.width - insetX, strokePx * 0.5f),
-                            strokeWidth = strokePx,
-                        )
-                    }
-                }
-        } else {
-            Modifier
-                .size(width = 52.dp, height = 32.dp)
-                .clip(pillShape)
-        }
-        Column(
-            modifier = itemModifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .semantics { selected = isSelected }
-                .clickable(role = Role.Tab, onClick = { onSelect(screen) }),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Box(
-                modifier = indicatorModifier,
-                contentAlignment = Alignment.Center,
-            ) {
-                NavTabIconBox(
-                    icon = screen.icon,
-                    contentDescription = null,
-                    showDot = showSettingsBadge && screen == Screen.Settings,
-                    tint = contentColor,
-                )
-            }
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = stringResource(screen.labelRes),
-                color = contentColor,
-                fontSize = 11.sp,
-                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+    val labelled = LocalConfiguration.current.screenWidthDp >= LABELLED_MENU_MIN_WIDTH_DP
+    Column(
+        modifier = Modifier
+            .width(if (labelled) NavMenuWidth else NavRailWidth)
+            .fillMaxHeight()
+            .background(colors.navBarBackground)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Screen.entries.forEach { screen ->
+            NavMenuItem(
+                screen = screen,
+                isSelected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
+                labelled = labelled,
+                showDot = showSettingsBadge && screen == Screen.Settings,
+                onClick = { onSelect(screen) },
             )
         }
     }
+}
+
+@Composable
+private fun NavMenuItem(
+    screen: Screen,
+    isSelected: Boolean,
+    labelled: Boolean,
+    showDot: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = BydTheme.colors
+    val content = if (isSelected) colors.textPrimary else colors.navInactive
+    val label = stringResource(screen.labelRes)
     Row(
         modifier = Modifier
-            .width(NavRailWidth)
-            .fillMaxHeight()
-            .background(colors.navBarBackground)
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(CircleShape)
+            .background(if (isSelected) colors.navIndicator else Color.Transparent, CircleShape)
+            .semantics { selected = isSelected }
+            .clickable(role = Role.Tab, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = if (labelled) Arrangement.spacedBy(12.dp) else Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        BoxWithConstraints(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .padding(vertical = 8.dp, horizontal = 4.dp),
-        ) {
-            if (maxHeight < 360.dp) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Screen.entries.forEach { screen ->
-                        renderRailItem(screen, Modifier.heightIn(min = 56.dp))
-                    }
-                }
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Screen.entries.forEach { screen ->
-                        renderRailItem(screen, Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-        Box(
-            modifier = Modifier
-                .width(1.dp)
-                .fillMaxHeight()
-                .background(colors.cardBorder)
+        NavTabIconBox(
+            icon = screen.icon,
+            contentDescription = if (labelled) null else label,
+            showDot = showDot,
+            tint = content,
         )
+        if (labelled) {
+            Text(label, color = content, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
@@ -526,7 +479,7 @@ private fun NavTabIconBox(
                     .align(Alignment.TopEnd)
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(colors.accentGreen),
+                    .background(colors.accent),
             )
         }
     }
@@ -549,6 +502,9 @@ private fun AppNavHost(
     onMarkChangelogSeen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // One instance for Settings, the assistant's screen and its setup: a change made in one is
+    // seen by the others at once.
+    val appOwner = checkNotNull(LocalViewModelStoreOwner.current)
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -561,7 +517,7 @@ private fun AppNavHost(
                         popUpTo("welcome") { inclusive = true }
                     }
                     if (openAssistantSetup) {
-                        switchTab(Screen.Settings.route)
+                        switchTab(Screen.Assistant.route)
                         navController.navigate(ROUTE_ASSISTANT_SETUP) { launchSingleTop = true }
                     }
                 },
@@ -583,8 +539,7 @@ private fun AppNavHost(
             DashboardScreen(
                 onOpenTechPanel = openTechTab,
                 onOpenSettings = openSettingsStatus,
-                // Settings first: the periods screen takes its view model from that entry,
-                // and Back lands on Settings.
+                // Settings first, so that Back lands on Settings.
                 onOpenTariffPeriods = {
                     openSettingsTab()
                     // The restored Settings stack may already end on the periods screen.
@@ -606,9 +561,6 @@ private fun AppNavHost(
                     switchTab(Screen.Trips.route)
                     navController.navigate("trip_temperature") { launchSingleTop = true }
                 },
-                onOpenYearInReview = {
-                    navController.navigate(ROUTE_YEAR_IN_REVIEW) { launchSingleTop = true }
-                },
             )
         }
         composable(Screen.Trips.route) {
@@ -627,14 +579,19 @@ private fun AppNavHost(
             )
         }
         composable(Screen.Automation.route) { AutomationScreen() }
+        composable(Screen.Assistant.route) {
+            AssistantScreen(
+                settingsViewModel = hiltViewModel(appOwner),
+                onOpenSetup = { navController.navigate(ROUTE_ASSISTANT_SETUP) { launchSingleTop = true } },
+                onOpenJournal = { navController.navigate("voice_journal") },
+                onOpenChat = { navController.navigate("agent_chat") },
+            )
+        }
         composable(Screen.Settings.route) {
             SettingsScreen(
-                onNavigateToAgentChat = { navController.navigate("agent_chat") },
-                onNavigateToVoiceJournal = { navController.navigate("voice_journal") },
+                viewModel = hiltViewModel(appOwner),
+                onOpenAssistant = { switchTab(Screen.Assistant.route) },
                 onNavigateToTariffPeriods = { navController.navigate("tariff_periods") },
-                onOpenAssistantSetup = {
-                    navController.navigate(ROUTE_ASSISTANT_SETUP) { launchSingleTop = true }
-                },
                 pendingDestination = pendingSettingsDestination,
                 onConsumePendingDestination = { onSetPendingSettingsDestination(null) },
                 showUpdateBadge = showUpdateBadge,
@@ -683,10 +640,9 @@ private fun AppNavHost(
         composable(ROUTE_YEAR_IN_REVIEW) {
             YearInReviewScreen(onBack = { navController.popBackStack() })
         }
-        composable(ROUTE_ASSISTANT_SETUP) { entry ->
-            val settingsEntry = remember(entry) { navController.getBackStackEntry(Screen.Settings.route) }
+        composable(ROUTE_ASSISTANT_SETUP) {
             AssistantSetupScreen(
-                settingsVm = hiltViewModel(settingsEntry),
+                settingsVm = hiltViewModel(appOwner),
                 onClose = { navController.popBackStack() },
             )
         }
@@ -696,13 +652,12 @@ private fun AppNavHost(
         composable(Screen.Tech.route) {
             com.bydmate.app.ui.tech.TechPanelScreen()
         }
-        composable("tariff_periods") { entry ->
-            // The settings entry's own view model: the periods list, the recalc status and
+        composable("tariff_periods") {
+            // The same view model as Settings: the periods list, the recalc status and
             // the summary line under the «Открыть» button all live in that one instance.
-            val settingsEntry = remember(entry) { navController.getBackStackEntry(Screen.Settings.route) }
             com.bydmate.app.ui.settings.TariffPeriodsScreen(
                 onBack = { navController.popBackStack() },
-                viewModel = hiltViewModel(settingsEntry),
+                viewModel = hiltViewModel(appOwner),
             )
         }
         composable("agent_chat") {
@@ -753,7 +708,7 @@ private fun PostInstallReminderDialog(version: String, onDismiss: () -> Unit) {
                         Text(
                             stringResource(R.string.nav_autostart_dialog_body),
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                         )
                         Button(
                             onClick = {
@@ -763,15 +718,15 @@ private fun PostInstallReminderDialog(version: String, onDismiss: () -> Unit) {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = colors.accentGreen,
-                                contentColor = colors.onAccent,
+                                containerColor = colors.actionFill,
+                                contentColor = colors.onAction,
                             ),
                         ) {
                             Text(
                                 stringResource(R.string.nav_autostart_dialog_button),
-                                color = colors.onAccent,
+                                color = colors.onAction,
                                 fontWeight = FontWeight.Bold,
                             )
                         }

@@ -107,7 +107,7 @@ internal fun AdbVerdictDialog(
         onDismiss = onDismiss,
     ) {
         Text(stringResource(titleRes), color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        Text(stringResource(bodyRes), color = colors.textSecondary, fontSize = 13.sp)
+        Text(stringResource(bodyRes), color = colors.textSecondary, fontSize = 14.sp)
         if (verdict == AdbVerdict.NOT_ENABLED) {
             AdbEnableSteps()
         }
@@ -121,7 +121,7 @@ internal fun AdbVerdictDialog(
                 shape = RoundedCornerShape(8.dp),
                 border = BorderStroke(1.dp, colors.cardBorder),
             ) {
-                Text(stringResource(R.string.adb_dialog_close), color = colors.textSecondary, fontSize = 13.sp)
+                Text(stringResource(R.string.adb_dialog_close), color = colors.textSecondary, fontSize = 14.sp)
             }
             primary?.let { (labelRes, action) ->
                 Button(
@@ -129,11 +129,11 @@ internal fun AdbVerdictDialog(
                     modifier = Modifier.heightIn(min = 48.dp),
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.accentBlue,
-                        contentColor = colors.onAccent,
+                        containerColor = colors.actionFill,
+                        contentColor = colors.onAction,
                     ),
                 ) {
-                    Text(stringResource(labelRes), color = colors.onAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(labelRes), color = colors.onAction, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -145,6 +145,6 @@ internal fun AdbVerdictDialog(
 internal fun AdbEnableSteps() {
     val colors = BydTheme.colors
     listOf(R.string.adb_enable_step_1, R.string.adb_enable_step_2).forEach {
-        Text(stringResource(it), color = colors.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(stringResource(it), color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }

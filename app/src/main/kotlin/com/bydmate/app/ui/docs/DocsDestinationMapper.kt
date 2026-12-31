@@ -33,9 +33,7 @@ object DocsDestinationMapper {
         "split" to DocsNavigationTarget.OpenSettings(
             SettingsDestination(SettingsSection.SCREENS_WIDGET, SettingsSearchIndex.SUBPAGE_SPLIT),
         ),
-        "assistant" to DocsNavigationTarget.OpenSettings(
-            SettingsDestination(SettingsSection.ASSISTANT),
-        ),
+        "assistant" to DocsNavigationTarget.OpenTab("assistant"),
         "status" to DocsNavigationTarget.OpenSettings(
             SettingsDestination(SettingsSection.STATUS),
         ),

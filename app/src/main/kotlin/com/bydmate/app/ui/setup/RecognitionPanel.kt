@@ -90,7 +90,7 @@ fun RecognitionPanel(
             downloading -> {
                 LinearProgressIndicator(
                     progress = { (downloadProgress / 100f).coerceIn(0f, 1f) },
-                    color = colors.accentGreen,
+                    color = colors.accent,
                     trackColor = colors.navyMid,
                     modifier = Modifier
                         .fillMaxWidth()

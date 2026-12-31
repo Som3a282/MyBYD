@@ -1,5 +1,7 @@
 package com.bydmate.app.ui.overlay
 
+import com.bydmate.app.ui.components.BotMood
+import com.bydmate.app.ui.components.BotFace
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Handler
@@ -9,6 +11,8 @@ import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -18,24 +22,30 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,9 +54,12 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.bydmate.app.R
 import com.bydmate.app.ui.theme.BYDMateOverlayTheme
 import com.bydmate.app.ui.theme.BydTheme
+import com.bydmate.app.voice.SpeakerSeat
 import com.bydmate.app.util.appLocalizedContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 
 /**
@@ -67,10 +80,12 @@ object ListeningOverlay {
     // Distance from the top edge to the pill; below the DiLink status bar so the pill is not clipped.
     internal const val TOP_MARGIN_DP = 56
     // Gap between the pill window and the dialog window below it.
-    internal const val PILL_OFFSET_DP = 48
+    internal const val PILL_OFFSET_DP = 62
     // The dialog block grows with the answer up to this share of the screen height; beyond that
     // it would cover the road view behind the overlay.
     private const val DIALOG_MAX_HEIGHT_FRACTION = 0.5f
+    private const val REAR_TOP_FRACTION = 0.4f
+    private const val SEAT_SIDE_MARGIN_DP = 32
     // SharedPreferences the persisted orb position lives in (shared with the voice feature).
     private const val PREFS_NAME = "voice"
     private const val KEY_ORB_X_ABS = "orb_x_abs"
@@ -86,6 +101,19 @@ object ListeningOverlay {
     private val answerState = MutableStateFlow<String?>(null)  // "Агент: …" row text (no label)
     // The "Ты:" / "Агент:" captions in the app language; set at attach and by [relocale].
     private val labelsState = MutableStateFlow("" to "")
+    // The pill text that means "thinking", in the app language: turns the bot into its thinking look.
+    private val thinkingState = MutableStateFlow("")
+
+    // The Assistant tab shows the same session itself, large: the pill would only cover its menu.
+    private val screenShowsSession = MutableStateFlow(false)
+
+    /** What was said and answered, for the Assistant tab. */
+    val heard: StateFlow<String?> = heardState.asStateFlow()
+    val answer: StateFlow<String?> = answerState.asStateFlow()
+
+    fun setScreenShowsSession(shown: Boolean) {
+        screenShowsSession.value = shown
+    }
 
     // Test-visible reads of the dialog state; the flows themselves stay private so only the three
     // mutators below can change them.
@@ -98,6 +126,7 @@ object ListeningOverlay {
     fun relocale(context: Context) {
         val lc = context.appLocalizedContext()
         labelsState.value = lc.getString(R.string.orb_you) to lc.getString(R.string.orb_agent)
+        thinkingState.value = lc.getString(R.string.voice_thinking)
     }
 
     /** Shows the recognized user phrase and clears any previous answer. No-op-safe when not shown --
@@ -124,6 +153,9 @@ object ListeningOverlay {
      *  test without a real Android view/window (ListeningOverlayTest fakes this). */
     internal interface OverlayHandle {
         fun destroy()
+
+        /** Moves the window to the side of whoever is speaking. Main thread only. */
+        fun moveTo(seat: SpeakerSeat) = Unit
     }
 
     private class RealOverlayHandle(
@@ -142,7 +174,12 @@ object ListeningOverlay {
     }
 
     /** Wraps the pill and dialog handles so [hide]'s single-handle logic tears both windows down. */
-    internal class CompositeOverlayHandle(private val handles: List<OverlayHandle>) : OverlayHandle {
+    internal class CompositeOverlayHandle(
+        private val handles: List<OverlayHandle>,
+        private val onMove: (SpeakerSeat) -> Unit = {},
+    ) : OverlayHandle {
+        override fun moveTo(seat: SpeakerSeat) = onMove(seat)
+
         override fun destroy() {
             handles.forEach { it.destroy() }
         }
@@ -217,6 +254,41 @@ object ListeningOverlay {
         poster(Runnable { handle.destroy() })
     }
 
+    /** Moves a shown pill to [seat]'s side of the screen; the place it was dragged to stays saved. */
+    fun moveTo(seat: SpeakerSeat) {
+        val handle = active ?: return
+        poster(Runnable { if (active === handle) handle.moveTo(seat) })
+    }
+
+    /** Distance from the seat's own screen edge and from the top. Rear seats sit halfway down, which
+     *  leaves room under them for the answer ([DIALOG_MAX_HEIGHT_FRACTION] of the screen at most). */
+    internal fun seatOffset(seat: SpeakerSeat, screenHeightPx: Int, density: Float): Pair<Int, Int> {
+        val top = (TOP_MARGIN_DP * density).toInt()
+        val rear = (screenHeightPx * REAR_TOP_FRACTION).toInt()
+        return (SEAT_SIDE_MARGIN_DP * density).toInt() to if (seat.isFront) top else maxOf(top, rear)
+    }
+
+    /** LEFT/RIGHT, not START/END: the seats do not swap sides in a right-to-left language. The
+     *  right side is held by its right edge, so the answer grows into the screen. */
+    private fun placeAt(
+        seat: SpeakerSeat,
+        offset: Pair<Int, Int>,
+        pill: WindowManager.LayoutParams,
+        dialog: WindowManager.LayoutParams,
+        dialogBelowPx: Int,
+    ) {
+        for (params in listOf(pill, dialog)) {
+            params.gravity = Gravity.TOP or if (seat.isLeft) Gravity.LEFT else Gravity.RIGHT
+            params.x = offset.first
+            params.y = offset.second
+        }
+        dialog.y += dialogBelowPx
+    }
+
+    /** A window anchored to the right edge has x growing leftwards. */
+    private fun dragStep(gravity: Int, dx: Int): Int =
+        if (gravity and Gravity.HORIZONTAL_GRAVITY_MASK == Gravity.RIGHT) -dx else dx
+
     private fun overlayType(): Int =
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
 
@@ -271,6 +343,8 @@ object ListeningOverlay {
         val dialogOwner = OverlayLifecycleOwner().also { it.onCreate() }
         val pillView = ComposeView(context)
         val dialogView = ComposeView(context)
+        // Set once the pill follows a speaker: its place is then the seat's, not the driver's own.
+        var seatPlaced = false
 
         // Default centering after the first layout pass (only when there is no saved position).
         if (savedX == ORB_X_UNSET) {
@@ -281,6 +355,7 @@ object ListeningOverlay {
                 ) {
                     if (v.width == 0) return
                     v.removeOnLayoutChangeListener(this)
+                    if (seatPlaced) return
                     pillParams.x = (screenW - v.width) / 2
                     dialogParams.x = pillParams.x
                     runCatching {
@@ -296,7 +371,7 @@ object ListeningOverlay {
         // content width changed, so the pill/dialog visibly jumped when the "Ты:/Агент:" text
         // appeared (field defect APK 336). A start anchor keeps the left edge fixed instead.
         val onDrag: (Int, Int) -> Unit = { dx, dy ->
-            pillParams.x += dx
+            pillParams.x += dragStep(pillParams.gravity, dx)
             pillParams.y += dy
             dialogParams.x = pillParams.x
             dialogParams.y = pillParams.y + pillOffsetPx
@@ -309,10 +384,23 @@ object ListeningOverlay {
         }
         // Persist only on drag end (not per frame) to avoid a SharedPreferences write every gesture tick.
         val onDragEnd: () -> Unit = {
-            prefs.edit()
-                .putInt(KEY_ORB_X_ABS, pillParams.x)
-                .putInt(KEY_ORB_Y, pillParams.y)
-                .apply()
+            if (!seatPlaced) {
+                prefs.edit()
+                    .putInt(KEY_ORB_X_ABS, pillParams.x)
+                    .putInt(KEY_ORB_Y, pillParams.y)
+                    .apply()
+            }
+        }
+        val onMove: (SpeakerSeat) -> Unit = { seat ->
+            seatPlaced = true
+            placeAt(seat, seatOffset(seat, context.resources.displayMetrics.heightPixels, density),
+                pillParams, dialogParams, pillOffsetPx)
+            try {
+                wm.updateViewLayout(pillView, pillParams)
+                wm.updateViewLayout(dialogView, dialogParams)
+            } catch (e: Exception) {
+                Log.w(TAG, "seat updateViewLayout failed: ${e.message}")
+            }
         }
 
         pillView.apply {
@@ -348,70 +436,86 @@ object ListeningOverlay {
                 RealOverlayHandle(wm, pillView, pillOwner),
                 RealOverlayHandle(wm, dialogView, dialogOwner),
             ),
+            onMove,
         )
     }
 
+    /** The bot shows the state: wide eyes while listening, eyes that wander while thinking. */
     @Composable
     private fun PillContent(onDrag: (Int, Int) -> Unit, onDragEnd: () -> Unit) {
         val colors = BydTheme.colors
         val text by textState.collectAsState()
+        val thinkingLabel by thinkingState.collectAsState()
+        if (screenShowsSession.collectAsState().value) return
+        val shape = RoundedCornerShape(28.dp)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .background(colors.cardSurface, RoundedCornerShape(20.dp))
-                .border(1.dp, colors.cardBorder, RoundedCornerShape(20.dp))
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .background(colors.cardSurface, shape)
+                .border(1.5.dp, Brush.linearGradient(listOf(colors.accent, colors.accentBlue)), shape)
+                .padding(start = 8.dp, end = 20.dp, top = 8.dp, bottom = 8.dp)
                 .pointerInput(Unit) {
                     detectDragGestures(
                         onDragEnd = { onDragEnd() },
                     ) { _, drag -> onDrag(drag.x.toInt(), drag.y.toInt()) }
                 },
         ) {
-            Icon(imageVector = Icons.Outlined.Mic, contentDescription = null, tint = colors.accentGreen)
-            Spacer(Modifier.width(8.dp))
-            Text(text = text, fontSize = 14.sp, color = colors.textPrimary)
+            BotFace(if (text == thinkingLabel) BotMood.THINKING else BotMood.LISTENING, Modifier.size(44.dp))
+            Spacer(Modifier.width(12.dp))
+            Text(text = text, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary)
         }
     }
 
     @Composable
     private fun DialogContent() {
         val colors = BydTheme.colors
-        val (youLabel, agentLabel) = labelsState.collectAsState().value
         val heard by heardState.collectAsState()
         val answer by answerState.collectAsState()
+        if (screenShowsSession.collectAsState().value) return
         if (heard != null || answer != null) {
             // The dialog window is WRAP_CONTENT and NOT_TOUCHABLE, so there is nothing to scroll:
             // the block simply grows with the answer until it would cover half the screen.
             val maxHeight = (LocalConfiguration.current.screenHeightDp * DIALOG_MAX_HEIGHT_FRACTION).dp
+            val shape = RoundedCornerShape(20.dp)
+            val entered = remember { Animatable(0f) }
+            LaunchedEffect(Unit) { entered.animateTo(1f, tween(DIALOG_ENTER_MS)) }
             Column(
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
-                    .widthIn(max = 480.dp)
+                    .graphicsLayer {
+                        alpha = entered.value
+                        translationY = (entered.value - 1f) * 12.dp.toPx()
+                    }
+                    .widthIn(max = 520.dp)
                     .heightIn(max = maxHeight)
-                    .background(colors.cardSurface.copy(alpha = 0.92f), RoundedCornerShape(10.dp))
-                    .border(1.dp, colors.cardBorder, RoundedCornerShape(10.dp))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .background(colors.cardSurface.copy(alpha = 0.96f), shape)
+                    .border(1.dp, colors.cardBorder, shape)
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
             ) {
-                heard?.let { DialogRow(label = youLabel, labelColor = colors.textMuted, text = it) }
-                answer?.let { DialogRow(label = agentLabel, labelColor = colors.accentGreen, text = it) }
+                val (youLabel, agentLabel) = labelsState.collectAsState().value
+                heard?.let { DialogRow(youLabel, it, size = 14, weight = FontWeight.Normal, color = colors.textSecondary) }
+                answer?.let { DialogRow(agentLabel, it, size = 18, weight = FontWeight.Medium, color = colors.textPrimary) }
             }
         }
     }
 
+    /** What was said is small, the answer is large: only the answer has to be read at a glance. The
+     *  caption is spoken by accessibility services instead of taking room on the screen. */
     @Composable
-    private fun DialogRow(label: String, labelColor: Color, text: String) {
-        val colors = BydTheme.colors
-        Row(verticalAlignment = Alignment.Top) {
-            Text(text = label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = labelColor)
-            Spacer(Modifier.width(6.dp))
-            // No line cap: a long answer must be readable in full for a driver with TTS off.
-            // Ellipsis still applies at the height bound of the block above.
-            Text(
-                text = text,
-                fontSize = 13.sp,
-                color = colors.textPrimary,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+    private fun DialogRow(label: String, text: String, size: Int, weight: FontWeight, color: Color) {
+        // No line cap: a long answer must be readable in full for a driver with TTS off.
+        // Ellipsis still applies at the height bound of the block above.
+        Text(
+            text = text,
+            fontSize = size.sp,
+            lineHeight = (size * 1.35f).sp,
+            fontWeight = weight,
+            color = color,
+            overflow = TextOverflow.Ellipsis,
+            style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
+            modifier = Modifier.semantics { contentDescription = "$label $text" },
+        )
     }
+
+    private const val DIALOG_ENTER_MS = 180
 }

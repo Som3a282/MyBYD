@@ -76,11 +76,11 @@ fun AppLaunchPickerDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen,
+        cursorColor = colors.accent,
     )
 
     AppAlertDialog(
@@ -117,12 +117,12 @@ fun AppLaunchPickerDialog(
                                 onMinimizeChanged?.invoke(it)
                             },
                             colors = CheckboxDefaults.colors(
-                                checkedColor = colors.accentGreen,
+                                checkedColor = colors.accent,
                                 uncheckedColor = colors.cardBorder,
                                 checkmarkColor = colors.onAccent,
                             ),
                         )
-                        Text(stringResource(R.string.applauncher_minimize_label), fontSize = 13.sp, color = colors.textPrimary)
+                        Text(stringResource(R.string.applauncher_minimize_label), fontSize = 14.sp, color = colors.textPrimary)
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -133,7 +133,7 @@ fun AppLaunchPickerDialog(
                             .height(320.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(color = colors.accentGreen)
+                        CircularProgressIndicator(color = colors.accent)
                     }
                 } else {
                     LazyColumn(
@@ -148,13 +148,13 @@ fun AppLaunchPickerDialog(
                                     .fillMaxWidth()
                                     .heightIn(min = 48.dp)
                                     .clickable { onSelect(app.packageName, app.label) }
-                                    .background(if (selected) colors.accentGreenBg else Color.Transparent)
+                                    .background(if (selected) colors.accentBg else Color.Transparent)
                                     .padding(horizontal = 8.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(app.label, fontSize = 14.sp, color = colors.textPrimary, maxLines = 1)
-                                    Text(app.packageName, fontSize = 11.sp, color = colors.textMuted, maxLines = 1)
+                                    Text(app.label, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1)
+                                    Text(app.packageName, fontSize = 13.sp, color = colors.textMuted, maxLines = 1)
                                 }
                             }
                         }
@@ -163,7 +163,7 @@ fun AppLaunchPickerDialog(
                                 Text(
                                     stringResource(R.string.applauncher_empty),
                                     color = colors.textMuted,
-                                    fontSize = 13.sp,
+                                    fontSize = 14.sp,
                                     modifier = Modifier.padding(8.dp),
                                 )
                             }
@@ -208,11 +208,11 @@ fun MultiAppPickerDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen,
+        cursorColor = colors.accent,
     )
 
     AppAlertDialog(
@@ -238,7 +238,7 @@ fun MultiAppPickerDialog(
                             .height(320.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(color = colors.accentGreen)
+                        CircularProgressIndicator(color = colors.accent)
                     }
                 } else {
                     LazyColumn(
@@ -266,14 +266,14 @@ fun MultiAppPickerDialog(
                                         else selection.remove(app.packageName)
                                     },
                                     colors = CheckboxDefaults.colors(
-                                        checkedColor = colors.accentGreen,
+                                        checkedColor = colors.accent,
                                         uncheckedColor = colors.cardBorder,
                                         checkmarkColor = colors.onAccent,
                                     ),
                                 )
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(app.label, fontSize = 14.sp, color = colors.textPrimary, maxLines = 1)
-                                    Text(app.packageName, fontSize = 11.sp, color = colors.textMuted, maxLines = 1)
+                                    Text(app.label, fontSize = 15.sp, color = colors.textPrimary, maxLines = 1)
+                                    Text(app.packageName, fontSize = 13.sp, color = colors.textMuted, maxLines = 1)
                                 }
                             }
                         }
@@ -282,7 +282,7 @@ fun MultiAppPickerDialog(
                                 Text(
                                     stringResource(R.string.applauncher_empty),
                                     color = colors.textMuted,
-                                    fontSize = 13.sp,
+                                    fontSize = 14.sp,
                                     modifier = Modifier.padding(8.dp),
                                 )
                             }
@@ -293,7 +293,7 @@ fun MultiAppPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(selection.toSet()) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.settings_datasource_done), color = colors.accentGreen)
+                Text(stringResource(R.string.settings_datasource_done), color = colors.accent)
             }
         },
         dismissButton = {

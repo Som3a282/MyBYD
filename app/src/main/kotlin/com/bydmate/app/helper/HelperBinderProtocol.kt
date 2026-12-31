@@ -827,6 +827,27 @@ object HelperBinderProtocol {
      */
     val TX_ACTIVATE_CLUSTER_DISPLAY: Int = IBinder.FIRST_CALL_TRANSACTION + 80  // 81
 
+    /**
+     * The locked sound from the outside speaker (see helper/offreport/OffLockChime). The daemon
+     * writes only the hardcoded broadcast position and ending flag.
+     *
+     * Request: [int mode (0 = disarm, 1 = arm for the next power-off, 2 = play it now), int lockDev, int lockFid,
+     *           int sound (LockSound.code; missing = the first one),
+     *           byte[] phrase (LockSound.PHRASE: 16-bit mono at 24 kHz, else null)]
+     * Reply:   [int status (0 = ok, -1 = failed)]
+     * An old daemon without this handler makes transact return false → the client returns false.
+     */
+    val TX_LOCK_CHIME: Int = IBinder.FIRST_CALL_TRANSACTION + 81  // 82
+
+    /**
+     * Whether the driver started the car since the last power-off (see helper/offreport/StartWatch).
+     *
+     * Request: (no args)
+     * Reply:   [int status (0 = ok), long startedAt (SystemClock.elapsedRealtime, 0 = not started)]
+     * An old daemon without this handler makes transact return false → the client returns null.
+     */
+    val TX_START_WATCH: Int = IBinder.FIRST_CALL_TRANSACTION + 82  // 83
+
     /** TX_ACTIVATE_CLUSTER_DISPLAY outcomes. 0 is deliberately unused: it is what a relaxed test
      *  double answers, and it must never read as "commands were sent". */
     const val CLUSTER_ACTIVATION_SENT = 1

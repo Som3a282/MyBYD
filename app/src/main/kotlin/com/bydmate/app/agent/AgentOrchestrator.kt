@@ -230,6 +230,9 @@ class AgentOrchestrator @Inject @Suppress("LongParameterList") constructor(
         }
     }
 
+    /** Whether a phrase no rule knows would get an answer from the internet agent at all. */
+    suspend fun mayAnswer(): Boolean = runCatching { notReady() == null }.getOrDefault(false)
+
     /** Disabled or Error when the agent may not run a turn at all; null when it may. */
     private suspend fun notReady(): AgentResult? = when {
         !settingsRepository.isAgentEnabled() && identity().language.offline -> AgentResult.Disabled

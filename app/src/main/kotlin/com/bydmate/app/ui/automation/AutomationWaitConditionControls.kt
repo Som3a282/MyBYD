@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -140,7 +139,7 @@ internal fun WaitConditionActionControls(
         ) {
             Text(
                 stringResource(R.string.auto_ui_wait_hint),
-                fontSize = 14.sp, lineHeight = 18.sp, color = colors.textSecondary,
+                fontSize = 15.sp, lineHeight = 18.sp, color = colors.textSecondary,
                 modifier = Modifier.align(Alignment.CenterVertically),
             )
             LiveConditionBadge(eval, Modifier.align(Alignment.CenterVertically))
@@ -172,7 +171,7 @@ private fun WaitLimitControls(spec: WaitConditionSpec, onUpdate: (WaitConditionS
             highlight = spec.timeoutSeconds !in WaitConditionAction.MIN_TIMEOUT_SECONDS..WaitConditionAction.MAX_TIMEOUT_SECONDS,
             keyboardType = KeyboardType.Number,
             centered = true,
-            textStyle = TextStyle(fontSize = EDITOR_TEXT, color = colors.textPrimary, fontFamily = FontFamily.Monospace),
+            textStyle = TextStyle(fontSize = EDITOR_TEXT, color = colors.textPrimary),
             modifier = centered.width(80.dp),
         )
         Text(stringResource(R.string.auto_ui_wait_otherwise), fontSize = EDITOR_TEXT, color = colors.textSecondary, modifier = centered)
@@ -239,7 +238,7 @@ internal fun TestWaitBannerBar(banner: TestWaitBanner, onSkip: () -> Unit, onCan
             Text(
                 stringResource(R.string.auto_ui_test_wait_left, banner.remainingSeconds),
                 fontSize = EDITOR_TEXT, lineHeight = 22.sp, color = colors.accentTeal,
-                fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
             )
             if (banner.requirePark) {
                 Text(
@@ -276,8 +275,8 @@ internal fun HoldDurationControl(holdSeconds: Int, onChange: (Int) -> Unit, lead
             Row(
                 (if (active) {
                     Modifier
-                        .background(colors.accentGreenBg, PILL_SHAPE)
-                        .border(1.dp, colors.accentGreenBorder, PILL_SHAPE)
+                        .background(colors.accentBg, PILL_SHAPE)
+                        .border(1.dp, colors.accentBorder, PILL_SHAPE)
                 } else {
                     Modifier
                 }).heightIn(min = 36.dp).padding(horizontal = 14.dp),
@@ -285,13 +284,13 @@ internal fun HoldDurationControl(holdSeconds: Int, onChange: (Int) -> Unit, lead
             ) {
                 Icon(
                     Icons.Outlined.Timer, stringResource(R.string.auto_ui_hold_label),
-                    tint = if (active) colors.accentGreen else colors.textSecondary, modifier = Modifier.size(20.dp),
+                    tint = if (active) colors.accent else colors.textSecondary, modifier = Modifier.size(20.dp),
                 )
                 if (active) {
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        durationText(holdSeconds * 1000L, lc), fontSize = EDITOR_TEXT, color = colors.accentGreen,
-                        fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace,
+                        durationText(holdSeconds * 1000L, lc), fontSize = EDITOR_TEXT, color = colors.accent,
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }

@@ -32,7 +32,7 @@ class VoiceSamplesTest {
     // Missing offline voice sample leaves the Settings «Прослушать» button silent.
     @Test
     fun `every offline catalog voice has a non-empty sample asset`() {
-        for (voice in TtsVoiceCatalog.ALL) {
+        for (voice in TtsVoiceCatalog.ALL.filter { it.speaks(VoiceLanguage.RU) }) {
             val path = VoiceSamples.assetPath(TtsRouter.OFFLINE, voice.id, VoiceLanguage.RU)
             assertNotNull("Missing assetPath for offline/${voice.id}", path)
             val file = File("src/main/assets", path!!)
@@ -66,10 +66,10 @@ class VoiceSamplesTest {
     }
 
     @Test
-    fun `every non-Russian Supertonic language has non-empty mark and sofia sample assets`() {
+    fun `every non-Russian Supertonic language has a non-empty sample for every voice`() {
         val languages = VoiceLanguage.entries.filter { it != VoiceLanguage.RU && it.supertonicLang != null }
         for (lang in languages) {
-            for (id in listOf("mark", "sofia")) {
+            for (id in TtsVoiceCatalog.ALL.filter { it.speaks(lang) }.map { it.id }) {
                 val path = VoiceSamples.assetPath(TtsRouter.OFFLINE, id, lang)
                 assertEquals("voice_samples/${lang.code}/offline/$id.ogg", path)
                 val file = File("src/main/assets", path!!)

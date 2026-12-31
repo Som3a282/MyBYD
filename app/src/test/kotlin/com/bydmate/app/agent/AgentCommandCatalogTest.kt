@@ -34,6 +34,14 @@ class AgentCommandCatalogTest {
         }
     }
 
+    @Test fun `mirrors fold and unfold, on and off stay the heating`() {
+        fun command(action: String) = AgentCommandCatalog.resolveStructured("mirrors", null, action, null)
+        assertEquals(listOf("后视镜折叠", "后视镜折叠"), listOf(command("fold"), command("close")))
+        assertEquals(listOf("后视镜展开", "后视镜展开"), listOf(command("unfold"), command("open")))
+        assertEquals(listOf("后视镜加热", "关闭后视镜加热"), listOf(command("on"), command("off")))
+        assertNull(command("half"))
+    }
+
     @Test fun `resolve rejects out-of-range value`() {
         assertNull(AgentCommandCatalog.resolve("ac_set_temp", 40))
     }
@@ -90,6 +98,9 @@ class AgentCommandCatalogTest {
             Triple("spoiler_auto_on", null, "尾翼自动模式"),
             Triple("wiper_service_up", null, "雨刮维修模式"),
             Triple("wiper_service_park", null, "退出雨刮维修模式"),
+            Triple("mirrors_fold", null, "后视镜折叠"),
+            Triple("mirrors_unfold", null, "后视镜展开"),
+            Triple("mirror_heat_on", null, "后视镜加热"),
         )
     }
 }

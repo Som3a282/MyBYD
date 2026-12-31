@@ -31,8 +31,8 @@ android {
         // on DiLink Android 12 (requestLegacyExternalStorage works).
         // targetSdk 30+ would break listFiles() on /storage/emulated/0/energydata/
         targetSdk = 29
-        versionCode = 547
-        versionName = "1.1.0"
+        versionCode = 572
+        versionName = "1.3.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -133,6 +133,8 @@ android {
     }
 
     packaging {
+        // sherpa-onnx and onnxruntime both bring an x86 libonnxruntime.so; the head unit is arm64 only.
+        jniLibs { excludes += setOf("lib/x86/**", "lib/x86_64/**", "lib/armeabi-v7a/**") }
         resources {
             // The BouncyCastle jars (and their transitive jspecify) each ship their own copy
             // of these entries; the packager refuses to merge duplicates and none of them are
@@ -273,6 +275,10 @@ dependencies {
     // GitHub releases, onnxruntime statically linked (single libsherpa-onnx-jni.so, arm64).
     // STRICTLY >= 1.13.3: 1.13.2 crashed on int8 re-generation (k2-fsa/sherpa-onnx#3675).
     implementation(files("libs/sherpa-onnx-static-link-onnxruntime-1.13.3.aar"))
+    // Runs assets/meaning (what a phrase means when no rule knows it). sherpa-onnx keeps its own runtime
+    // inside and does not lend it. Not a late version: they start Microsoft telemetry with the app
+    // (seen in 1.32.0; 1.27.0 and older are clean). MeaningTest guards it.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.19.2")
     // tar.bz2 unpack for downloaded piper voice archives
     implementation("org.apache.commons:commons-compress:1.27.1")
 

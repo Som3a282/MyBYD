@@ -253,7 +253,8 @@ class CodexR1Batch2ThemeAndBgTest {
             ShadowContentResolver.registerProviderInternal("carsettings", provider)
 
             LocalePreferences(app).setThemeMode(ThemeMode.AUTO)
-            setAppNightMode(Configuration.UI_MODE_NIGHT_YES)
+            // Android by day as well: at night its sunset would already overrule the car's "day".
+            setAppNightMode(Configuration.UI_MODE_NIGHT_NO)
 
             val helperClient = mockk<HelperClient>(relaxed = true)
             coEvery { helperClient.readBatch(any()) } returns null
@@ -270,7 +271,8 @@ class CodexR1Batch2ThemeAndBgTest {
                 },
             )
 
-            // Subsequent carSettings query fails; Android is already in UI_MODE_NIGHT_YES.
+            // Subsequent carSettings query fails, and Android goes to UI_MODE_NIGHT_YES.
+            setAppNightMode(Configuration.UI_MODE_NIGHT_YES)
             provider.throwOnQuery = SecurityException("carsettings provider denied")
             controller.onAndroidUiModeChanged(Configuration.UI_MODE_NIGHT_YES)
             app.contentResolver.notifyChange(Uri.parse("content://carsettings/global/sys_day_or_night"), null)

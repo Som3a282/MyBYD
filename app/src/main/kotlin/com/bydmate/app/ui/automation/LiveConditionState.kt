@@ -184,12 +184,12 @@ private object LiveConditionEvaluator {
 internal fun LiveConditionBadge(eval: LiveConditionEval, modifier: Modifier = Modifier) {
     val colors = BydTheme.colors
     val bg = when (eval.match) {
-        LiveMatch.YES -> colors.accentGreenBg
+        LiveMatch.YES -> colors.socGreenBg
         LiveMatch.NO -> colors.cardSurfaceElevated
         LiveMatch.NO_DATA -> colors.socYellowBg
     }
     val fg = when (eval.match) {
-        LiveMatch.YES -> colors.accentGreen
+        LiveMatch.YES -> colors.socGreen
         LiveMatch.NO -> colors.textSecondary
         LiveMatch.NO_DATA -> colors.socYellow
     }
@@ -225,7 +225,7 @@ internal fun LiveConditionBadge(eval: LiveConditionEval, modifier: Modifier = Mo
         )
         Text(
             text = label,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             lineHeight = 18.sp,
             fontWeight = FontWeight.Medium,
             fontFamily = if (useMonospace) FontFamily.Monospace else null,

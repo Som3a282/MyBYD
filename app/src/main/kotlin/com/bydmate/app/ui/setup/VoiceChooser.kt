@@ -166,7 +166,7 @@ fun VoiceChooser(
                                     if (progress != null) {
                                         LinearProgressIndicator(
                                             progress = { (progress / 100f).coerceIn(0f, 1f) },
-                                            color = colors.accentGreen,
+                                            color = colors.accent,
                                             trackColor = colors.cardSurface,
                                             modifier = Modifier
                                                 .fillMaxWidth()
@@ -177,13 +177,13 @@ fun VoiceChooser(
                                         Text(
                                             text = stringResource(R.string.settings_voice_model_downloading, progress),
                                             color = colors.textSecondary,
-                                            fontSize = 12.sp,
+                                            fontSize = 13.sp,
                                         )
                                     } else if (failed) {
                                         Text(
                                             text = stringResource(R.string.setup_voice_download_failed),
                                             color = colors.socRed,
-                                            fontSize = 12.sp,
+                                            fontSize = 13.sp,
                                         )
                                     }
                                 }
@@ -329,7 +329,7 @@ fun VoiceChooser(
                         Text(
                             text = stringResource(R.string.setup_voice_offline_fallback),
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 19.sp,
                             modifier = Modifier.padding(top = 4.dp),
                         )
@@ -428,13 +428,13 @@ private fun GenderSegment(
         modifier = Modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) colors.accentGreen else Color.Transparent)
+            .background(if (selected) colors.selectedFill else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 10.dp),
     ) {
         Text(
             text = label,
-            color = if (selected) colors.onAccent else colors.textSecondary,
+            color = if (selected) colors.onSelected else colors.textSecondary,
             fontSize = 15.sp,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             maxLines = 1,
@@ -477,7 +477,7 @@ private fun VoicePlayButton(
         Icon(
             imageVector = Icons.Filled.PlayArrow,
             contentDescription = stringResource(R.string.setup_voice_listen_cd),
-            tint = if (enabled) colors.accentGreen else colors.textMuted,
+            tint = if (enabled) colors.accent else colors.textMuted,
             modifier = Modifier.size(24.dp),
         )
     }

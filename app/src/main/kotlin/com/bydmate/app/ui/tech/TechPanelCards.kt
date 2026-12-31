@@ -20,7 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,7 +66,7 @@ internal fun BatteryNowCard(
         TechRow(
             "SoH",
             state.soh?.let { "%.0f%%".format(it) } ?: DASH,
-            valueColor = if (state.soh != null) colors.accentGreen else colors.textPrimary,
+            valueColor = if (state.soh != null) colors.socGreen else colors.textPrimary,
             hintKey = "soh", onHint = onHint,
         )
         TechRow(
@@ -95,7 +94,7 @@ internal fun BatteryNowCard(
             } ?: DASH,
             valueColor = when {
                 state.batteryPowerW == null -> colors.textPrimary
-                state.batteryPowerW < 0.0 -> colors.accentGreen
+                state.batteryPowerW < 0.0 -> colors.socGreen
                 else -> colors.socYellow
             },
             hintKey = "batteryPower", onHint = onHint,
@@ -136,7 +135,7 @@ private fun FullCyclesRow(state: TechPanelUiState) {
             ?.let { stringResource(R.string.tech_caption_full_cycles, it.totalKwh, it.capacity) }
             ?: stringResource(R.string.tech_caption_full_cycles_empty),
         color = BydTheme.colors.textMuted,
-        fontSize = 10.sp,
+        fontSize = 12.sp,
         modifier = Modifier.fillMaxWidth(),
         textAlign = TextAlign.End,
     )
@@ -403,7 +402,7 @@ private fun Pm25Row(labelRes: Int, value: Int, level: Int?) {
         stringResource(labelRes),
         stringResource(R.string.tech_value_pm25, value),
         valueColor = when (level) {
-            1, 2 -> colors.accentGreen
+            1, 2 -> colors.socGreen
             3, 4 -> colors.socYellow
             else -> colors.socRed
         },
@@ -465,7 +464,7 @@ private fun TyresDtcFaultRow(
                 Text(
                     text = stringResource(R.string.tech_tyres_no_signal),
                     color = colors.socYellow,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -486,8 +485,7 @@ private fun TyresDtcFaultRow(
                     }
                 },
                 color = colors.textMuted,
-                fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace,
+                fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

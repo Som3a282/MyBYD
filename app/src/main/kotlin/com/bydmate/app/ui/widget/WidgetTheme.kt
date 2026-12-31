@@ -154,7 +154,7 @@ private fun classicStyle(colors: BydColors, alpha: Float) = WidgetStyle(
     unitWeight = FontWeight.SemiBold,
     buttonFill = SolidColor(colors.cardSurfaceElevated),
     buttonBorder = colors.cardBorder,
-    buttonContent = colors.accentGreen,
+    buttonContent = colors.accent,
     buttonSlide = WidgetButtonLayout.BUTTON_DP.dp,
     palette = colors,
 )

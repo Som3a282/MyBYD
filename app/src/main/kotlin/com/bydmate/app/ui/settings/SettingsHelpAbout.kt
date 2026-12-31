@@ -100,7 +100,7 @@ internal fun HelpAboutSection(
             Text(
                 text = stringResource(R.string.settings_help_guides_desc),
                 color = colors.textSecondary,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 lineHeight = 20.sp,
             )
             HelpDocsActionRow(
@@ -149,20 +149,20 @@ internal fun HelpAboutSection(
                 Text(
                     text = stringResource(R.string.settings_about_version_label),
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                 )
                 Text(
                     text = "v${state.appVersion}",
                     color = colors.textSecondary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                 )
             }
             SettingDivider()
             Text(
                 text = stringResource(R.string.settings_copyright),
                 color = colors.textSecondary,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
             )
             Box(
                 modifier = Modifier
@@ -177,14 +177,14 @@ internal fun HelpAboutSection(
                 Text(
                     text = UpdateChecker.REPO_URL.removePrefix("https://"),
                     color = colors.accentBlue,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     textDecoration = TextDecoration.Underline,
                 )
             }
             Text(
                 text = stringResource(R.string.settings_weather_attribution),
                 color = colors.textSecondary,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
             )
         }
     }
@@ -205,7 +205,7 @@ private fun HelpDocsActionRow(
     Surface(
         shape = shape,
         color = colors.cardSurface,
-        border = BorderStroke(1.dp, if (badge != null) colors.accentGreenBorder else colors.cardBorder),
+        border = BorderStroke(1.dp, if (badge != null) colors.accentBorder else colors.cardBorder),
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
@@ -221,7 +221,7 @@ private fun HelpDocsActionRow(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = colors.accentGreen,
+                tint = colors.accent,
                 modifier = Modifier.size(22.dp),
             )
             Column(
@@ -239,7 +239,7 @@ private fun HelpDocsActionRow(
                 Text(
                     text = subtitle,
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     lineHeight = 16.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -248,13 +248,13 @@ private fun HelpDocsActionRow(
             if (!badge.isNullOrBlank()) {
                 Surface(
                     shape = RoundedCornerShape(99.dp),
-                    color = colors.accentGreenBg,
-                    border = BorderStroke(1.dp, colors.accentGreenBorder),
+                    color = colors.accentBg,
+                    border = BorderStroke(1.dp, colors.accentBorder),
                 ) {
                     Text(
                         text = badge,
-                        color = colors.accentGreen,
-                        fontSize = 11.sp,
+                        color = colors.accent,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                     )
@@ -311,7 +311,7 @@ internal fun SmartHomeSection(state: SettingsUiState, viewModel: SettingsViewMod
                 enabled = state.aliceEndpoint.isNotBlank() && state.aliceApiKey.isNotBlank(),
             )
             state.aliceSaveStatus?.let {
-                Text(it, color = colors.accentGreen, fontSize = 12.sp)
+                Text(it, color = colors.accent, fontSize = 13.sp)
             }
             SettingHint("Polling опрашивает сервер и выполняет команды через MyBYD")
         }

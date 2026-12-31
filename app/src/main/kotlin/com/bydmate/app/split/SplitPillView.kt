@@ -603,7 +603,7 @@ private fun AppCell(entry: LauncherAppEntry, onPicked: () -> Unit) {
         Spacer(Modifier.height(6.dp))
         Text(
             text = entry.label,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             color = BydTheme.colors.textPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

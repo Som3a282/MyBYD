@@ -123,6 +123,16 @@ class CarVisualCatalogTest {
     }
 
     @Test
+    fun `an old silhouette gives way to the car's own picture, and only then`() {
+        val preset = DashboardBgState(mode = DashboardBgMode.PRESET, manualPreset = CarPresetId.SONG_PLUS)
+        assertTrue(preset.copy(carId = "sealion_06_ev_78").withoutStandIn().resolvedVisual() is ResolvedDashboardBg.Car)
+        assertTrue(preset.copy(detectedAutoType = 201).withoutStandIn().resolvedVisual() is ResolvedDashboardBg.Car)
+        assertEquals(preset.copy(detectedAutoType = 260), preset.copy(detectedAutoType = 260).withoutStandIn())
+        val none = DashboardBgState(mode = DashboardBgMode.NONE, carId = "sealion_06_ev_78")
+        assertEquals(none, none.withoutStandIn())
+    }
+
+    @Test
     fun `DashboardBgState resolvedVisual handles NONE AUTO PRESET and CUSTOM_PHOTO modes`() {
         assertEquals(
             ResolvedDashboardBg.None,

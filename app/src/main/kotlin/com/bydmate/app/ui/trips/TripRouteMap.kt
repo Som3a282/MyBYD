@@ -293,7 +293,7 @@ private class StaticCacheKey {
     private var offsetY = 0L
     private var orientationBits = 0
 
-    private var accentGreen = 0
+    private var accent = 0
     private var onAccent = 0
     private var textPrimary = 0
     private var cardSurface = 0
@@ -337,7 +337,7 @@ private class StaticCacheKey {
     }
 
     private fun matchesTheme(c: BydColors): Boolean =
-        accentGreen == c.accentGreen.toArgb() &&
+        accent == c.accent.toArgb() &&
             onAccent == c.onAccent.toArgb() &&
             textPrimary == c.textPrimary.toArgb() &&
             cardSurface == c.cardSurface.toArgb() &&
@@ -375,7 +375,7 @@ private class StaticCacheKey {
         orientationBits = java.lang.Float.floatToRawIntBits(projection.orientation)
 
         val c = overlay.themeColors
-        accentGreen = c.accentGreen.toArgb()
+        accent = c.accent.toArgb()
         onAccent = c.onAccent.toArgb()
         textPrimary = c.textPrimary.toArgb()
         cardSurface = c.cardSurface.toArgb()
@@ -873,7 +873,7 @@ internal class TripRouteOverlay(
     private val screen = Point()
     private val rect = RectF()
     private var heading = 0f
-    private var cursorGlowArgb = initialColors.accentGreen.copy(alpha = 0.18f).toArgb()
+    private var cursorGlowArgb = initialColors.accent.copy(alpha = 0.18f).toArgb()
     private var cursorCacheValid = false
     private var cachedCursorIndex = -1
     private var cachedCursorX = 0f
@@ -894,7 +894,7 @@ internal class TripRouteOverlay(
         color = initialColors.textPrimary.toArgb()
         textSize = 12f * density * fontScale
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.MONOSPACE
+        typeface = Typeface.DEFAULT
     }
     // The mock's arrow, pointing along +x, in px.
     private val arrow = Path().apply {
@@ -908,7 +908,7 @@ internal class TripRouteOverlay(
     fun applyTheme(colors: BydColors, fontScale: Float) {
         themeColors = colors
         currentFontScale = fontScale
-        cursorGlowArgb = colors.accentGreen.copy(alpha = 0.18f).toArgb()
+        cursorGlowArgb = colors.accent.copy(alpha = 0.18f).toArgb()
         labelPaint.color = colors.textPrimary.toArgb()
         pinTextPaint.textSize = 12f * density * fontScale
         labelPaint.textSize = 12f * density * fontScale
@@ -963,7 +963,7 @@ internal class TripRouteOverlay(
 
     private fun drawStaticContents(targetCanvas: Canvas, projection: Projection, viewRect: Rect) {
         trackCache.buildAndDrawTrack(targetCanvas, this, projection, viewRect, screen)
-        drawPin(targetCanvas, projection, 0, themeColors.accentGreen.toArgb(), themeColors.onAccent.toArgb(), "A")
+        drawPin(targetCanvas, projection, 0, themeColors.accent.toArgb(), themeColors.onAccent.toArgb(), "A")
         drawPin(targetCanvas, projection, geoPoints.lastIndex, themeColors.textPrimary.toArgb(), themeColors.cardSurface.toArgb(), "B")
         maxSpeedIndex?.let { i ->
             speedLabel?.let { drawMarker(targetCanvas, projection, i, it, themeColors.accentOrange.toArgb(), below = false) }

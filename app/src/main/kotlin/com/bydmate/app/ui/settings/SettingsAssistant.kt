@@ -234,7 +234,7 @@ private fun AssistantStatusCard(
     onOpenPage: (AssistantPage) -> Unit,
 ) {
     val colors = BydTheme.colors
-    val borderColor = if (state.voiceEnabled) colors.accentGreen.copy(alpha = 0.3f) else colors.cardBorder
+    val borderColor = if (state.voiceEnabled) colors.socGreen.copy(alpha = 0.3f) else colors.cardBorder
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = colors.cardSurfaceElevated,
@@ -259,7 +259,7 @@ private fun AssistantStatusCard(
                     modifier = Modifier
                         .size(10.dp)
                         .clip(CircleShape)
-                        .background(if (state.voiceEnabled) colors.accentGreen else colors.textMuted),
+                        .background(if (state.voiceEnabled) colors.socGreen else colors.textMuted),
                 )
                 Text(
                     text = stringResource(
@@ -326,13 +326,13 @@ private fun AssistantKeyStatusPill(
         when (val line = KeyCheckLine.of(status, locale = locale)) {
             is KeyCheckLine.Today -> KeyPillSpec(
                 icon = Icons.Outlined.CheckCircle,
-                iconTint = colors.accentGreen,
+                iconTint = colors.accent,
                 text = stringResource(R.string.settings_assistant_key_checked_today, line.time),
                 textColor = colors.textSecondary,
             )
             is KeyCheckLine.OnDate -> KeyPillSpec(
                 icon = Icons.Outlined.CheckCircle,
-                iconTint = colors.accentGreen,
+                iconTint = colors.accent,
                 text = stringResource(R.string.settings_assistant_key_checked_date, line.date),
                 textColor = colors.textSecondary,
             )
@@ -374,7 +374,7 @@ private fun AssistantKeyStatusPill(
             Text(
                 text = pill.text,
                 color = pill.textColor,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 lineHeight = 19.sp,
             )
             Icon(
@@ -542,7 +542,7 @@ private fun AssistantTile(
             Text(
                 text = label,
                 color = colors.textMuted,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -558,7 +558,7 @@ private fun AssistantTile(
                 Text(
                     text = secondLine,
                     color = colors.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -566,8 +566,8 @@ private fun AssistantTile(
             Spacer(modifier = Modifier.weight(1f, fill = true))
             Text(
                 text = stringResource(R.string.settings_assistant_tile_change),
-                color = colors.accentGreen,
-                fontSize = 14.sp,
+                color = colors.accent,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(top = 4.dp),
             )
@@ -599,7 +599,8 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
             SettingDivider()
             LaunchedEffect(Unit) { viewModel.refreshVoicePersonaState() }
             val visiblePersonas = com.bydmate.app.voice.SeasonalPersonaUnlock.visiblePersonas(
-                unlocked = state.seasonalPersonasUnlocked,
+                // They only have Russian words.
+                unlocked = state.seasonalPersonasUnlocked && state.voiceLanguage == com.bydmate.app.voice.VoiceLanguage.RU.code,
                 currentPersonaId = state.agentPersona,
             )
             val personaLabelRes = mapOf(
@@ -616,9 +617,10 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                 Text(
                     text = stringResource(R.string.settings_agent_persona_label),
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                 )
+                SettingHint(stringResource(R.string.settings_agent_persona_explained))
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -633,26 +635,7 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                 }
             }
             SettingDivider()
-            val routeNavigatorIds = listOf(
-                RouteNavigatorUris.YANDEX,
-                RouteNavigatorUris.DGIS,
-                RouteNavigatorUris.MAPS,
-                RouteNavigatorUris.WAZE,
-                RouteNavigatorUris.MAPSME,
-            )
-            SettingChipRow(
-                title = stringResource(R.string.settings_route_navigator_label),
-                description = stringResource(R.string.settings_route_navigator_hint),
-                options = listOf(
-                    stringResource(R.string.settings_route_navigator_yandex),
-                    stringResource(R.string.settings_route_navigator_dgis),
-                    stringResource(R.string.settings_route_navigator_maps),
-                    stringResource(R.string.settings_route_navigator_waze),
-                    stringResource(R.string.settings_route_navigator_organic_maps_mapsme),
-                ),
-                selectedIndex = routeNavigatorIds.indexOf(state.routeNavigator).coerceAtLeast(0),
-                onSelect = { viewModel.setRouteNavigator(routeNavigatorIds[it]) },
-            )
+            NavigatorChoiceRow(state.routeNavigator, viewModel::setRouteNavigator)
             val context = LocalContext.current
             SettingHint(
                 routeNavigatorStatusText(
@@ -695,8 +678,8 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                     val chipShape = RoundedCornerShape(10.dp)
                     Surface(
                         shape = chipShape,
-                        color = if (filled) colors.accentGreenBg else colors.navyMid,
-                        border = BorderStroke(1.dp, if (filled) colors.accentGreenBorder else colors.cardBorder),
+                        color = if (filled) colors.accentBg else colors.navyMid,
+                        border = BorderStroke(1.dp, if (filled) colors.accentBorder else colors.cardBorder),
                         modifier = Modifier
                             .heightIn(min = 48.dp)
                             .clip(chipShape)
@@ -709,7 +692,7 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                             Text(
                                 text = if (filled) "$label: $value" else label,
                                 color = if (filled) colors.textPrimary else colors.textSecondary,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 fontWeight = if (filled) FontWeight.Medium else FontWeight.Normal,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -722,7 +705,7 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                 Text(
                     stringResource(R.string.settings_agent_memory_empty),
                     color = colors.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                 )
             } else {
                 state.agentMemoryEntries.forEach { entry ->
@@ -742,7 +725,7 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                             Text(
                                 "\u2022 ${entry.text}",
                                 color = colors.textSecondary,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 lineHeight = 18.sp,
                             )
                         }
@@ -752,8 +735,8 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                         ) {
                             Text(
                                 stringResource(R.string.settings_agent_memory_edit),
-                                color = colors.accentGreen,
-                                fontSize = 12.sp,
+                                color = colors.accent,
+                                fontSize = 13.sp,
                             )
                         }
                         TextButton(
@@ -763,7 +746,7 @@ private fun AssistantPersonaAndMemory(state: SettingsUiState, viewModel: Setting
                             Text(
                                 stringResource(R.string.settings_agent_memory_forget_one),
                                 color = colors.textSecondary,
-                                fontSize = 12.sp,
+                                fontSize = 13.sp,
                             )
                         }
                     }
@@ -931,7 +914,7 @@ private fun AssistantMoreRow(onClick: () -> Unit) {
                 Text(
                     text = stringResource(R.string.settings_assistant_more_hint),
                     color = colors.textMuted,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 18.sp,
                 )
             }

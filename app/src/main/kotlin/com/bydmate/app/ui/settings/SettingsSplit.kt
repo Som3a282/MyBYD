@@ -234,7 +234,7 @@ internal fun SplitSection(viewModel: SettingsViewModel) {
                 enabled = hasLastPair && splitEnabled,
             )
             clearStatus?.let {
-                Text(it, color = colors.accentGreen, fontSize = 12.sp)
+                Text(it, color = colors.accent, fontSize = 13.sp)
             }
         }
     }
@@ -425,7 +425,7 @@ private fun SplitLaunchBlock(viewModel: SettingsViewModel) {
                     } else {
                         stringResource(R.string.settings_split_key_rule_conflict_many, rules.joinToString(", ") { it.name })
                     },
-                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp,
+                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp,
                 )
             },
             confirmButton = {
@@ -436,7 +436,7 @@ private fun SplitLaunchBlock(viewModel: SettingsViewModel) {
                         pendingKeyConflict = null
                     },
                     modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text(stringResource(R.string.settings_split_key_rule_disable), color = colors.accentGreen) }
+                ) { Text(stringResource(R.string.settings_split_key_rule_disable), color = colors.accent) }
             },
             dismissButton = {
                 TextButton(
@@ -458,7 +458,7 @@ private fun SplitLaunchBlock(viewModel: SettingsViewModel) {
             text = {
                 Text(
                     stringResource(R.string.settings_split_tap_replace_text, label),
-                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp,
+                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp,
                 )
             },
             confirmButton = {
@@ -468,7 +468,7 @@ private fun SplitLaunchBlock(viewModel: SettingsViewModel) {
                         replaceAppLabel = null
                     },
                     modifier = Modifier.heightIn(min = 48.dp),
-                ) { Text(stringResource(R.string.settings_split_tap_replace_confirm), color = colors.accentGreen) }
+                ) { Text(stringResource(R.string.settings_split_tap_replace_confirm), color = colors.accent) }
             },
             dismissButton = {
                 TextButton(onClick = { replaceAppLabel = null }, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -517,18 +517,18 @@ internal fun LearnButtonDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = colors.accentGreen)
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = colors.accent)
                     Text(stringResource(R.string.learn_button_waiting))
                 }
                 is LearnUiState.Rejected -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.learn_button_rejected))
-                    Text(steeringButtonLabel(s.keyCode), color = colors.textSecondary, fontSize = 12.sp)
+                    Text(steeringButtonLabel(s.keyCode), color = colors.textSecondary, fontSize = 13.sp)
                 }
                 is LearnUiState.Occupied -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(s.reason)
                     Text(
                         "${steeringButtonLabel(s.keyCode)} (${s.keyCode})",
-                        color = colors.textSecondary, fontSize = 12.sp,
+                        color = colors.textSecondary, fontSize = 13.sp,
                     )
                 }
                 is LearnUiState.Captured -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -541,7 +541,7 @@ internal fun LearnButtonDialog(
                     if (isFirmwareMediaTrackKey(s.keyCode)) {
                         Text(
                             stringResource(R.string.learn_button_media_track_hint),
-                            color = colors.textSecondary, fontSize = 12.sp,
+                            color = colors.textSecondary, fontSize = 13.sp,
                         )
                     }
                 }

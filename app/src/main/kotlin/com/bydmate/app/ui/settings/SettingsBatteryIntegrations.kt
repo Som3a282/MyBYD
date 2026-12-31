@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.bydmate.app.R
 import com.bydmate.app.data.car.EgyptCars
 import com.bydmate.app.data.repository.SettingsRepository
@@ -53,6 +54,7 @@ internal fun BatterySection(
     state: SettingsUiState,
     viewModel: SettingsViewModel,
     onOpenTariffPeriods: () -> Unit,
+    appearanceVm: AppearanceViewModel = hiltViewModel(),
 ) {
     val colors = BydTheme.colors
     val vehicleKind by viewModel.vehicleKind.collectAsStateWithLifecycle()
@@ -69,11 +71,15 @@ internal fun BatterySection(
         ) {
             Text(stringResource(R.string.car_model_label), color = colors.textPrimary, fontSize = 15.sp)
             CarModelPicker(
-                selected = EgyptCars.selected(state.carModelId, state.batteryCapacity),
-                onSelect = { viewModel.saveCar(it) },
+                selected = EgyptCars.byId(state.carModelId),
+                onSelect = {
+                    viewModel.saveCar(it)
+                    appearanceVm.setCar(it.id)
+                },
                 modifier = Modifier.fillMaxWidth(),
             )
             SettingHint(stringResource(R.string.car_model_hint))
+            CarPicturePreview(appearanceVm)
             SettingDivider()
             SettingsTextField(
                 label = stringResource(R.string.settings_battery_capacity_label),
@@ -96,7 +102,7 @@ internal fun BatterySection(
                     Text(
                         text = stringResource(R.string.settings_fuel_tank_liters_invalid),
                         color = colors.socRed,
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                     )
                 } else {
                     SettingHint(stringResource(R.string.settings_fuel_tank_liters_desc))
@@ -120,7 +126,7 @@ internal fun BatterySection(
             )
             SettingHint(stringResource(R.string.settings_tariff_periods_hint))
             state.tariffRecalcStatus?.let {
-                Text(it, color = colors.accentGreen, fontSize = 12.sp)
+                Text(it, color = colors.accent, fontSize = 13.sp)
             }
         }
     }
@@ -238,7 +244,7 @@ internal fun AbrpSettingsBlock(
                 style = SettingButtonStyle.Primary,
             )
             state.abrpSaveStatus?.let {
-                Text(it, color = colors.accentGreen, fontSize = 12.sp)
+                Text(it, color = colors.accent, fontSize = 13.sp)
             }
         }
     }
@@ -303,7 +309,7 @@ internal fun WebhookSettingsBlock(
                 style = SettingButtonStyle.Primary,
             )
             state.webhookSaveStatus?.let {
-                Text(it, color = colors.accentGreen, fontSize = 12.sp)
+                Text(it, color = colors.accent, fontSize = 13.sp)
             }
         }
     }

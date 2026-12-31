@@ -51,11 +51,10 @@ fun SetupSectionCaption(
 ) {
     val colors = BydTheme.colors
     Text(
-        text = text.uppercase(),
+        text = text,
         color = colors.textMuted,
-        fontSize = 13.sp,
+        fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.5.sp,
         modifier = modifier,
     )
 }
@@ -68,12 +67,12 @@ fun SetupBadge(
     modifier: Modifier = Modifier,
 ) {
     val colors = BydTheme.colors
-    val borderColor = if (highlighted) colors.accentGreen.copy(alpha = 0.5f) else colors.cardBorder
-    val textColor = if (highlighted) colors.accentGreen else colors.textSecondary
+    val borderColor = if (highlighted) colors.accent.copy(alpha = 0.5f) else colors.cardBorder
+    val textColor = if (highlighted) colors.accent else colors.textSecondary
     Text(
         text = text,
         color = textColor,
-        fontSize = 12.sp,
+        fontSize = 13.sp,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
@@ -100,8 +99,8 @@ fun SetupOptionCard(
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val colors = BydTheme.colors
-    val borderColor = if (selected) colors.accentGreen else colors.cardBorder
-    val bgColor = if (selected) colors.accentGreenBg else colors.navyMid
+    val borderColor = if (selected) colors.accent else colors.cardBorder
+    val bgColor = if (selected) colors.accentBg else colors.navyMid
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = bgColor,
@@ -146,7 +145,7 @@ fun SetupOptionCard(
                     Text(
                         text = disabledReason,
                         color = colors.textSecondary,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         lineHeight = 20.sp,
                     )
                 } else {
@@ -154,7 +153,7 @@ fun SetupOptionCard(
                         Text(
                             text = description,
                             color = colors.textSecondary,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 20.sp,
                         )
                     }
@@ -162,7 +161,7 @@ fun SetupOptionCard(
                         Text(
                             text = warning,
                             color = colors.socYellow,
-                            fontSize = 14.sp,
+                            fontSize = 15.sp,
                             lineHeight = 20.sp,
                         )
                     }
@@ -189,7 +188,7 @@ private fun SetupRadioDot(
             .size(22.dp)
             .border(
                 width = if (selected) 7.dp else 2.dp,
-                color = if (selected) colors.accentGreen else colors.textMuted,
+                color = if (selected) colors.accent else colors.textMuted,
                 shape = CircleShape,
             ),
     )
@@ -209,7 +208,7 @@ fun SetupStatusBanner(
 ) {
     val colors = BydTheme.colors
     val (border, bg, tint) = when (tone) {
-        SetupBannerTone.Positive -> Triple(colors.accentGreen, colors.accentGreenBg, colors.accentGreen)
+        SetupBannerTone.Positive -> Triple(colors.socGreen, colors.socGreenBg, colors.socGreen)
         SetupBannerTone.Neutral -> Triple(colors.cardBorder, colors.navyMid, colors.textSecondary)
         SetupBannerTone.Warning -> Triple(colors.socYellowBorder, colors.socYellowBg, colors.socYellow)
         SetupBannerTone.Error -> Triple(colors.socRedBorder, colors.socRedBg, colors.socRed)
@@ -247,7 +246,7 @@ fun SetupStatusBanner(
                     Text(
                         text = subtitle,
                         color = colors.textSecondary,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         lineHeight = 19.sp,
                     )
                 }
@@ -272,10 +271,10 @@ fun SetupPrimaryButton(
         enabled = enabled,
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = colors.accentGreen,
-            contentColor = colors.onAccent,
-            disabledContainerColor = colors.accentGreen.copy(alpha = 0.3f),
-            disabledContentColor = colors.onAccent.copy(alpha = 0.6f),
+            containerColor = colors.actionFill,
+            contentColor = colors.onAction,
+            disabledContainerColor = colors.actionFill.copy(alpha = 0.3f),
+            disabledContentColor = colors.onAction.copy(alpha = 0.6f),
         ),
         contentPadding = PaddingValues(horizontal = 22.dp, vertical = 12.dp),
         modifier = modifier.heightIn(min = 52.dp),

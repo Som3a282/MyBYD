@@ -85,7 +85,7 @@ internal fun EcuFirmwareDialog(
                     ) {
                         when {
                             checking -> CheckProgress(fw)
-                            fw.huChanged -> Text(stringResource(R.string.tech_fw_hu_note), color = colors.accentBlue, fontSize = 13.sp, modifier = Modifier.padding(vertical = 4.dp))
+                            fw.huChanged -> Text(stringResource(R.string.tech_fw_hu_note), color = colors.accentBlue, fontSize = 14.sp, modifier = Modifier.padding(vertical = 4.dp))
                         }
                         when {
                             checking -> Unit
@@ -115,11 +115,11 @@ private fun subtitle(context: Context, fw: FirmwareUiState): String? {
 @Composable
 private fun CheckProgress(fw: FirmwareUiState) {
     val colors = BydTheme.colors
-    Text(stringResource(R.string.tech_fw_progress, fw.done, fw.total), color = colors.textMuted, fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp))
+    Text(stringResource(R.string.tech_fw_progress, fw.done, fw.total), color = colors.textMuted, fontSize = 13.sp, modifier = Modifier.padding(vertical = 4.dp))
     if (fw.total > 0) {
         LinearProgressIndicator(
             progress = { (fw.done.toFloat() / fw.total).coerceIn(0f, 1f) },
-            color = colors.accentGreen,
+            color = colors.socGreen,
             trackColor = colors.cardBorder,
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         )
@@ -134,14 +134,14 @@ private fun Sections(context: Context, rows: List<FirmwareRow>) {
     val labels = firmwareLabels(context)
     for ((header, list) in listOf(labels.updated(s.updated.size) to s.updated, labels.unchanged(s.unchanged.size) to s.unchanged, labels.first(s.first.size) to s.first)) {
         if (list.isEmpty()) continue
-        Text(header, color = colors.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
+        Text(header, color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
         list.forEach { BlockRow(it, labels.blockName(it.name)) }
     }
     if (s.silent.isNotEmpty()) {
         Text(
             labels.silent(s.silent.size) + ": " + s.silent.joinToString(", ") { EcuFirmwareText.addr(it.addr) },
             color = colors.textMuted,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             modifier = Modifier.padding(top = 10.dp),
         )
     }
@@ -152,12 +152,12 @@ private fun Sections(context: Context, rows: List<FirmwareRow>) {
 private fun BlockRow(row: FirmwareRow, name: String) {
     val colors = BydTheme.colors
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
-        Text(EcuFirmwareText.addr(row.addr), color = colors.textMuted, fontSize = 12.sp, fontFamily = FontFamily.Monospace, modifier = Modifier.widthIn(min = 68.dp))
-        Text(name, color = colors.textSecondary, fontSize = 13.sp, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
+        Text(EcuFirmwareText.addr(row.addr), color = colors.textMuted, fontSize = 13.sp, fontFamily = FontFamily.Monospace, modifier = Modifier.widthIn(min = 68.dp))
+        Text(name, color = colors.textSecondary, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
         Text(
             EcuFirmwareText.versionLine(row),
             color = if (row.change == FirmwareChange.UPDATED) colors.accentBlue else colors.textPrimary,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             fontFamily = FontFamily.Monospace,
         )
@@ -188,9 +188,9 @@ private fun Footer(state: TechPanelUiState, window: FirmwareWindowState, onCheck
         }
         Column(modifier = Modifier.weight(1f)) {
             if (!checking && state.scanLabel == DtcScanLabel.ONLY_PARK) {
-                Text(stringResource(R.string.tech_fw_only_on_p), color = colors.textMuted, fontSize = 11.sp)
+                Text(stringResource(R.string.tech_fw_only_on_p), color = colors.textMuted, fontSize = 13.sp)
             }
-            sendResultText(context, window.sendResult)?.let { Text(it, color = colors.textSecondary, fontSize = 11.sp) }
+            sendResultText(context, window.sendResult)?.let { Text(it, color = colors.textSecondary, fontSize = 13.sp) }
         }
     }
 }

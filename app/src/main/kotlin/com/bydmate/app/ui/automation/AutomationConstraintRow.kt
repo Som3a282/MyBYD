@@ -98,7 +98,7 @@ internal fun ConstraintRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "$n",
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.accentBlue,
                 modifier = Modifier.width(24.dp),
@@ -211,7 +211,7 @@ internal fun BlueChoiceChip(label: String, selected: Boolean, onClick: () -> Uni
             label,
             fontSize = EDITOR_TEXT,
             fontWeight = FontWeight.SemiBold,
-            color = if (selected) colors.onAccent else colors.textSecondary,
+            color = if (selected) colors.onSelected else colors.textSecondary,
         )
     }
 }
@@ -349,12 +349,12 @@ private fun ScheduleConstraintControls(
                 Spacer(Modifier.width(6.dp))
                 Text(
                     exactError,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     color = colors.accentOrange,
                 )
             }
         }
-        Text(stringResource(R.string.automation_schedule_days_label), fontSize = 14.sp, color = colors.textSecondary)
+        Text(stringResource(R.string.automation_schedule_days_label), fontSize = 15.sp, color = colors.textSecondary)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             dayLabels.forEach { (d, label) ->
                 DayChip(

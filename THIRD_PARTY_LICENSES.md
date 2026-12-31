@@ -1,5 +1,29 @@
 # Third-Party Licenses
 
+## Car Pictures
+
+The pictures in `car-pictures/v1/` are photographs from Wikimedia Commons. All were modified for MyBYD: background removed, registration plates blanked, resized. The modified versions of the CC BY-SA photographs are offered under the same licence as the original. The authors do not endorse MyBYD.
+
+| File | Original | Author | Licence |
+| --- | --- | --- | --- |
+| `dolphin_surf.webp` | [BYD Dolphin Surf IAA 2025 DSC 2031.jpg](https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IAA_2025_DSC_2031.jpg) | Alexander Migl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `atto_2.webp` | [(SGP-Singapore) Showcar BYD Atto 2 No-plate 2026-01-09.jpg](https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg) | S5A-0043 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `sealion_6_dmi.webp` | [2024 BYD Sealion 6 2.jpg](https://commons.wikimedia.org/wiki/File:2024_BYD_Sealion_6_2.jpg) | Agratsa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `sealion_5.webp` | [BYD Sealion 5 DM-i 2025 (9).jpg](https://commons.wikimedia.org/wiki/File:BYD_Sealion_5_DM-i_2025_(9).jpg) | Captainmorlypogi1959 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `ti7.webp` | [(SGP-Singapore) Showcar Fangchengbao Ti7 No-plate 2026-01-09.jpg](https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_Fangchengbao_Ti7_No-plate_2026-01-09.jpg) | S5A-0043 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `atto_8.webp` | [BYD Atto 8 Auto Zuerich 2026 IMG 9279.jpg](https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg) | Alexander Migl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `m9.webp` | [2025 BYD Xia.png](https://commons.wikimedia.org/wiki/File:2025_BYD_Xia.png) | iMoD Official | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| `shark_6.webp` | [2024 BYD Shark DMO 2.jpg](https://commons.wikimedia.org/wiki/File:2024_BYD_Shark_DMO_2.jpg) | Agratsa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `sealion_6_ev.webp` | [BYD Seal U IAA 2023 1X7A0034.jpg](https://commons.wikimedia.org/wiki/File:BYD_Seal_U_IAA_2023_1X7A0034.jpg) | Alexander-93 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+
+## Car Model
+
+The Sealion 06 pictures in `app/src/main/assets/car3d/sealion_06/` are rendered from a 3D model. This work is based on ["2026 BYD SEALION 8"](https://sketchfab.com/3d-models/2026-byd-sealion-8-b218a46292464e34bf9ead9d8112a7a7) by [GARAGISTA](https://sketchfab.com/-garagista1753d1) licensed under [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/). Changed for MyBYD: doors, windows and trunk separated so that they open, luggage space added, model badges removed, repainted, and rendered to still pictures. The author does not endorse MyBYD. The same notice is packaged in the APK at `app/src/main/assets/licenses/CAR-MODEL.txt`.
+
+## Wake Phrase Model
+
+The model in `app/src/main/assets/wake/` is the keyword spotter `sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20` from the [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/releases/tag/kws-models) project, Copyright Xiaomi Corporation and the k2-fsa authors, licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
 ## Bundled Fonts
 
 BYDMate bundles static TTF subsets of **Golos Text** and **Oswald** in `app/src/main/res/font/` for rendering the 2026 Year-in-Review card. Both font families are licensed under the **SIL Open Font License, Version 1.1**. The full license text is also packaged in the APK at `app/src/main/assets/licenses/OFL-1.1-FONTS.txt`.

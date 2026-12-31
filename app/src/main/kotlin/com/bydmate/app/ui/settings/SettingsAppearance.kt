@@ -35,6 +35,7 @@ import com.bydmate.app.data.car.CarPresetId
 import com.bydmate.app.data.car.CarVisualCatalog
 import com.bydmate.app.data.car.DashboardBgMode
 import com.bydmate.app.data.car.DashboardBgState
+import com.bydmate.app.data.car.EgyptCars
 import com.bydmate.app.data.local.LocalePreferences
 import com.bydmate.app.ui.components.BydDropdownField
 import com.bydmate.app.ui.components.BydSecondaryButton
@@ -163,7 +164,8 @@ private fun DashboardCarTextPickerCard(
         if (uri != null) onImportPhoto(uri)
     }
 
-    val detectedName = CarVisualCatalog.presetForAutoType(bgState.detectedAutoType).displayName
+    val detectedName = EgyptCars.byId(bgState.shownCarId)?.name
+        ?: CarVisualCatalog.presetForAutoType(bgState.detectedAutoType).displayName
     val autoLabel = stringResource(R.string.settings_car_auto_detected, detectedName)
     val noneLabel = stringResource(R.string.settings_car_bg_none)
     val customActiveLabel = stringResource(R.string.settings_car_bg_custom_active)
@@ -234,7 +236,7 @@ private fun DashboardCarTextPickerCard(
             Text(
                 text = stringResource(R.string.settings_car_custom_photo_hint),
                 color = colors.textSecondary,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 lineHeight = 16.sp,
             )
 
@@ -246,8 +248,8 @@ private fun DashboardCarTextPickerCard(
                 ) {
                     Text(
                         text = stringResource(R.string.settings_car_custom_photo_saved),
-                        color = colors.accentGreen,
-                        fontSize = 13.sp,
+                        color = colors.accent,
+                        fontSize = 14.sp,
                         modifier = Modifier.weight(1f),
                     )
                     BydSecondaryButton(
@@ -262,7 +264,7 @@ private fun DashboardCarTextPickerCard(
                 Text(
                     text = stringResource(R.string.settings_car_custom_photo_error),
                     color = colors.socRed,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                 )
             }
         }
@@ -383,7 +385,7 @@ private fun AppearanceUnitsCard(
                 Text(
                     text = stringResource(R.string.settings_app_currency_label),
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f),
                 )

@@ -1,5 +1,7 @@
 package com.bydmate.app
 
+import androidx.core.view.WindowCompat
+import androidx.compose.runtime.SideEffect
 import android.Manifest
 import android.content.Context
 import android.content.SharedPreferences
@@ -138,7 +140,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val baseConfig = LocalConfiguration.current
-        val localizedConfig = remember(lang, baseConfig.uiMode) {
+        val localizedConfig = remember(lang, baseConfig) {
             Configuration(baseConfig).apply {
                 setLocale(appLocaleFor(lang))
             }
@@ -149,6 +151,13 @@ class MainActivity : AppCompatActivity() {
             LayoutDirection.Ltr
         }
         val isDark by themeModeController.isDark.collectAsState()
+        // Dark clock and icons on the light background, light ones on the dark one.
+        SideEffect {
+            WindowCompat.getInsetsController(window, window.decorView).apply {
+                isAppearanceLightStatusBars = !isDark
+                isAppearanceLightNavigationBars = !isDark
+            }
+        }
 
         BYDMateTheme(darkTheme = isDark, fontScale = fontScale) {
             CompositionLocalProvider(

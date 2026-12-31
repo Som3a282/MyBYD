@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bydmate.app.ui.components.forwardArrow
 import com.bydmate.app.R
 import com.bydmate.app.data.local.entity.ChargeEntity
 import com.bydmate.app.domain.cost.TariffSchedule
@@ -186,7 +187,7 @@ fun ChargeEditDialog(
                                             SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date(startTs))
                                         },
                                         color = colors.textPrimary,
-                                        fontSize = 14.sp,
+                                        fontSize = 15.sp,
                                         fontWeight = FontWeight.SemiBold,
                                     )
                                 }
@@ -260,9 +261,9 @@ fun ChargeEditDialog(
                                         singleLine = true,
                                     )
                                     Text(
-                                        " → ",
+                                        " ${forwardArrow()} ",
                                         color = colors.textMuted,
-                                        fontSize = 13.sp,
+                                        fontSize = 14.sp,
                                         modifier = Modifier.padding(horizontal = 4.dp)
                                     )
                                     OutlinedTextField(
@@ -310,7 +311,7 @@ fun ChargeEditDialog(
                                         Text(
                                             stringResource(R.string.charges_edit_kwh_from_soc, batteryCapacityKwh),
                                             color = colors.textMuted,
-                                            fontSize = 11.sp,
+                                            fontSize = 13.sp,
                                             modifier = Modifier.padding(start = 8.dp)
                                         )
                                     }
@@ -342,7 +343,7 @@ fun ChargeEditDialog(
                                         if (meterKwh != null) stringResource(R.string.charges_edit_meter_used)
                                         else stringResource(R.string.charges_edit_loss_estimate, lossPct),
                                         color = colors.textMuted,
-                                        fontSize = 11.sp,
+                                        fontSize = 13.sp,
                                         modifier = Modifier.padding(start = 8.dp)
                                     )
                                 }
@@ -376,7 +377,7 @@ fun ChargeEditDialog(
                                 Text(
                                     computedCost?.let { "%.2f $currencySymbol".format(it) } ?: "—",
                                     color = colors.textPrimary,
-                                    fontSize = 14.sp,
+                                    fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
                             }
@@ -400,8 +401,8 @@ fun ChargeEditDialog(
                                     ) {
                                         Text(
                                             stringResource(R.string.charges_edit_follow_period),
-                                            color = colors.accentGreen,
-                                            fontSize = 14.sp
+                                            color = colors.accent,
+                                            fontSize = 15.sp
                                         )
                                     }
                                     Spacer(modifier = Modifier.width(8.dp))
@@ -410,7 +411,7 @@ fun ChargeEditDialog(
                                     onClick = onDismiss,
                                     modifier = Modifier.heightIn(min = 48.dp),
                                 ) {
-                                    Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 14.sp)
+                                    Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 15.sp)
                                 }
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Button(
@@ -434,15 +435,15 @@ fun ChargeEditDialog(
                                     },
                                     shape = RoundedCornerShape(8.dp),
                                     colors = ButtonDefaults.buttonColors(
-                                        containerColor = colors.accentGreen,
-                                        contentColor = colors.onAccent,
+                                        containerColor = colors.actionFill,
+                                        contentColor = colors.onAction,
                                     ),
                                     modifier = Modifier.heightIn(min = 48.dp),
                                 ) {
                                     Text(
                                         stringResource(R.string.charges_edit_save_button),
-                                        color = colors.onAccent,
-                                        fontSize = 14.sp,
+                                        color = colors.onAction,
+                                        fontSize = 15.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
                                 }
@@ -470,7 +471,7 @@ fun ChargeEditDialog(
                         },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text(stringResource(R.string.charges_edit_save_button), color = colors.accentGreen, fontSize = 14.sp)
+                        Text(stringResource(R.string.charges_edit_save_button), color = colors.accent, fontSize = 15.sp)
                     }
                 }
             },
@@ -480,7 +481,7 @@ fun ChargeEditDialog(
                         onClick = { showDatePicker = false },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 14.sp)
+                        Text(stringResource(R.string.settings_cancel_button), color = colors.textSecondary, fontSize = 15.sp)
                     }
                 }
             }
@@ -504,7 +505,7 @@ private fun ChargeFieldRow(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(label, color = colors.textSecondary, fontSize = 13.sp)
+            Text(label, color = colors.textSecondary, fontSize = 14.sp)
             content()
         }
     } else {
@@ -516,7 +517,7 @@ private fun ChargeFieldRow(
             Text(
                 label,
                 color = colors.textSecondary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 modifier = Modifier.widthIn(min = 80.dp),
             )
             Box(modifier = Modifier.weight(1f)) {
@@ -567,11 +568,11 @@ private fun TypeRadio(label: String, selected: Boolean, colors: BydColors, onCli
             selected = selected,
             onClick = onClick,
             colors = RadioButtonDefaults.colors(
-                selectedColor = colors.accentGreen,
+                selectedColor = colors.accent,
                 unselectedColor = colors.textMuted
             ),
         )
-        Text(label, color = colors.textPrimary, fontSize = 13.sp)
+        Text(label, color = colors.textPrimary, fontSize = 14.sp)
     }
 }
 
@@ -580,10 +581,10 @@ private fun chargeFieldColors(colors: BydColors) = OutlinedTextFieldDefaults.col
     focusedTextColor = colors.textPrimary,
     unfocusedTextColor = colors.textPrimary,
     disabledTextColor = colors.textMuted,
-    focusedBorderColor = colors.accentGreen,
+    focusedBorderColor = colors.accent,
     unfocusedBorderColor = colors.cardBorder,
     disabledBorderColor = colors.cardBorder,
-    cursorColor = colors.accentGreen,
+    cursorColor = colors.accent,
 )
 
 private const val LARGE_FONT_SCALE = 1.25f

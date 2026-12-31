@@ -47,6 +47,28 @@ class SharedAdaptiveLoopLifecycleTest {
         }
     }
 
+    @Test fun `after a wake-up a car that is off is read every two seconds, for ten minutes`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var reads = 0
+        val reader = mockk<ParsReader>()
+        coEvery { reader.fetch() } answers {
+            reads++
+            diParsData(soc = 80, powerState = 0)
+        }
+        val energy = mockk<EnergyDataReader> { every { isAvailable() } returns true }
+        val loop = SharedAdaptiveLoop(reader, mockk(relaxed = true), energy, dispatcher,
+            elapsedNow = { testScheduler.currentTime })
+        loop.wakeUp()
+        val job = loop.start(TestScope(dispatcher))
+        advanceTimeBy(20_001)
+        assertEquals(true, reads in 10..12)
+        advanceTimeBy(600_000)
+        val late = reads
+        advanceTimeBy(60_000)
+        assertEquals("back to the slow pace", 2, reads - late)
+        job.cancel()
+    }
+
     @Test fun `start is idempotent`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val reader = mockk<ParsReader>(relaxed = true)

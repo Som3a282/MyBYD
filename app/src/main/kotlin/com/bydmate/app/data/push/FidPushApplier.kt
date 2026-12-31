@@ -237,6 +237,7 @@ object FidPushApplier {
         "windowRR" to { d, v -> d.copy(windowRR = v) },
         "sunroof" to { d, v -> d.copy(sunroof = v) },
         "trunk" to { d, v -> d.copy(trunk = v) },
+        "mirrorFold" to { d, v -> d.copy(mirrorFold = v) },
         "frontTrunk" to { d, v -> d.copy(frontTrunk = v) },
         "hood" to { d, v -> d.copy(hood = v) },
         "lockFL" to { d, v -> d.copy(lockFL = v) },

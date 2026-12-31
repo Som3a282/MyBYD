@@ -79,6 +79,11 @@ class VehicleApiImpl @Inject @Suppress("LongParameterList") constructor( // Hilt
         gear = { FidAddresses.of("gear").let { autoservice.getInt(it.device, it.fid) } },
     )
 
+    private val mirrorFoldChannel = MirrorFoldChannel(
+        GuardedWriter { name, value, beforeSend -> doWriteOutcome(name, value, journaled = false, beforeSend = beforeSend) },
+        MirrorReader { fid -> helper.read(WriteAllowlist.BODYWORK_DEV, fid)?.toInt() },
+    )
+
     private val rearSeatHeatChannel = RearSeatHeatChannel(
         SeatWriter { name, value -> doWriteOutcome(name, value, journaled = false) },
         RearSeatReader { fid -> helper.read(RearSeatHeat.READ_DEV, fid)?.toInt() },
@@ -114,8 +119,11 @@ class VehicleApiImpl @Inject @Suppress("LongParameterList") constructor( // Hilt
 
     // ─── Writes ────────────────────────────────────────────────────────────────
 
+    override suspend fun dispatch(commandString: String): Result<Unit> =
+        dispatchForThisCar(RoofShade.forThisCar(commandString))
+
     @Suppress("CyclomaticComplexMethod") // one early route per command family
-    override suspend fun dispatch(commandString: String): Result<Unit> {
+    private suspend fun dispatchForThisCar(commandString: String): Result<Unit> {
         // Rear seat heat (#327): write + readback as one unit, like the seat sequence below.
         CommandTranslator.resolveRearSeatHeat(commandString)?.let { cmd ->
             return withContext(NonCancellable) { rearSeatHeat(cmd) }
@@ -471,6 +479,7 @@ class VehicleApiImpl @Inject @Suppress("LongParameterList") constructor( // Hilt
         action in HUD_ACTIONS -> withContext(NonCancellable) { hudSwitch(action) }
         action in SPOILER_ACTIONS -> withContext(NonCancellable) { spoiler(action) }
         action in WIPER_SERVICE_ACTIONS -> withContext(NonCancellable) { wiperService(action) }
+        action in MIRROR_FOLD_ACTIONS -> withContext(NonCancellable) { mirrorFold(action) }
         action in BatteryPreheatChannel.ACTIONS ->
             withContext(NonCancellable) { batteryPreheatChannel.dispatch(action, readbackScope) }
         else -> DriveMode.ofAction(action)?.let { mode -> withContext(NonCancellable) { driveMode(mode) } }
@@ -583,6 +592,26 @@ class VehicleApiImpl @Inject @Suppress("LongParameterList") constructor( // Hilt
             WiperServiceChannel.Result.UNREACHABLE ->
                 Result.failure(VehicleWriteError.HelperUnreachable(action, outcome.verdict))
             WiperServiceChannel.Result.UNCONFIRMED ->
+                Result.failure(VehicleWriteError.Unconfirmed(action, "result not confirmed (${outcome.verdict})"))
+        }
+    }
+
+    /** Door mirrors through their channel, logged like the wiper verdict row. */
+    private suspend fun mirrorFold(action: String): Result<Unit> {
+        val outcome = mirrorFoldChannel.actuate(fold = action == "mirrors_fold")
+        val entry = allowlist.find(action)
+        logWrite(
+            action, if (outcome.written) WriteAllowlist.BODYWORK_DEV else 0, entry?.writeFid ?: -1, entry?.valueMin ?: -1,
+            outcome.state, outcome.result == MirrorFoldChannel.Result.OK, "verdict=${outcome.verdict}", validated = true,
+        )
+        return when (outcome.result) {
+            MirrorFoldChannel.Result.OK -> Result.success(Unit)
+            MirrorFoldChannel.Result.NO_EFFECT -> Result.failure(VehicleWriteError.Unsupported(action))
+            MirrorFoldChannel.Result.BLOCKED ->
+                Result.failure(VehicleWriteError.StateBlocked(action, outcome.verdict))
+            MirrorFoldChannel.Result.UNREACHABLE ->
+                Result.failure(VehicleWriteError.HelperUnreachable(action, outcome.verdict))
+            MirrorFoldChannel.Result.UNCONFIRMED ->
                 Result.failure(VehicleWriteError.Unconfirmed(action, "result not confirmed (${outcome.verdict})"))
         }
     }
@@ -1198,6 +1227,7 @@ class VehicleApiImpl @Inject @Suppress("LongParameterList") constructor( // Hilt
         private val HUD_ACTIONS = setOf("hud_on", "hud_off")
         private val SPOILER_ACTIONS = setOf("spoiler_up", "spoiler_down", "spoiler_auto_on")
         private val WIPER_SERVICE_ACTIONS = setOf("wiper_service_up", "wiper_service_park")
+        private val MIRROR_FOLD_ACTIONS = setOf("mirrors_fold", "mirrors_unfold")
         private val TRUNK_OPEN_ACTIONS = setOf("front_trunk_open", "trunk_open", "open_trunk")
         private const val GEAR_PARK = 1
 

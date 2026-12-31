@@ -174,7 +174,7 @@ private fun SplitScreenEditDialog(
                 Column {
                     Text(
                         stringResource(R.string.split_action_narrow_label),
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         color = colors.textSecondary,
                     )
                     Spacer(Modifier.height(4.dp))
@@ -196,7 +196,7 @@ private fun SplitScreenEditDialog(
                 Column {
                     Text(
                         stringResource(R.string.split_action_wide_label),
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         color = colors.textSecondary,
                     )
                     Spacer(Modifier.height(4.dp))
@@ -219,13 +219,13 @@ private fun SplitScreenEditDialog(
                     FilterChip(
                         selected = side == "right",
                         onClick = { side = "right" },
-                        label = { Text(sideRightLabel, fontSize = 14.sp) },
+                        label = { Text(sideRightLabel, fontSize = 15.sp) },
                     )
                     Spacer(Modifier.width(8.dp))
                     FilterChip(
                         selected = side == "left",
                         onClick = { side = "left" },
-                        label = { Text(sideLeftLabel, fontSize = 14.sp) },
+                        label = { Text(sideLeftLabel, fontSize = 15.sp) },
                     )
                 }
             }
@@ -238,7 +238,7 @@ private fun SplitScreenEditDialog(
             ) {
                 Text(
                     stringResource(R.string.automation_save_button),
-                    color = if (canSave) colors.accentGreen else colors.textMuted,
+                    color = if (canSave) colors.accent else colors.textMuted,
                 )
             }
         },

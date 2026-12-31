@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Notifications
@@ -49,14 +50,14 @@ internal fun AutoChip(label: String, selected: Boolean, modifier: Modifier = Mod
         selected = selected,
         onClick = onClick,
         modifier = modifier,
-        label = { Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium) },
+        label = { Text(label, fontSize = 15.sp, fontWeight = FontWeight.Medium) },
         colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = colors.accentGreen,
-            selectedLabelColor = colors.onAccent,
+            selectedContainerColor = colors.selectedFill,
+            selectedLabelColor = colors.onSelected,
             containerColor = colors.cardSurface,
             labelColor = colors.textSecondary
         ),
-        shape = RoundedCornerShape(8.dp),
+        shape = CircleShape,
         border = FilterChipDefaults.filterChipBorder(
             borderColor = Color.Transparent,
             selectedBorderColor = Color.Transparent,
@@ -69,8 +70,7 @@ internal fun AutoChip(label: String, selected: Boolean, modifier: Modifier = Mod
 internal fun SectionHeader(text: String) {
     val colors = BydTheme.colors
     Text(
-        text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textSecondary,
-        letterSpacing = 1.2.sp,
+        text, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = colors.textPrimary,
         modifier = Modifier.padding(bottom = 10.dp)
     )
 }
@@ -157,11 +157,11 @@ private fun NotificationEditDialog(
     val fieldColors = OutlinedTextFieldDefaults.colors(
         focusedTextColor = colors.textPrimary,
         unfocusedTextColor = colors.textPrimary,
-        focusedBorderColor = colors.accentGreen,
+        focusedBorderColor = colors.accent,
         unfocusedBorderColor = colors.cardBorder,
-        focusedLabelColor = colors.accentGreen,
+        focusedLabelColor = colors.accent,
         unfocusedLabelColor = colors.textSecondary,
-        cursorColor = colors.accentGreen
+        cursorColor = colors.accent
     )
 
     AppAlertDialog(
@@ -203,7 +203,7 @@ private fun NotificationEditDialog(
                 enabled = canSave,
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accentGreen else colors.textMuted)
+                Text(stringResource(R.string.automation_save_button), color = if (canSave) colors.accent else colors.textMuted)
             }
         },
         dismissButton = {

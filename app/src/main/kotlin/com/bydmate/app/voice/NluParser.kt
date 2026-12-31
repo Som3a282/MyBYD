@@ -32,14 +32,31 @@ sealed interface ParseResult {
 object NluParser {
 
     private const val TAG = "NluParser"
+    private const val MIN_OPENING = 3
 
     private class CachedPack(val pack: VoiceLangPack, val dictionary: VoiceDictionary?)
 
-    // Keep at most the active language pack in memory so switching languages never pins all packs
-    // permanently. A failed load is cached as null for the active pack and logged once; every
+    // Keep at most two language packs in memory, the active one and the one before it (English and
+    // Arabic together), so switching languages never pins all packs permanently. A failed load is cached as null for the active pack and logged once; every
     // phrase after it goes to the agent instead.
     private val lock = Any()
+    private val vocabularies = java.util.concurrent.ConcurrentHashMap<VoiceLanguage, Set<String>>()
     @Volatile private var activePack: CachedPack? = null
+    private var previousPack: CachedPack? = null
+
+    /** The words the commands of [language] are made of, empty without an offline table. */
+    internal fun vocabulary(language: VoiceLanguage): Set<String> {
+        vocabularies[language]?.let { return it }
+        val pack = VoiceLangPack.of(language) ?: return emptySet()
+        return dictionaryFor(pack)?.vocabulary().orEmpty().also { if (it.isNotEmpty()) vocabularies[language] = it }
+    }
+
+    /** True when [text] opens with a word some command of [language] opens with. */
+    internal fun startsLikeCommand(text: String, language: VoiceLanguage): Boolean {
+        val pack = VoiceLangPack.of(language) ?: return false
+        val first = pack.words(text).firstOrNull()?.takeIf { it.length >= MIN_OPENING } ?: return false
+        return dictionaryFor(pack)?.byFirstWord?.containsKey(first) == true || RouteRequest.of(text, language) != null
+    }
 
     internal fun activeLanguageForTest(): VoiceLanguage? = activePack?.pack?.language
 
@@ -51,9 +68,10 @@ object NluParser {
             if (current != null && current.pack == pack) {
                 current.dictionary
             } else {
-                val loaded = loadDictionary(pack)
-                activePack = CachedPack(pack, loaded)
-                loaded
+                val next = previousPack?.takeIf { it.pack == pack } ?: CachedPack(pack, loadDictionary(pack))
+                previousPack = current
+                activePack = next
+                next.dictionary
             }
         }
     }
@@ -95,6 +113,19 @@ object NluParser {
         return parse(text, dictionaryFor(pack), pack)
     }
 
+    /** A phrase spoken from [seat]: "my window" is that seat's, and so is a window nobody named,
+     *  as long as the phrase is still a command then. An unknown seat (null) is a plain [parse]. */
+    internal fun parseFrom(text: String, language: VoiceLanguage, seat: SpeakerSeat?): ParseResult {
+        if (seat == null) return parse(text, language)
+        val pack = VoiceLangPack.of(language) ?: return ParseResult.Unrecognized
+        val dict = dictionaryFor(pack) ?: return ParseResult.Unrecognized
+        val words = OwnPlace.name(pack.words(text), language, seat)
+        if (words.isEmpty()) return ParseResult.Unrecognized
+        fun match(w: List<String>) = dict.match(w) ?: compound(w, dict, pack)
+        val bare = OwnPlace.nameBareWindow(words, language, seat)?.let(::match)
+        return bare ?: match(words) ?: ParseResult.Unrecognized
+    }
+
     /** [dict] is the loaded dictionary or null, exposed here so a failed load can be exercised
      *  without pointing [NluParser] at a broken resource. */
     internal fun parse(
@@ -110,9 +141,7 @@ object NluParser {
         }
         val words = pack.words(text)
         if (words.isEmpty()) return ParseResult.Unrecognized
-        val result = dict.match(words) ?: compound(words, dict, pack) ?: ParseResult.Unrecognized
-        if (result is ParseResult.Unrecognized) Log.i(TAG, "no match: words=${words.joinToString(" ").take(80)}")
-        return result
+        return dict.match(words) ?: compound(words, dict, pack) ?: ParseResult.Unrecognized
     }
 
     /** Every part between the pack's compound joiners as its commands, or null when some part is

@@ -45,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -54,7 +53,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -100,14 +98,14 @@ fun TechPanelScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Header(online = state.autoserviceOnline)
 
         if (!state.hasAnyCard) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.tech_no_data), color = colors.textMuted, fontSize = 14.sp)
+                Text(stringResource(R.string.tech_no_data), color = colors.textMuted, fontSize = 15.sp)
             }
             return@Column
         }
@@ -116,7 +114,7 @@ fun TechPanelScreen(
             Text(
                 stringResource(R.string.tech_order_hint),
                 color = colors.textMuted,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 modifier = Modifier.padding(bottom = 8.dp),
             )
         }
@@ -344,7 +342,7 @@ private fun Header(online: Boolean?) {
             Text(
                 text = stringResource(R.string.tech_status_offline),
                 color = colors.accentOrange,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
             )
         }
@@ -455,10 +453,9 @@ private fun InlineHintIcon() {
 internal fun SectionHeader(text: String) {
     Text(
         text,
-        color = BydTheme.colors.textMuted,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 1.sp
+        color = BydTheme.colors.textPrimary,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.Medium,
     )
 }
 
@@ -495,7 +492,7 @@ internal fun TechRow(
             Text(
                 text = label,
                 color = colors.textSecondary,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -505,9 +502,8 @@ internal fun TechRow(
         Text(
             text = value,
             color = valueColor,
-            fontSize = 14.sp,
+            fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            fontFamily = FontFamily.Monospace,
             textAlign = TextAlign.End,
             maxLines = 1,
             softWrap = false,
@@ -531,12 +527,12 @@ internal fun PairRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, color = colors.textSecondary, fontSize = 12.sp)
+        Text(label, color = colors.textSecondary, fontSize = 13.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(front, color = valueColor, fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
-            Text(rear, color = valueColor, fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
+            Text(front, color = valueColor, fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold)
+            Text(rear, color = valueColor, fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -573,8 +569,8 @@ internal fun CellRangeStrip(min: Double, max: Double, color: Color) {
             modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(stringResource(R.string.tech_value_cell_scale, lo), color = colors.textMuted, fontSize = 10.sp)
-            Text(stringResource(R.string.tech_value_cell_scale, hi), color = colors.textMuted, fontSize = 10.sp)
+            Text(stringResource(R.string.tech_value_cell_scale, lo), color = colors.textMuted, fontSize = 12.sp)
+            Text(stringResource(R.string.tech_value_cell_scale, hi), color = colors.textMuted, fontSize = 12.sp)
         }
     }
 }
@@ -602,7 +598,7 @@ private fun TempBar(temp: Int?) {
     val color = when (temp?.let { TechPanelVisuals.tempZone(it) }) {
         TechPanelVisuals.TempZone.HOT -> colors.socRed
         TechPanelVisuals.TempZone.WARM -> colors.socYellow
-        else -> colors.accentGreen
+        else -> colors.socGreen
     }
     Box(
         modifier = Modifier
@@ -639,7 +635,7 @@ internal fun TempScaleCaption() {
 
 @Composable
 private fun TempScaleTick(text: String) {
-    Text(text, color = BydTheme.colors.textMuted, fontSize = 10.sp)
+    Text(text, color = BydTheme.colors.textMuted, fontSize = 12.sp)
 }
 
 @Composable

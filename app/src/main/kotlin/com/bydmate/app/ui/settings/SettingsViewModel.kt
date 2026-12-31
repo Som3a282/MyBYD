@@ -97,6 +97,7 @@ import com.bydmate.app.voice.TtsVoiceCatalog
 import com.bydmate.app.voice.GigaAmModelManager
 import com.bydmate.app.voice.ContinuousAsr
 import com.bydmate.app.voice.VoiceLanguage
+import com.bydmate.app.voice.pair
 import com.bydmate.app.voice.VoiceModelDownloads
 import com.bydmate.app.voice.VoiceSamples
 import com.bydmate.app.voice.online.OnlineVoiceCatalog
@@ -253,6 +254,18 @@ data class SettingsUiState(
     val voiceEnabled: Boolean = false,
     val voiceKeycode: Int = 0,
     val closeAfterCommand: Boolean = false,
+    val seatAware: Boolean = false,
+    val wakeWord: Boolean = false,
+    val understandMore: Boolean = true,
+    val bothLanguages: Boolean = false,
+    val readyGreeting: Boolean = false,
+    val readyGreetingText: String = "",
+    val lockChime: Boolean = false,
+    val lockSound: com.bydmate.app.helper.offreport.LockSound = com.bydmate.app.helper.offreport.LockSound.TWO_TONE,
+    /** The driver's own words for [lockSound] PHRASE; blank means the built-in ones. */
+    val lockPhrase: String = "",
+    /** The last "play it now": running, or whether it played; null = not tried. */
+    val lockChimeTest: LockChimeTest? = null,
     // TTS settings (offline synthesis of agent replies)
     val ttsEnabled: Boolean = false,
     val ttsVoice: String = TtsModelManager.DEFAULT_VOICE_ID,
@@ -614,6 +627,7 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
             val voiceKeycode = settingsRepository.getVoiceKeycode().let {
                 if (it == 0) DEFAULT_VOICE_KEYCODE else it
             }
+            val voicePrefs = appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
             val closeAfterCommand = appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
                 .getBoolean("close_after_command", false)
 
@@ -700,6 +714,16 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
                     voiceEnabled = voiceEnabled,
                     voiceKeycode = voiceKeycode,
                     closeAfterCommand = closeAfterCommand,
+                    seatAware = voicePrefs.getBoolean("seat_aware", false),
+                    wakeWord = voicePrefs.getBoolean("wake_word", false),
+                    understandMore = voicePrefs.getBoolean(com.bydmate.app.voice.MeaningModel.KEY_ENABLED, true),
+                    bothLanguages = voicePrefs.getBoolean("both_languages", false),
+                    lockChime = settingsRepository.isLockChimeEnabled(),
+                    lockSound = settingsRepository.lockSound(),
+                    lockPhrase = appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+                        .getString(com.bydmate.app.voice.LockPhrase.KEY_TEXT, "").orEmpty(),
+                    readyGreeting = voicePrefs.getBoolean("ready_greeting", false),
+                    readyGreetingText = voicePrefs.getString("ready_greeting_text", null).orEmpty(),
                     ttsEnabled = ttsEnabled,
                     ttsVoice = ttsVoice,
                     ttsRate = ttsRate,
@@ -1509,6 +1533,86 @@ class SettingsViewModel @Inject @Suppress("LongParameterList") constructor( // H
         _uiState.update { it.copy(closeAfterCommand = enabled) }
         appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
             .edit().putBoolean("close_after_command", enabled).apply()
+    }
+
+    /** "Know who is speaking": read by AudioCapture and VoiceGate.seatAware() from the prefs. */
+    fun setSeatAware(enabled: Boolean) {
+        _uiState.update { it.copy(seatAware = enabled) }
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putBoolean("seat_aware", enabled).apply()
+    }
+
+    /** "Hey BYD" without a button: WakeListener reads it from the prefs within a second. */
+    fun setWakeWord(enabled: Boolean) {
+        _uiState.update { it.copy(wakeWord = enabled) }
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putBoolean("wake_word", enabled).apply()
+    }
+
+    /** Phrases no rule knows: MeaningModel reads it from the prefs at the next phrase. */
+    fun setUnderstandMore(enabled: Boolean) {
+        _uiState.update { it.copy(understandMore = enabled) }
+        if (enabled) com.bydmate.app.voice.MeaningModel.forgetInterruptedLoads(appContext)
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putBoolean(com.bydmate.app.voice.MeaningModel.KEY_ENABLED, enabled).apply()
+    }
+
+    /** English and Arabic together: fetches the other language's model when it is not on the car yet. */
+    fun setBothLanguages(enabled: Boolean) {
+        _uiState.update { it.copy(bothLanguages = enabled) }
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putBoolean("both_languages", enabled).apply()
+        val spec = secondLanguageSpec() ?: return
+        if (enabled && spec.id !in _uiState.value.asrReady) voiceModelDownloads.downloadAsr(spec)
+    }
+
+    private fun secondLanguageSpec(): AsrModelSpec? =
+        VoiceLanguage.fromCode(_uiState.value.voiceLanguage).pair()?.let(AsrModelSpec::forLanguage)
+
+    /** The spoken greeting at the car's start, read by ReadyGreeter from the prefs. */
+    fun setReadyGreeting(enabled: Boolean) {
+        _uiState.update { it.copy(readyGreeting = enabled) }
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putBoolean("ready_greeting", enabled).apply()
+    }
+
+    /** The chime from the outside speaker once the car is locked; the helper plays it. */
+    fun setLockChime(enabled: Boolean) {
+        _uiState.update { it.copy(lockChime = enabled) }
+        viewModelScope.launch { settingsRepository.setLockChimeEnabled(enabled) }
+    }
+
+    /** Heard at once with the button below; the helper gets the choice for the next lock. */
+    fun setLockSound(sound: com.bydmate.app.helper.offreport.LockSound) {
+        _uiState.update { it.copy(lockSound = sound, lockChimeTest = null) }
+        viewModelScope.launch { settingsRepository.setLockSound(sound) }
+    }
+
+    private val lockPhrase by lazy { com.bydmate.app.voice.LockPhrase(appContext) { ttsEngine } }
+
+    fun setLockPhrase(text: String) {
+        val kept = text.take(com.bydmate.app.voice.LockPhrase.MAX_LETTERS)
+        _uiState.update { it.copy(lockPhrase = kept, lockChimeTest = null) }
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putString(com.bydmate.app.voice.LockPhrase.KEY_TEXT, kept).apply()
+    }
+
+    fun playLockChime() {
+        if (_uiState.value.lockChimeTest == LockChimeTest.PLAYING) return
+        _uiState.update { it.copy(lockChimeTest = LockChimeTest.PLAYING) }
+        viewModelScope.launch {
+            val sound = _uiState.value.lockSound
+            val phrase = if (sound == com.bydmate.app.helper.offreport.LockSound.PHRASE) lockPhrase.pcm() else null
+            val played = helperClient.lockChimePlay(sound, phrase)
+            _uiState.update { it.copy(lockChimeTest = if (played) LockChimeTest.PLAYED else LockChimeTest.FAILED) }
+        }
+    }
+
+    /** Blank means the built-in phrase in the voice's language. */
+    fun setReadyGreetingText(text: String) {
+        _uiState.update { it.copy(readyGreetingText = text) }
+        appContext.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            .edit().putString("ready_greeting_text", text).apply()
     }
 
     // --- Split screen: steering key ---

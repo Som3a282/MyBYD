@@ -53,8 +53,10 @@ class SherpaTtsEngine(
     private val marker: RuStressMarker = RuStressMarker { null },
     private val loadGuard: AsrLoadGuard? = null,
     private val voiceLanguage: () -> VoiceLanguage = { VoiceLanguage.RU },
+    private val store: PhraseStore? = null,
 ) : TtsEngine {
 
+    private val preparing = java.util.concurrent.atomic.AtomicBoolean(false)
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "tts-worker") }
     @Volatile private var tts: OfflineTts? = null
     @Volatile private var track: AudioTrack? = null
@@ -109,9 +111,16 @@ class SherpaTtsEngine(
     private val _speaking = MutableStateFlow(false)
     override val speaking: StateFlow<Boolean> = _speaking.asStateFlow()
 
-    override fun isReady(): Boolean {
+    override fun isReady(): Boolean = notReadyReason() == null
+
+    override fun notReadyReason(): TtsEngine.NotReady? {
         val voice = selectedVoice()
-        return modelManager.isReady(voice) && voice.speaks(voiceLanguage()) && loadGuard?.isTripped() != true
+        return when {
+            !modelManager.isReady(voice) -> TtsEngine.NotReady.VOICE_NOT_DOWNLOADED
+            !voice.speaks(voiceLanguage()) -> TtsEngine.NotReady.VOICE_LACKS_LANGUAGE
+            loadGuard?.isTripped() == true -> TtsEngine.NotReady.PAUSED_AFTER_CRASH
+            else -> null
+        }
     }
 
     /** Drops the cached engine/track so the next speak() re-initializes createTts()
@@ -148,13 +157,55 @@ class SherpaTtsEngine(
         }
     }
 
+    override fun prepare(text: String): Boolean {
+        if (text.isBlank() || !isReady()) return true
+        if (!preparing.compareAndSet(false, true)) return false
+        // Taken here, not on the worker: speech asked for meanwhile makes this one step aside.
+        val myGen = generation.get()
+        worker.execute {
+            if (generation.get() == myGen) makeAhead(text, myGen)
+            preparing.set(false)
+        }
+        return true
+    }
+
+    override suspend fun render(text: String): SpokenPcm? {
+        if (text.isBlank() || !isReady()) return null
+        val answer = CompletableDeferred<SpokenPcm?>()
+        val myGen = generation.get()
+        worker.execute {
+            if (tts == null) tts = runCatching { createTts() }.getOrNull()
+            answer.complete(if (generation.get() == myGen) makeAhead(text, myGen) else null)
+        }
+        return answer.await()
+    }
+
+    private fun makeAhead(text: String, myGen: Int): SpokenPcm? =
+        runCatching {
+            val engine = tts ?: return null
+            val voice = selectedVoice()
+            val language = SecondLanguage.spokenIn(text, voiceLanguage(), voice)
+            val synthesisText = textForSynthesis(voice.engine, text, marker::mark, language)
+            val speed = TtsTuning.speed(rate())
+            val key = pcmCacheKey(
+                voice.id, voice.speakerId, speed, liveliness(), engine.sampleRate(), synthesisText, language,
+            )
+            (pcmCache[key] ?: store?.read(key))?.let { return SpokenPcm(it, engine.sampleRate()) }
+            val samples = synthesize(engine, synthesisText, voice, speed, language) { generation.get() == myGen }
+                ?.takeIf { it.isNotEmpty() } ?: return null
+            if (pcmCacheable(text)) pcmCache[key] = samples
+            store?.write(key, samples)
+            Log.i(TAG, "prepared: len=${text.length}")
+            SpokenPcm(samples, engine.sampleRate())
+        }.onFailure { Log.w(TAG, "prepare failed: ${it.javaClass.simpleName}") }.getOrNull()
+
     override fun speak(text: String): Boolean {
         // Snapshot the decision inputs so the log reflects the exact values the
         // branch was taken on; blank text short-circuits without calling isReady().
         val blank = text.isBlank()
         val ready = !blank && isReady()
         if (blank || !ready) {
-            Log.i(TAG, "speak skipped: blank=$blank ready=$ready voice=${selectedVoice().id}")
+            Log.i(TAG, "speak skipped: blank=$blank ready=$ready why=${notReadyReason()} voice=${selectedVoice().id}")
             return false
         }
         val myGen = generation.incrementAndGet()
@@ -171,26 +222,22 @@ class SherpaTtsEngine(
                         return@execute
                     }
                     val voice = selectedVoice()
-                    val language = voiceLanguage()
+                    val language = SecondLanguage.spokenIn(text, voiceLanguage(), voice)
                     val out = ensureTrackForRate(engine.sampleRate(), tailOwnerGen = myGen)
                     val synthesisText = textForSynthesis(voice.engine, text, marker::mark, language)
                     val speed = TtsTuning.speed(rate())
-                    val cacheKey = if (pcmCacheable(text)) {
-                        pcmCacheKey(
-                            voice.id, voice.speakerId, speed, liveliness(), engine.sampleRate(),
-                            synthesisText, language,
-                        )
-                    } else null
-                    val cached = cacheKey?.let { pcmCache[it] }
+                    val cacheKey = pcmCacheKey(
+                        voice.id, voice.speakerId, speed, liveliness(), engine.sampleRate(), synthesisText, language,
+                    )
+                    val cached = pcmCache[cacheKey] ?: store?.read(cacheKey)
                     if (cached != null) Log.i(TAG, "pcm cache hit: len=${text.length}")
-                    val samples = cached ?: accumulateSentence(
-                        generate = generateSentence(engine, synthesisText, voice, speed, language),
-                        stillCurrent = { generation.get() == myGen },
-                    ).also { Log.i(TAG, "synth done: samples=${it?.size} generation ok=${generation.get() == myGen}") }
+                    val samples = cached ?: synthesize(engine, synthesisText, voice, speed, language) {
+                        generation.get() == myGen
+                    }.also { Log.i(TAG, "synth done: samples=${it?.size} generation ok=${generation.get() == myGen}") }
                     if (samples != null && samples.isNotEmpty() && generation.get() == myGen) {
                         // Only a complete, still-current sentence goes into the cache: accumulateSentence
                         // returns null when superseded, and a partial buffer would be replayed forever.
-                        if (cached == null && cacheKey != null) pcmCache[cacheKey] = samples.copyOf()
+                        if (cached == null && pcmCacheable(text)) pcmCache[cacheKey] = samples.copyOf()
                         // Start playback only now that the sentence is in hand: a track left
                         // ACTIVE and starving through multi-second synthesis gets underrun-
                         // disabled by AudioFlinger (BUFFER TIMEOUT), and this HAL never
@@ -599,7 +646,7 @@ class SherpaTtsEngine(
                     }
                     Log.i(TAG, "enqueue: len=${text.length} engineRate=${engine.sampleRate()}")
                     val voice = selectedVoice()
-                    val language = voiceLanguage()
+                    val language = SecondLanguage.spokenIn(text, voiceLanguage(), voice)
                     val out = ensureTrackForRate(engine.sampleRate(), tailOwnerGen = myGen)
                     // Set-then-recheck: a stop() landing during the slow createTts/createTrack
                     // above bumps generation before we get here, so undo our own speaking=true
@@ -678,6 +725,21 @@ class SherpaTtsEngine(
         }
     }
 
+    /** The whole [text], sentence by sentence with a pause at every full stop; null when superseded. */
+    private fun synthesize(
+        engine: OfflineTts,
+        text: String,
+        voice: TtsVoice,
+        speed: Float,
+        language: VoiceLanguage,
+        stillCurrent: () -> Boolean,
+    ): FloatArray? {
+        val parts = SpokenPhrases.sentences(text).map { sentence ->
+            accumulateSentence(generateSentence(engine, sentence, voice, speed, language), stillCurrent) ?: return null
+        }
+        return if (parts.isEmpty()) FloatArray(0) else SpokenPhrases.join(parts, engine.sampleRate())
+    }
+
     private fun generateSentence(
         engine: OfflineTts,
         synthesisText: String,
@@ -691,7 +753,9 @@ class SherpaTtsEngine(
             if (extra != null) {
                 engine.generateWithConfigAndCallback(
                     synthesisText,
-                    GenerationConfig(sid = voice.speakerId, speed = speed, extra = extra),
+                    GenerationConfig(
+                        sid = voice.speakerId, speed = speed, numSteps = synthesisSteps(), extra = extra,
+                    ),
                     callback,
                 )
             } else {
@@ -737,7 +801,7 @@ class SherpaTtsEngine(
                     unicodeIndexer = "$dir/unicode_indexer.bin",
                     voiceStyle = "$dir/voice.bin",
                 ),
-                numThreads = 2,
+                numThreads = if (Runtime.getRuntime().availableProcessors() >= MANY_CORES) 4 else 2,
                 // NEVER "nnapi" — crashes on non-standard firmwares (sherpa-onnx#3611)
                 provider = "cpu",
             )
@@ -942,6 +1006,13 @@ class SherpaTtsEngine(
         } else {
             text
         }
+
+        private const val MANY_CORES = 8
+
+        /** Supertonic's refinement passes. The library's own 5 is its quickest setting; 8 sounds cleaner and
+         *  takes about half as long again, which only a head unit with enough cores makes up for. */
+        internal fun synthesisSteps(cores: Int = Runtime.getRuntime().availableProcessors()): Int =
+            if (cores >= MANY_CORES) 8 else 5
 
         /** Extra GenerationConfig params passed to Supertonic (including Russian); null for
          *  VITS_MULTI and PIPER. */

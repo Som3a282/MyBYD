@@ -131,6 +131,7 @@ object FidMap {
         // Tailgate position, same enum family as frontTrunk below: 2=closed, 1=open,
         // anything else = moving. Only the closed value was seen on-car (the Leopard 3
         // tailgate is manual, the command just unlatches it).
+        FidEntry("mirrorFold",           1001, 1011875887,   5, Decoder.INT_ENUM, symbol = "Rear.REAR_VIEW_MIRROR_STATE"),
         FidEntry("trunk",                1001, 1074790416,   5, Decoder.INT_ENUM, symbol = "Bodywork.BODYWORK_BACKDOOR_CURRENT_POSITION"),
         // Front trunk position, measured on-car 2026-09-15: 2=closed, 3=moving, 1=open
         // (open runs 2→3→1, close runs 1→3→2).

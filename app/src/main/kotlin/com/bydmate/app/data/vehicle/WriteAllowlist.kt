@@ -196,6 +196,13 @@ class WriteAllowlist private constructor(
 
         /** Bodywork device (dev=1001) catalog-confirmed alternate door lock/unlock fid (#531). */
         const val BODYWORK_DEV = 1001
+        /**
+         * Door mirrors (dev=1001, tx=6): 1 = fold, 2 = open, 0 = take the request back. The number
+         * is shared with chassis functions, so [RESTRICTED_VALUES] keeps every other value out.
+         */
+        const val MIRROR_FOLD_SET_FID = 1324556317
+        /** REAR_VIEW_MIRROR_STATE (dev=1001, tx=5): 1 = folded, 2 = open. */
+        const val MIRROR_STATE_FID = 1011875887
         const val DOORS_LOCK_ALT_FID = 383
         const val DOORS_LOCK_SYMBOL = "Bodywork.BODYWORK_FOUR_DOOR_SET"
         private val DOORS_LOCK_ACTIONS = setOf("doors_unlock", "doors_lock")
@@ -228,6 +235,7 @@ class WriteAllowlist private constructor(
             (SPOILER_DEV to SPOILER_CMD_FID) to setOf(1, 2),
             (SPOILER_DEV to SPOILER_AUTO_SET_FID) to setOf(1),
             (WIPER_DEV to WIPER_SERVICE_SET_FID) to setOf(1, 2),
+            (BODYWORK_DEV to MIRROR_FOLD_SET_FID) to setOf(0, 1, 2),
             (STEERING_HEAT_STATE_DEV to STEERING_HEAT_LEVEL_FID) to setOf(1, 2, 3, 4, 5),
         )
 
@@ -507,6 +515,11 @@ class WriteAllowlist private constructor(
             // [WiperServiceChannel] checks support, gear/speed (for raise) and reads the state back itself.
             WriteEntry("wiper_service_up",   1023, 1330642972, null, 1, 1, "body", false, "chat case 266 + Seagull catalog"),
             WriteEntry("wiper_service_park", 1023, 1330642972, null, 2, 2, "body", false, "chat case 266 + Seagull catalog"),
+            // Door mirrors. No readbackFid: [MirrorFoldChannel] reads the state itself. mirrors_release
+            // takes the request back and is the channel's own: no command translates to it.
+            WriteEntry("mirrors_fold",    1001, 1324556317, null, 1, 1, "mirrors", true, "live-sealion06-2026-12-30"),
+            WriteEntry("mirrors_unfold",  1001, 1324556317, null, 2, 2, "mirrors", true, "live-sealion06-2026-12-30"),
+            WriteEntry("mirrors_release", 1001, 1324556317, null, 0, 0, "mirrors", true, "live-sealion06-2026-12-30"),
             // Battery warm-up (#311) — dev=1009 carve-out, 1=on, 2=off, the stock toggle's write.
             // No readbackFid: [BatteryPreheatChannel] runs the stock checks (function fitted, no
             // charge gun, the car's permit) and reads the status back itself. Not tried on a car:

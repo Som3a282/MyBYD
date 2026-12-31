@@ -148,10 +148,10 @@ internal fun CatalogDropdown(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
                                         if (open) Icons.Outlined.KeyboardArrowDown else Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                                        null, tint = colors.accentGreen, modifier = Modifier.size(20.dp),
+                                        null, tint = colors.accent, modifier = Modifier.size(20.dp),
                                     )
                                     Spacer(Modifier.width(8.dp))
-                                    Text(cat, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.textSecondary)
+                                    Text(cat, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.textSecondary)
                                 }
                             },
                             onClick = { openCategories[cat] = !open }
@@ -287,7 +287,7 @@ internal fun AddActionButton(
                     },
                     modifier = Modifier.heightIn(min = 48.dp)
                 ) {
-                    Text(stringResource(R.string.automation_overlay_open_settings), color = colors.accentGreen, fontSize = EDITOR_TEXT)
+                    Text(stringResource(R.string.automation_overlay_open_settings), color = colors.accent, fontSize = EDITOR_TEXT)
                 }
             },
             dismissButton = {
@@ -356,12 +356,12 @@ private fun ActionPickerDialog(onPick: (PickerTile) -> Unit, onDismiss: () -> Un
                             Text(
                                 s.name, fontSize = EDITOR_TEXT,
                                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (selected) colors.accentGreen else colors.textPrimary,
+                                color = if (selected) colors.accent else colors.textPrimary,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = MIN_TOUCH)
                                     .clip(FIELD_SHAPE)
-                                    .background(if (selected) colors.accentGreenBg else Color.Transparent)
+                                    .background(if (selected) colors.accentBg else Color.Transparent)
                                     .selectable(selected = selected, role = Role.Tab) {
                                         section = i
                                         ActionPickerMemory.section = i
@@ -439,7 +439,7 @@ internal fun AddTriggerButton(
                         } else {
                             Column {
                                 Text(stringResource(R.string.automation_trigger_type_place), fontSize = EDITOR_TEXT, color = colors.textSecondary)
-                                Text(stringResource(R.string.automation_trigger_type_place_empty_hint), fontSize = 14.sp, color = colors.textSecondary)
+                                Text(stringResource(R.string.automation_trigger_type_place_empty_hint), fontSize = 15.sp, color = colors.textSecondary)
                             }
                         }
                     },

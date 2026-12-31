@@ -51,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -82,10 +81,8 @@ private const val TWO_PANE_MIN_WIDTH_DP = 840
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
-    onNavigateToAgentChat: () -> Unit = {},
-    onNavigateToVoiceJournal: () -> Unit = {},
+    onOpenAssistant: () -> Unit = {},
     onNavigateToTariffPeriods: () -> Unit = {},
-    onOpenAssistantSetup: () -> Unit = {},
     pendingDestination: SettingsDestination? = null,
     onConsumePendingDestination: () -> Unit = {},
     showUpdateBadge: Boolean = false,
@@ -146,9 +143,10 @@ fun SettingsScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
 
     val navigateToDestination: (SettingsDestination) -> Unit = { dest ->
-        selected = dest.section
+        if (dest.section != SettingsSection.ASSISTANT) selected = dest.section
         searchQuery = ""
         when {
+            dest.section == SettingsSection.ASSISTANT -> onOpenAssistant()
             dest.section == SettingsSection.HELP_ABOUT && dest.subpage == SettingsSearchIndex.SUBPAGE_CHANGELOG -> {
                 activeSubpage = null
                 onOpenChangelog()
@@ -204,7 +202,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         if (!isTwoPane) {
@@ -281,10 +279,7 @@ fun SettingsScreen(
                         viewModel = viewModel,
                         paneScrollState = paneScrollState,
                         showUpdateBadge = showUpdateBadge,
-                        onNavigateToAgentChat = onNavigateToAgentChat,
-                        onNavigateToVoiceJournal = onNavigateToVoiceJournal,
                         onNavigateToTariffPeriods = onNavigateToTariffPeriods,
-                        onOpenAssistantSetup = onOpenAssistantSetup,
                         onOpenChangelog = onOpenChangelog,
                         onOpenUserGuide = onOpenUserGuide,
                         onOpenYearInReview = onOpenYearInReview,
@@ -335,10 +330,7 @@ fun SettingsScreen(
                 viewModel = viewModel,
                 paneScrollState = paneScrollState,
                 showUpdateBadge = showUpdateBadge,
-                onNavigateToAgentChat = onNavigateToAgentChat,
-                onNavigateToVoiceJournal = onNavigateToVoiceJournal,
                 onNavigateToTariffPeriods = onNavigateToTariffPeriods,
-                onOpenAssistantSetup = onOpenAssistantSetup,
                 onOpenChangelog = onOpenChangelog,
                 onOpenUserGuide = onOpenUserGuide,
                 onOpenYearInReview = onOpenYearInReview,
@@ -383,7 +375,7 @@ private fun SettingsTopBar(
                 Text(
                     text = stringResource(R.string.settings_search_placeholder),
                     color = colors.textMuted,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -416,9 +408,9 @@ private fun SettingsTopBar(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.textPrimary,
                 unfocusedTextColor = colors.textPrimary,
-                focusedBorderColor = colors.accentGreen,
+                focusedBorderColor = colors.accent,
                 unfocusedBorderColor = colors.cardBorder,
-                cursorColor = colors.accentGreen,
+                cursorColor = colors.accent,
                 focusedContainerColor = colors.cardSurface,
                 unfocusedContainerColor = colors.cardSurface,
             ),
@@ -482,7 +474,7 @@ private fun SettingsSearchResultsPane(
                             Icon(
                                 imageVector = entry.destination.section.icon,
                                 contentDescription = null,
-                                tint = colors.accentGreen,
+                                tint = colors.accent,
                                 modifier = Modifier.size(22.dp),
                             )
                             Column(modifier = Modifier.weight(1f)) {
@@ -498,7 +490,7 @@ private fun SettingsSearchResultsPane(
                                 Text(
                                     text = stringResource(entry.destination.section.labelRes),
                                     color = colors.textMuted,
-                                    fontSize = 12.sp,
+                                    fontSize = 13.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -527,8 +519,8 @@ private fun SettingsUpdateBanner(
     val shape = RoundedCornerShape(12.dp)
     Surface(
         shape = shape,
-        color = colors.accentGreenBg,
-        border = BorderStroke(1.dp, colors.accentGreenBorder),
+        color = colors.accentBg,
+        border = BorderStroke(1.dp, colors.accentBorder),
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp),
@@ -555,12 +547,12 @@ private fun SettingsUpdateBanner(
                     modifier = Modifier
                         .size(8.dp)
                         .clip(CircleShape)
-                        .background(colors.accentGreen),
+                        .background(colors.accent),
                 )
                 Text(
                     text = stringResource(R.string.docs_update_banner_text, appVersion),
                     color = colors.textPrimary,
-                    fontSize = 14.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -569,7 +561,7 @@ private fun SettingsUpdateBanner(
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = colors.accentGreen,
+                    tint = colors.accent,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -598,10 +590,7 @@ private fun SettingsDetailCard(
     viewModel: SettingsViewModel,
     paneScrollState: ScrollState,
     showUpdateBadge: Boolean,
-    onNavigateToAgentChat: () -> Unit,
-    onNavigateToVoiceJournal: () -> Unit,
     onNavigateToTariffPeriods: () -> Unit,
-    onOpenAssistantSetup: () -> Unit,
     onOpenChangelog: () -> Unit,
     onOpenUserGuide: () -> Unit,
     onOpenYearInReview: () -> Unit,
@@ -610,7 +599,7 @@ private fun SettingsDetailCard(
     val colors = BydTheme.colors
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = colors.cardSurface),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier,
     ) {
         Column(
@@ -638,14 +627,8 @@ private fun SettingsDetailCard(
                     viewModel = viewModel,
                     onOpenTariffPeriods = onNavigateToTariffPeriods,
                 )
-                SettingsSection.ASSISTANT -> VoiceSettingsContent(
-                    state = state,
-                    viewModel = viewModel,
-                    onNavigateToVoiceJournal = onNavigateToVoiceJournal,
-                    onNavigateToAgentChat = onNavigateToAgentChat,
-                    onOpenAssistantSetup = onOpenAssistantSetup,
-                    paneScrollState = paneScrollState,
-                )
+                // Lives on its own tab; search and links to it are sent there.
+                SettingsSection.ASSISTANT -> Unit
                 SettingsSection.SCREENS_WIDGET -> ScreensWidgetSection(
                     viewModel = viewModel,
                     activeSubpage = activeSubpage,
@@ -690,7 +673,7 @@ private fun SettingsRail(
     val colors = BydTheme.colors
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = colors.cardSurface),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier,
     ) {
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 10.dp)) {
@@ -702,7 +685,7 @@ private fun SettingsRail(
                         Text(
                             text = stringResource(R.string.settings_search_placeholder),
                             color = colors.textMuted,
-                            fontSize = 13.sp,
+                            fontSize = 14.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -735,9 +718,9 @@ private fun SettingsRail(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = colors.textPrimary,
                         unfocusedTextColor = colors.textPrimary,
-                        focusedBorderColor = colors.accentGreen,
+                        focusedBorderColor = colors.accent,
                         unfocusedBorderColor = colors.cardBorder,
-                        cursorColor = colors.accentGreen,
+                        cursorColor = colors.accent,
                         focusedContainerColor = colors.cardSurfaceElevated,
                         unfocusedContainerColor = colors.cardSurfaceElevated,
                     ),
@@ -750,7 +733,7 @@ private fun SettingsRail(
             }
 
             Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                SettingsSection.entries.forEach { section ->
+                SettingsSection.entries.filter { it != SettingsSection.ASSISTANT }.forEach { section ->
                     val isHidden = section == SettingsSection.SMART_HOME
                     if (isHidden && !smartHomeUnlocked) return@forEach
                     RailItem(
@@ -776,7 +759,7 @@ private fun SettingsRail(
                 Text(
                     text = "v$appVersion",
                     color = colors.textMuted,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                 )
             }
         }
@@ -792,20 +775,19 @@ private fun RailItem(
     onClick: () -> Unit,
 ) {
     val colors = BydTheme.colors
-    val activeColor = if (isHidden) colors.accentOrange else colors.accentGreen
-    val bg = if (isActive) activeColor.copy(alpha = 0.12f) else Color.Transparent
+    val bg = if (isActive) colors.navIndicator else Color.Transparent
     val fg = when {
-        isActive -> activeColor
         isHidden -> colors.accentOrange
-        else -> colors.textSecondary
+        isActive -> colors.textPrimary
+        else -> colors.navInactive
     }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 2.dp, vertical = 1.dp)
-            .heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(bg, shape = RoundedCornerShape(10.dp))
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .background(bg, CircleShape)
             .semantics(mergeDescendants = true) {
                 role = Role.Tab
                 selected = isActive
@@ -824,8 +806,7 @@ private fun RailItem(
         Text(
             text = stringResource(section.labelRes),
             color = fg,
-            fontSize = 14.sp,
-            fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
+            fontSize = 16.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -836,7 +817,7 @@ private fun RailItem(
                 modifier = Modifier
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(colors.accentGreen),
+                    .background(colors.accent),
             )
         }
     }
@@ -852,8 +833,8 @@ internal fun SectionHeader(text: String, onHelp: (() -> Unit)? = null) {
         Text(
             text = text,
             color = colors.textPrimary,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
         )
         if (onHelp != null) SettingHelpBadge(onHelp)
@@ -898,11 +879,11 @@ internal fun SettingsTextField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = colors.textPrimary,
             unfocusedTextColor = colors.textPrimary,
-            focusedBorderColor = colors.accentGreen,
+            focusedBorderColor = colors.accent,
             unfocusedBorderColor = colors.cardBorder,
-            focusedLabelColor = colors.accentGreen,
+            focusedLabelColor = colors.accent,
             unfocusedLabelColor = colors.textSecondary,
-            cursorColor = colors.accentGreen,
+            cursorColor = colors.accent,
         ),
     )
 }

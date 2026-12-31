@@ -70,7 +70,7 @@ internal fun CarModelPicker(
                 .heightIn(min = 48.dp)
                 .clip(shape)
                 .background(colors.cardSurface)
-                .border(1.dp, if (expanded) colors.accentGreen else colors.cardBorder, shape)
+                .border(1.dp, if (expanded) colors.accent else colors.cardBorder, shape)
                 .clickable { expanded = true }
                 .padding(start = 12.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -117,7 +117,7 @@ private fun CarGroup(title: Int, source: EgyptCarSource, selected: EgyptCar?, on
     Text(
         stringResource(title),
         color = colors.textMuted,
-        fontSize = 12.sp,
+        fontSize = 13.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
     )
@@ -127,7 +127,7 @@ private fun CarGroup(title: Int, source: EgyptCarSource, selected: EgyptCar?, on
             text = {
                 Text(
                     car.label(),
-                    color = if (isSelected) colors.accentGreen else colors.textPrimary,
+                    color = if (isSelected) colors.accent else colors.textPrimary,
                     fontSize = 15.sp,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                 )
@@ -148,7 +148,7 @@ internal fun EgyptHomeTierChips(
 ) {
     val colors = BydTheme.colors
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.egypt_home_tiers_label), color = colors.textSecondary, fontSize = 13.sp)
+        Text(stringResource(R.string.egypt_home_tiers_label), color = colors.textSecondary, fontSize = 14.sp)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -159,21 +159,21 @@ internal fun EgyptHomeTierChips(
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (selected) colors.accentGreen else colors.cardSurfaceElevated)
+                        .background(if (selected) colors.selectedFill else colors.cardSurfaceElevated)
                         .clickable { onSelect(tier.rate) }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         ltr("${tier.range} · ${tier.rate}"),
-                        color = if (selected) colors.onAccent else colors.textSecondary,
-                        fontSize = 12.sp,
+                        color = if (selected) colors.onSelected else colors.textSecondary,
+                        fontSize = 13.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     )
                 }
             }
         }
-        Text(stringResource(R.string.egypt_home_tiers_hint), color = colors.textMuted, fontSize = 11.sp)
+        Text(stringResource(R.string.egypt_home_tiers_hint), color = colors.textMuted, fontSize = 13.sp)
     }
 }
 

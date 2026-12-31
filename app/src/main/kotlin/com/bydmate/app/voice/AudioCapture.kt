@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlin.concurrent.thread
 
+@Suppress("TooManyFunctions")
 class AudioCapture(
     private val audioManager: AudioManager,
     private val prefs: SharedPreferences,
@@ -23,7 +24,9 @@ class AudioCapture(
         private const val SAMPLE_RATE = 16000
         // 100 ms of mono PCM16 @ 16 kHz. Reading in small fixed chunks (not minBuf/2 ~ 500 ms) gives
         // the recognizer ~10 partials/sec, which is what makes early-fire feel instant.
-        private const val READ_CHUNK = 1600
+        internal const val READ_CHUNK = 1600
+        private const val WAKE_BUFFER_FACTOR = 4
+        private const val GIVE_BACK_MS = 300L
         internal const val READ_CHUNK_MS = READ_CHUNK * 1000L / SAMPLE_RATE
         // Frames spoken while a cloud recognition request runs wait here (trySend drops the
         // newest once it is full): 15 s outlasts the 10 s request cap plus the VAD's closing
@@ -42,7 +45,52 @@ class AudioCapture(
         // Pre-duck media volume survives process death here; restoreStuckDuck() reads it
         // at service start (stuck-quiet media after a crash / APK update mid session).
         internal const val KEY_PRE_DUCK_VOLUME = "pre_duck_volume"
+        /** Option "know who is speaking": listen on every seat's microphone. */
+        internal const val KEY_SEAT_AWARE = "seat_aware"
+        /** Option "wake up with Hey BYD", see [WakeListener]. */
+        internal const val KEY_WAKE_WORD = "wake_word"
     }
+
+    /** The microphone [WakeListener] keeps running, taken over by a session instead of opening its own. */
+    @Volatile internal var idleMic: (() -> LiveMic?)? = null
+
+    /** Offers [WakeListener] its microphone back when the session ends, so a call right then is heard. */
+    @Volatile internal var idleMicBack: ((LiveMic) -> Boolean)? = null
+
+    /** A running microphone for [WakeListener]: no focus and no quieter music, unlike [captureSession]. */
+    internal fun openForWake(): LiveMic? {
+        // About 2 s: nobody reads while the session starts and takes the microphone over.
+        val mic = openMic(minBuffer() * WAKE_BUFFER_FACTOR) ?: return null
+        val started = runCatching {
+            if (!mic.seats) mic.record.startRecording()
+            mic.record.recordingState == AudioRecord.RECORDSTATE_RECORDING
+        }.getOrDefault(false)
+        if (started) return mic
+        runCatching { mic.record.release() }
+        return null
+    }
+
+    /** The seat microphones when wanted and there, else the ordinary one (not started yet). */
+    private fun openMic(minBuf: Int): LiveMic? =
+        openSeatRecordIfWanted(minBuf)?.let { LiveMic(it, seats = true) }
+            ?: openRecord(minBuf)?.let { LiveMic(it, seats = false) }
+
+    internal fun close(mic: LiveMic) {
+        runCatching { mic.record.stop() }
+        runCatching { mic.record.release() }
+    }
+
+    /** What [mic] should be by the option now; a head unit without seat microphones keeps the one it has. */
+    internal fun seatsWanted(mic: LiveMic): Boolean {
+        val wanted = prefs.getBoolean(KEY_SEAT_AWARE, false)
+        return if (wanted && !mic.seats && seatRecordRefused) false else wanted
+    }
+
+    @Volatile private var seatRecordRefused = false
+
+    private fun minBuffer(): Int = AudioRecord.getMinBufferSize(
+        SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT
+    ).coerceAtLeast(SAMPLE_RATE) // ~0.5s
 
     // Depth of nested active ducks (session-level duck, per-listen-window ducks, speak
     // ducks - strictly LIFO in practice). Non-zero = a live duck in THIS process owns the
@@ -75,9 +123,7 @@ class AudioCapture(
     // describes the moment the audio was captured -- frames can wait in the channel while the
     // consumer blocks (a decode).
     fun <T> captureSession(maxMs: Long = 8000, mark: (ShortArray) -> T): Flow<MicFrame<T>> = callbackFlow {
-        val minBuf = AudioRecord.getMinBufferSize(
-            SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT
-        ).coerceAtLeast(SAMPLE_RATE) // ~0.5s
+        val minBuf = minBuffer()
 
         // Duck background media FIRST so it drops the instant the user triggers voice. DiLink's
         // media player ignores audio-focus ducking, so the MAY_DUCK request below is not enough —
@@ -94,18 +140,21 @@ class AudioCapture(
 
         // If the mic cannot open, restore the volume we just ducked before bailing — otherwise
         // media would stay stuck at the duck level with no listen window to justify it.
-        val record = openRecord(minBuf) ?: run {
+        val lent = borrowMic()
+        val live = lent ?: openMic(minBuf) ?: run {
             restoreDuck()
             close(IllegalStateException("mic unavailable"))
             return@callbackFlow
         }
+        val record = live.record
 
         // Fix C — release the already-initialized AudioRecord and abandon focus if
         // requestAudioFocus or startRecording throw (otherwise both resources leak
         // because awaitClose has not been registered yet at this point).
         try {
             audioManager.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            record.startRecording()
+            // openSeatRecord() and the wake listener give a record that already runs.
+            if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) record.startRecording()
         } catch (t: Throwable) {
             runCatching { record.release() }
             runCatching { audioManager.abandonAudioFocus(null) }
@@ -115,12 +164,21 @@ class AudioCapture(
         }
 
         val worker = thread(name = "voice-capture") {
-            val buf = ShortArray(READ_CHUNK)
+            val split = splitterFor(live.seats)
+            val buf = ShortArray(READ_CHUNK * record.channelCount.coerceAtLeast(1))
             val start = System.nanoTime()
             try {
+                // Said before the session was up: the wake phrase and what followed it.
+                live.recorded.forEach {
+                    val (pcm, levels) = split(it, it.size)
+                    trySend(MicFrame(pcm, mark(pcm), levels))
+                }
                 while (!isClosedForSend) {
                     val n = record.read(buf, 0, buf.size)
-                    if (n > 0) buf.copyOf(n).let { pcm -> trySend(MicFrame(pcm, mark(pcm))) }
+                    if (n > 0) {
+                        val (pcm, levels) = split(buf, n)
+                        trySend(MicFrame(pcm, mark(pcm), levels))
+                    }
                     if ((System.nanoTime() - start) / 1_000_000 >= maxMs) break
                 }
             } finally {
@@ -129,8 +187,7 @@ class AudioCapture(
         }
 
         awaitClose {
-            runCatching { record.stop() }
-            runCatching { record.release() }
+            giveBackOrClose(live, lent, worker)
             // Each cleanup step is independent: a throw in one must not skip the
             // volume restore below (otherwise media stays ducked at 15%).
             runCatching { audioManager.abandonAudioFocus(null) }
@@ -138,6 +195,23 @@ class AudioCapture(
             worker.interrupt()
         }
     }.buffer(CAPTURE_BUFFER_FRAMES)
+
+    private fun giveBackOrClose(live: LiveMic, lent: LiveMic?, worker: Thread) {
+        if (!giveBack(lent, worker)) close(live)
+    }
+
+    private fun borrowMic(): LiveMic? = runCatching { idleMic?.invoke() }.getOrNull()
+
+    /** The capture thread must be done with the microphone first; it reads 100 ms at a time. */
+    private fun giveBack(mic: LiveMic?, worker: Thread): Boolean {
+        val back = idleMicBack
+        if (mic == null || back == null) return false
+        runCatching { worker.join(GIVE_BACK_MS) }
+        if (worker.isAlive) return false
+        return runCatching {
+            mic.record.recordingState == AudioRecord.RECORDSTATE_RECORDING && back(LiveMic(mic.record, mic.seats))
+        }.getOrDefault(false)
+    }
 
     /** Lower background media so it doesn't drown out the speaker / force the user to
      *  shout into the mic. Only acts when music is actually playing and louder than the
@@ -234,6 +308,48 @@ class AudioCapture(
         prefs.edit().remove(KEY_PRE_DUCK_VOLUME).apply()
     }
 
+    private fun openSeatRecordIfWanted(minBuf: Int): AudioRecord? =
+        if (prefs.getBoolean(KEY_SEAT_AWARE, false)) openSeatRecord(minBuf) else null
+
+    /** What the recognizer hears of one read, and how loud each seat was when they are known. */
+    internal fun splitterFor(seats: Boolean): (ShortArray, Int) -> Pair<ShortArray, SeatLevels?> {
+        if (!seats) return { buf, n -> buf.copyOf(n) to null }
+        val splitter = SeatMicSplitter()
+        return { buf, n -> splitter.split(buf, n) }
+    }
+
+    /** All the car's microphones at once, already recording, or null when this head unit does not
+     *  give them: the caller then listens the ordinary way and the seat stays unknown. */
+    @android.annotation.SuppressLint("MissingPermission") // same gate as openRecord: a refusal throws and is caught
+    private fun openSeatRecord(minBuf: Int): AudioRecord? {
+        var record: AudioRecord? = null
+        val opened = runCatching {
+            record = AudioRecord.Builder()
+                .setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setSampleRate(SAMPLE_RATE)
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setChannelIndexMask(SeatMicSplitter.CHANNEL_INDEX_MASK)
+                        .build(),
+                )
+                .setBufferSizeInBytes(minBuf * SeatMicSplitter.CHANNELS)
+                .build()
+            record?.startRecording()
+            record?.state == AudioRecord.STATE_INITIALIZED &&
+                record?.channelCount == SeatMicSplitter.CHANNELS &&
+                record?.recordingState == AudioRecord.RECORDSTATE_RECORDING
+        }.onFailure { Log.w(TAG, "seat microphones: ${it.message}") }.getOrDefault(false)
+        seatRecordRefused = !opened
+        if (opened) {
+            Log.i(TAG, "seat microphones: open")
+            return record
+        }
+        Log.w(TAG, "seat microphones: not available, listening on one")
+        runCatching { record?.release() }
+        return null
+    }
+
     private fun openRecord(minBuf: Int): AudioRecord? {
         for (src in SOURCES) {
             val r = runCatching {
@@ -246,5 +362,12 @@ class AudioCapture(
     }
 }
 
+/** A microphone that already records, and the raw reads ([chunkSamples] each) not used yet. */
+internal class LiveMic(val record: AudioRecord, val seats: Boolean, val recorded: List<ShortArray> = emptyList()) {
+    val chunkSamples: Int get() = AudioCapture.READ_CHUNK * record.channelCount.coerceAtLeast(1)
+}
+
 /** One mic read and the caller's [AudioCapture.captureSession] mark taken when it was captured. */
-class MicFrame<T>(val pcm: ShortArray, val mark: T)
+class MicFrame<T> internal constructor(val pcm: ShortArray, val mark: T, internal val seats: SeatLevels?) {
+    constructor(pcm: ShortArray, mark: T) : this(pcm, mark, null)
+}

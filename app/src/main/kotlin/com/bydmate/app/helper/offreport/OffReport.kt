@@ -289,9 +289,16 @@ internal object OffReport {
         }
         when {
             fired -> Log.i(TAG, "offreport: power off fid=$fid value=$value armed=${taken?.request?.id ?: "-"}")
-            !wasPrimed && value > 0 -> Log.i(TAG, "offreport: power on fid=$fid value=$value")
+            !wasPrimed && value > 0 -> {
+                Log.i(TAG, "offreport: power on fid=$fid value=$value")
+                StartWatch.onPowerOn()
+            }
         }
-        if (fired) OffWiper.onPowerOff()
+        if (fired) {
+            OffWiper.onPowerOff()
+            OffLockChime.onPowerOff()
+            StartWatch.onPowerOff()
+        }
         if (taken == null) return
         val request = taken.request
         val report = PendingReport(request.id, request.chatId, taken.offAt, TelegramReportBuilder.fillTime(request.text, taken.offAt))

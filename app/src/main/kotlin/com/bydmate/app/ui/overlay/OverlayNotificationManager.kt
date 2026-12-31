@@ -131,13 +131,13 @@ object OverlayNotificationManager {
                         Text(
                             text = title,
                             fontSize = 15.sp,
-                            color = colors.accentGreen
+                            color = colors.accent
                         )
                         if (text.isNotBlank()) {
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 text = text,
-                                fontSize = 13.sp,
+                                fontSize = 14.sp,
                                 color = colors.textPrimary
                             )
                         }

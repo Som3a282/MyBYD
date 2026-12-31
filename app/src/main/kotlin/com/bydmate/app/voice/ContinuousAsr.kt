@@ -5,7 +5,9 @@ import kotlinx.coroutines.flow.Flow
 /** Segment-level ASR for the continuous session. Emits one Utterance per
  *  VAD-detected phrase; SilenceTick lets the session loop track auto-stop. */
 sealed interface ContinuousAsrEvent {
-    data class Utterance(val text: String) : ContinuousAsrEvent
+    /** [other] reads the same sound with the second language's model, when that option is on. It takes
+     *  a moment, so it is only called when [text] made no sense. */
+    data class Utterance(val text: String, val other: (() -> String)? = null) : ContinuousAsrEvent
     object SpeechStart : ContinuousAsrEvent
     data class SilenceTick(val silentMs: Long) : ContinuousAsrEvent
 }
@@ -22,6 +24,8 @@ interface ContinuousAsr {
     /** Pre-build the recognizer ahead of the first PTT so its cold model load doesn't
      *  delay transcribe(). Default no-op so fakes/tests don't need to implement it. */
     fun warmUp() {}
+    /** The words of a short piece of sound, for [WakeListener]. "" when the recognizer is not there. */
+    fun quickText(samples: FloatArray): String = ""
     /** Release cached native handles (e.g. when switching recognition languages). Default no-op. */
     fun release() {}
 }

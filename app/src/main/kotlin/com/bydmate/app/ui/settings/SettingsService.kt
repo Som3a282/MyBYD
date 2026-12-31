@@ -50,7 +50,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.withStyle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
@@ -288,13 +287,13 @@ internal fun CarSystemAdbBlocks(
             text = {
                 Text(
                     stringResource(R.string.settings_adb_restore_help_body),
-                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp,
+                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp,
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
             },
             confirmButton = {
                 TextButton(onClick = { adbRestoreHelpOpen = false }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.nav_autostart_dialog_button), color = colors.accentGreen)
+                    Text(stringResource(R.string.nav_autostart_dialog_button), color = colors.accent)
                 }
             },
         )
@@ -309,13 +308,13 @@ internal fun CarSystemAdbBlocks(
             text = {
                 Text(
                     stringResource(R.string.settings_cloud_wifi_help_body),
-                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp,
+                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp,
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
             },
             confirmButton = {
                 TextButton(onClick = { cloudOverWifiHelpOpen = false }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.nav_autostart_dialog_button), color = colors.accentGreen)
+                    Text(stringResource(R.string.nav_autostart_dialog_button), color = colors.accent)
                 }
             },
         )
@@ -488,11 +487,11 @@ internal fun BackupAndPresetsSubpage(
                                     .padding(horizontal = 12.dp, vertical = 8.dp),
                                 verticalArrangement = Arrangement.Center,
                             ) {
-                                Text(file.name, color = colors.textPrimary, fontSize = 13.sp, maxLines = 1)
+                                Text(file.name, color = colors.textPrimary, fontSize = 14.sp, maxLines = 1)
                                 Text(
                                     dateFormat.format(Date(file.lastModified())),
                                     color = colors.textSecondary,
-                                    fontSize = 12.sp,
+                                    fontSize = 13.sp,
                                 )
                             }
                         }
@@ -535,7 +534,7 @@ internal fun BackupAndPresetsSubpage(
             initial = state.manualBackupParts,
             available = BackupPart.ALL,
             confirmLabel = stringResource(R.string.settings_config_save_button),
-            confirmColor = colors.accentGreen,
+            confirmColor = colors.accent,
             warning = null,
             busy = state.restoreInProgress || state.presetInProgress,
             onConfirm = {
@@ -653,13 +652,13 @@ internal fun DiagnosticsRows(
             text = {
                 Text(
                     stringResource(body),
-                    color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp,
+                    color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp,
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
             },
             confirmButton = {
                 TextButton(onClick = { help = null }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.nav_autostart_dialog_button), color = colors.accentGreen)
+                    Text(stringResource(R.string.nav_autostart_dialog_button), color = colors.accent)
                 }
             },
         )
@@ -688,8 +687,8 @@ internal fun DiagnosticsRows(
         OutlinedButton(
             onClick = onOpenQrLogDownload,
             shape = RoundedCornerShape(10.dp),
-            border = BorderStroke(1.dp, colors.accentGreen),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accentGreen),
+            border = BorderStroke(1.dp, colors.accent),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 8.dp)
@@ -697,7 +696,7 @@ internal fun DiagnosticsRows(
         ) {
             Text(
                 text = stringResource(R.string.settings_log_qr_button),
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -809,11 +808,11 @@ internal fun HudTrialHint(text: String, tag: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(text = text, color = colors.textMuted, fontSize = 12.sp, lineHeight = 16.sp)
+        Text(text = text, color = colors.textMuted, fontSize = 13.sp, lineHeight = 16.sp)
         Text(
             text = tag,
             color = colors.accentOrange,
-            fontSize = 11.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             modifier = Modifier
                 .border(1.dp, colors.accentOrange, RoundedCornerShape(4.dp))
@@ -832,7 +831,7 @@ private fun HudCheckQuestionDialog(onAnswer: (Int?) -> Unit, onDismiss: () -> Un
         title = { Text(stringResource(R.string.settings_hud_answer_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.settings_hud_answer_text), color = colors.textSecondary, fontSize = 14.sp, lineHeight = 19.sp)
+                Text(stringResource(R.string.settings_hud_answer_text), color = colors.textSecondary, fontSize = 15.sp, lineHeight = 19.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HudCheck.MARKERS.forEach { marker ->
                         Button(
@@ -840,7 +839,7 @@ private fun HudCheckQuestionDialog(onAnswer: (Int?) -> Unit, onDismiss: () -> Un
                             modifier = Modifier.weight(1f).heightIn(min = 56.dp),
                             shape = RoundedCornerShape(8.dp),
                             contentPadding = PaddingValues(horizontal = 4.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = colors.accentGreen, contentColor = colors.onAccent),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.actionFill, contentColor = colors.onAction),
                         ) { Text(marker.toString(), fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1) }
                     }
                 }
@@ -873,7 +872,7 @@ private fun HudCheckAnswerDialog(way: Int, onDone: () -> Unit) {
                 stringResource(
                     if (way > 0) R.string.settings_hud_answer_chosen_text else R.string.settings_hud_answer_nothing_text
                 ),
-                fontSize = 14.sp, lineHeight = 19.sp,
+                fontSize = 15.sp, lineHeight = 19.sp,
             )
         },
         confirmButton = {
@@ -881,8 +880,8 @@ private fun HudCheckAnswerDialog(way: Int, onDone: () -> Unit) {
                 onClick = onDone,
                 modifier = Modifier.heightIn(min = 48.dp),
                 shape = RoundedCornerShape(8.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.accentGreen, contentColor = colors.onAccent),
-            ) { Text(stringResource(R.string.settings_hud_answer_done), fontSize = 14.sp, fontWeight = FontWeight.Medium) }
+                colors = ButtonDefaults.buttonColors(containerColor = colors.actionFill, contentColor = colors.onAction),
+            ) { Text(stringResource(R.string.settings_hud_answer_done), fontSize = 15.sp, fontWeight = FontWeight.Medium) }
         },
     )
 }
@@ -910,14 +909,14 @@ private fun HudCheckNoticeDialog(notice: HudCheck.State, onDone: () -> Unit) {
                 )
             )
         },
-        text = { Text(stringResource(text), fontSize = 14.sp, lineHeight = 19.sp) },
+        text = { Text(stringResource(text), fontSize = 15.sp, lineHeight = 19.sp) },
         confirmButton = {
             Button(
                 onClick = onDone,
                 modifier = Modifier.heightIn(min = 48.dp),
                 shape = RoundedCornerShape(8.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = colors.accentGreen, contentColor = colors.onAccent),
-            ) { Text(stringResource(R.string.settings_hud_check_notice_ok), fontSize = 14.sp, fontWeight = FontWeight.Medium) }
+                colors = ButtonDefaults.buttonColors(containerColor = colors.actionFill, contentColor = colors.onAction),
+            ) { Text(stringResource(R.string.settings_hud_check_notice_ok), fontSize = 15.sp, fontWeight = FontWeight.Medium) }
         },
     )
 }
@@ -938,11 +937,11 @@ private fun AutoBackupScheduleRows(state: SettingsUiState, viewModel: SettingsVi
         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
             Text(
                 stringResource(R.string.settings_auto_backup_title),
-                color = colors.textPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium,
+                color = colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium,
             )
             Text(
                 stringResource(R.string.settings_auto_backup_desc),
-                color = colors.textSecondary, fontSize = 12.sp, lineHeight = 16.sp,
+                color = colors.textSecondary, fontSize = 13.sp, lineHeight = 16.sp,
                 modifier = Modifier.padding(top = 2.dp),
             )
             Text(
@@ -955,7 +954,7 @@ private fun AutoBackupScheduleRows(state: SettingsUiState, viewModel: SettingsVi
                     state.autoBackupLastResult.isNotEmpty() -> autoBackupResultText(context, state.autoBackupLastResult)
                     else -> stringResource(R.string.settings_auto_backup_never)
                 },
-                color = colors.textPrimary, fontSize = 13.sp, lineHeight = 17.sp,
+                color = colors.textPrimary, fontSize = 14.sp, lineHeight = 17.sp,
                 modifier = Modifier.padding(top = 6.dp),
             )
         }
@@ -977,7 +976,7 @@ private fun AutoBackupScheduleRows(state: SettingsUiState, viewModel: SettingsVi
             }
             Text(
                 stringResource(R.string.settings_auto_backup_parts_label),
-                color = colors.textSecondary, fontSize = 12.sp, lineHeight = 16.sp, textAlign = TextAlign.End,
+                color = colors.textSecondary, fontSize = 13.sp, lineHeight = 16.sp, textAlign = TextAlign.End,
                 modifier = Modifier.padding(top = 8.dp),
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End)) {
@@ -1052,7 +1051,7 @@ private fun BackupPartsDialog(
                                 onCheckedChange = null,
                                 enabled = enabled,
                                 colors = CheckboxDefaults.colors(
-                                    checkedColor = colors.accentGreen,
+                                    checkedColor = colors.accent,
                                     uncheckedColor = colors.cardBorder,
                                     checkmarkColor = colors.onAccent,
                                 ),
@@ -1061,12 +1060,12 @@ private fun BackupPartsDialog(
                                 Text(
                                     stringResource(titleRes),
                                     color = if (enabled) colors.textPrimary else colors.textMuted,
-                                    fontSize = 14.sp, fontWeight = FontWeight.Medium,
+                                    fontSize = 15.sp, fontWeight = FontWeight.Medium,
                                 )
                                 Text(
                                     stringResource(if (enabled) descRes else R.string.settings_backup_part_absent),
                                     color = if (enabled) colors.textSecondary else colors.textMuted,
-                                    fontSize = 12.sp, lineHeight = 16.sp,
+                                    fontSize = 13.sp, lineHeight = 16.sp,
                                 )
                             }
                         }
@@ -1074,7 +1073,7 @@ private fun BackupPartsDialog(
                     if (warning != null) {
                         Text(
                             warning,
-                            color = colors.accentOrange, fontSize = 13.sp, lineHeight = 18.sp,
+                            color = colors.accentOrange, fontSize = 14.sp, lineHeight = 18.sp,
                             modifier = Modifier.padding(top = 8.dp),
                         )
                     }
@@ -1118,16 +1117,16 @@ private fun SavedBackupDialog(saved: SavedBackup, withKeys: Boolean, onShare: ()
             ) {
                 Text(stringResource(R.string.settings_config_saved_file, saved.file.name, sizeMb), color = colors.textPrimary)
                 if (saved.telegramStatus != null) {
-                    Text(saved.telegramStatus, color = colors.textPrimary, fontSize = 14.sp)
+                    Text(saved.telegramStatus, color = colors.textPrimary, fontSize = 15.sp)
                 }
                 if (withKeys) {
-                    Text(stringResource(R.string.settings_backup_share_hint), color = colors.textSecondary, fontSize = 13.sp)
+                    Text(stringResource(R.string.settings_backup_share_hint), color = colors.textSecondary, fontSize = 14.sp)
                 }
             }
         },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.settings_backup_close), color = colors.accentGreen)
+                Text(stringResource(R.string.settings_backup_close), color = colors.accent)
             }
         },
         dismissButton = {

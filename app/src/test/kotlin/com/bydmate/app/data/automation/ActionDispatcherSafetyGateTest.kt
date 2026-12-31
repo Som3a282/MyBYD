@@ -69,6 +69,14 @@ class ActionDispatcherSafetyGateTest {
         assertNull(ActionDispatcher.frontTrunkGateBlockReason("前备箱关闭", speed = null, gear = 4))
     }
 
+    @Test fun `mirrors fold only standing still and open at any speed`() {
+        assertNull(ActionDispatcher.speedOnlyBlockReason("后视镜折叠", 0))
+        assertEquals(BlockReason.MirrorsMoving, ActionDispatcher.speedOnlyBlockReason("后视镜折叠", 1))
+        assertEquals(BlockReason.MirrorsSpeedUnknown, ActionDispatcher.safetyBlockReason("后视镜折叠", null))
+        assertNull(ActionDispatcher.safetyBlockReason("后视镜展开", null))
+        assertNull(ActionDispatcher.speedOnlyBlockReason("后视镜加热", 100))
+    }
+
     @Test fun `unlock blocked above 30 and fails closed`() {
         assertEquals(BlockReason.UnlockSpeed(31), gate("车门解锁", 31))
         assertNull(gate("车门解锁", 30))

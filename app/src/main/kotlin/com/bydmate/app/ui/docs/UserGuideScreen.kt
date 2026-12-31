@@ -46,7 +46,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -113,7 +112,7 @@ fun UserGuideScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         DocsTopBar(
@@ -376,7 +375,7 @@ private fun GuideTocCard(
                 Text(
                     text = stringResource(R.string.docs_toc_header),
                     color = colors.textMuted,
-                    fontSize = 11.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                 )
@@ -387,8 +386,8 @@ private fun GuideTocCard(
                 contentType = { _, _ -> "toc_item" },
             ) { _, section ->
                 val isSelected = section.id == activeSectionId
-                val bg = if (isSelected) colors.accentGreenBg else Color.Transparent
-                val fg = if (isSelected) colors.accentGreen else colors.textSecondary
+                val bg = if (isSelected) colors.accentBg else Color.Transparent
+                val fg = if (isSelected) colors.accent else colors.textSecondary
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -406,7 +405,7 @@ private fun GuideTocCard(
                     Text(
                         text = section.title,
                         color = fg,
-                        fontSize = 14.sp,
+                        fontSize = 15.sp,
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -622,7 +621,7 @@ private fun GuideBlockView(
                         Text(
                             text = if (block.ordered) "${idx + 1}." else "•",
                             style = MaterialTheme.typography.bodyLarge,
-                            color = colors.accentGreen,
+                            color = colors.accent,
                             fontWeight = FontWeight.SemiBold,
                         )
                         DocsRichText(

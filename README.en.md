@@ -382,7 +382,7 @@ A voice assistant built into MyBYD that speaks eleven languages. Speech is recog
 
 ### Languages
 
-The assistant language is picked in the first wizard step or with the "Language" tile in **Settings → Assistant**, Russian by default. It does not depend on the interface language.
+The assistant language is picked in the first wizard step or with the "Language" tile in **Assistant**, Russian by default. It does not depend on the interface language.
 
 | Language | Offline car commands | Where speech is recognized | Model size |
 |----------|----------------------|----------------------------|------------|
@@ -414,7 +414,7 @@ This one key works for both the agent and the Gemini and Seed online voices.
 
 The wizard walks you step by step to a working assistant. The list of steps is on the left, the current step on the right. You can go back to a step with "Back".
 
-1. **Open the wizard.** **Settings → Assistant → "Set up again"**. On first launch the last welcome step offers the same: the **"Set up assistant"** button.
+1. **Open the wizard.** **Assistant → "Set up again"**. On first launch the last welcome step offers the same: the **"Set up assistant"** button.
 2. **Language.** Pick the language you will speak. Each language is marked "offline" or "online".
 
    <img src="docs/screenshots/assistant-setup-language-en.jpg" alt="Assistant setup wizard, Language step: ten languages marked offline and online" width="800">
@@ -440,9 +440,9 @@ The wizard walks you step by step to a working assistant. The list of steps is o
 8. **Button.** Allow the microphone and press the wheel button you will use to call the assistant. On Leopard 3 the voice button is already assigned.
 9. **Test.** Press the wheel button and say the test phrase, the wizard shows it in the assistant language. In English it is "What is the battery charge?". *What should happen:* the screen shows what the assistant heard and its answer.
 
-Everything chosen in the wizard shows up in **Settings → Assistant**. The "Language", "Connection", "Voice" and "Button" tiles open their own pages, you do not need the wizard for changes. The "Assistant language" page shows what the chosen language still lacks: the recognition model, the speech detector, the OpenRouter key or the voice, each with its own button. On the "Connection" page you can pick a fallback model: if the main one fails, the agent switches to it by itself. Rare settings live under **"More"**: model test and a text chat with the agent to check it without the microphone, the voice journal, disabling BYD's built-in assistant.
+Everything chosen in the wizard shows up in **Assistant**. The "Language", "Connection", "Voice" and "Button" tiles open their own pages, you do not need the wizard for changes. The "Assistant language" page shows what the chosen language still lacks: the recognition model, the speech detector, the OpenRouter key or the voice, each with its own button. On the "Connection" page you can pick a fallback model: if the main one fails, the agent switches to it by itself. Rare settings live under **"More"**: model test and a text chat with the agent to check it without the microphone, the voice journal, disabling BYD's built-in assistant.
 
-<img src="docs/screenshots/settings-assistant-en.jpg" alt="Settings → Assistant: status, language, connection, voice and button" width="800">
+<img src="docs/screenshots/settings-assistant-en.jpg" alt="Assistant: status, language, connection, voice and button" width="800">
 
 ### If Something Goes Wrong
 
@@ -480,7 +480,7 @@ The agent has over 35 tools. Example phrases:
 **Navigation and places**
 - "Поехали домой" (Let's go home), "Поехали на работу" (Let's go to work), "Поехали на дачу" (Let's go to the dacha) (saved places). On "поехали" (let's go) the assistant taps "Go" in Yandex Navigator by itself, on "построй маршрут домой" (build a route home) it only builds the route
 - With split screen on, the assistant first collapses it, builds the route, and puts the panes back: otherwise the firmware recreates the Navigator and the route is lost. Requires the MyBYD accessibility service to be on
-- Say "в картах" (in Maps): "поехали домой в картах" (let's go home in Maps), "найди заправку в яндекс картах" (find a gas station in Yandex Maps); the route, search, or point display go to Yandex Maps, without these words the route goes to the navigator chosen in the "Navigator for routes" setting (Settings → Assistant), Yandex Navigator by default; 2GIS, Yandex Maps and Waze are the other choices
+- Say "в картах" (in Maps): "поехали домой в картах" (let's go home in Maps), "найди заправку в яндекс картах" (find a gas station in Yandex Maps); the route, search, or point display go to Yandex Maps, without these words the route goes to the navigator chosen in the "Navigator for routes" setting (Assistant), Yandex Navigator by default; 2GIS, Yandex Maps and Waze are the other choices
 - "Найди зарядки рядом" (Find charging stations nearby)
 - "Хватит ли заряда до Казани?" (Is there enough charge to reach Kazan?), "Сколько ехать до аэропорта?" (How long to the airport?)
 - "Запомни это место как дача" (Remember this place as dacha), "Какие места сохранены?" (What places are saved?)
@@ -615,7 +615,7 @@ For maximum speed, turn off the "Speak agent replies aloud" toggle. There is no 
 
 ### More Settings
 
-- **"Close the agent after a completed command"** (Settings → Assistant → More): after a completed command or answer the agent closes by itself. If the agent asked a question, it waits for the answer.
+- **"Close the agent after a completed command"** (Assistant → More): after a completed command or answer the agent closes by itself. If the agent asked a question, it waits for the answer.
 
 ### Agent Personality
 
@@ -625,12 +625,12 @@ In Settings you pick one of three response personalities (Navigator by default) 
 
 - Across all eleven languages, microphone audio never leaves the car: speech recognition runs locally on the head unit.
 - Only text goes to the cloud (to the LLM provider): your phrase and the data the agent fetched with its tools to answer it.
-- The voice journal (the last 50 recognitions with their outcomes, for self-diagnosis) is stored only on the head unit and survives restarts. It ends up in the log recording file: what the head unit heard, what command it became, and why it was declined. Journal screen: Settings → Assistant → More → "Voice journal", it shows how a phrase was recognized, where it went, and how it ended.
+- The voice journal (the last 50 recognitions with their outcomes, for self-diagnosis) is stored only on the head unit and survives restarts. It ends up in the log recording file: what the head unit heard, what command it became, and why it was declined. Journal screen: Assistant → More → "Voice journal", it shows how a phrase was recognized, where it went, and how it ended.
 - To check the agent without a microphone there is a text chat (a debug screen in Settings).
 
 ### Turning Off BYD's Built-In Assistant
 
-At the bottom of Settings → Assistant → More there is the "Disable built-in voice assistant" toggle: it disables BYD's built-in voice assistant, so it does not wake up alongside the agent. The Shortcuts app (quick commands) disappears together with the assistant, it is part of it. Fully reversible: turn the toggle off and reboot the head unit, both come back. Applies after a reboot (both turning it on and off). Off by default.
+At the bottom of Assistant → More there is the "Disable built-in voice assistant" toggle: it disables BYD's built-in voice assistant, so it does not wake up alongside the agent. The Shortcuts app (quick commands) disappears together with the assistant, it is part of it. Fully reversible: turn the toggle off and reboot the head unit, both come back. Applies after a reboot (both turning it on and off). Off by default.
 
 The stock assistant is disabled in the car's system, so turn this toggle off before uninstalling MyBYD, otherwise the stock assistant stays disabled. How to bring the stock assistant back if MyBYD is already uninstalled: install MyBYD again, turn the toggle off, and restart the head unit.
 
@@ -643,7 +643,7 @@ The stock assistant is disabled in the car's system, so turn this toggle off bef
 
 ### Memory About the Driver
 
-Tell the agent your name or what you usually prefer, and it remembers this between conversations. Saying "Забудь ..." ("Forget ...") removes one fact. The list of facts and the "Forget everything" button: Settings → Assistant, the "Driver memory" block. Facts are stored only on the head unit and only go out in the request to the language model you chose.
+Tell the agent your name or what you usually prefer, and it remembers this between conversations. Saying "Забудь ..." ("Forget ...") removes one fact. The list of facts and the "Forget everything" button: Assistant, the "Driver memory" block. Facts are stored only on the head unit and only go out in the request to the language model you chose.
 
 ---
 
@@ -1413,9 +1413,9 @@ Common cases:
 - **Split screen or projection to cluster does not work**: reboot the head unit (step 1).
 - **A command runs but the car does not react** (windows, sunroof, climate): your model most likely has a different command catalog, send logs and the fid catalog (steps 2-4).
 - **Something broke after an update**: reboot the head unit; if that does not help, send logs.
-- **The "Test model" button is gray, or the reply is an error**: the language model key was not saved, or the server does not answer, check it in Settings → Assistant → Connection. The button itself is under "More".
-- **The wheel button does not react**: assign it again (Settings → Assistant → Button) and check that MyBYD's accessibility service has permission.
-- **The agent replies with text, not voice**: turn on the "Speak agent replies" toggle and download a voice (Settings → Assistant → Voice).
+- **The "Test model" button is gray, or the reply is an error**: the language model key was not saved, or the server does not answer, check it in Assistant → Connection. The button itself is under "More".
+- **The wheel button does not react**: assign it again (Assistant → Button) and check that MyBYD's accessibility service has permission.
+- **The agent replies with text, not voice**: turn on the "Speak agent replies" toggle and download a voice (Assistant → Voice).
 - **The agent's voice is barely audible**: it goes through the system Voice channel, its volume is set separately from the music, use the volume buttons during the reply or the car's sound settings.
 - **"Test model" passes, but the agent declines mid-conversation**: send logs in an Issue and note which connection and which model are selected.
 

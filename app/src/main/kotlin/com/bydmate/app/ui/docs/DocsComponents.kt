@@ -174,7 +174,7 @@ private fun DocsSearchField(
             Text(
                 text = placeholder,
                 color = colors.textMuted,
-                fontSize = 14.sp,
+                fontSize = 15.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -209,9 +209,9 @@ private fun DocsSearchField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = colors.textPrimary,
             unfocusedTextColor = colors.textPrimary,
-            focusedBorderColor = colors.accentGreen,
+            focusedBorderColor = colors.accent,
             unfocusedBorderColor = colors.cardBorder,
-            cursorColor = colors.accentGreen,
+            cursorColor = colors.accent,
             focusedContainerColor = colors.cardSurface,
             unfocusedContainerColor = colors.cardSurface,
         ),
@@ -240,8 +240,8 @@ internal fun DocsLanguageToggle(
         ) {
             DocLanguage.entries.forEach { lang ->
                 val isSelected = lang == selected
-                val bg = if (isSelected) colors.accentGreen else Color.Transparent
-                val fg = if (isSelected) colors.onAccent else colors.textSecondary
+                val bg = if (isSelected) colors.selectedFill else Color.Transparent
+                val fg = if (isSelected) colors.onSelected else colors.textSecondary
                 Box(
                     modifier = Modifier
                         .heightIn(min = 42.dp)
@@ -474,7 +474,7 @@ internal fun DocsCodeBlockCard(
                 Text(
                     text = label,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.textMuted,
                     maxLines = 1,
@@ -497,13 +497,13 @@ internal fun DocsCodeBlockCard(
                     Icon(
                         imageVector = Icons.Outlined.ContentCopy,
                         contentDescription = null,
-                        tint = colors.accentGreen,
+                        tint = colors.accent,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
                         text = stringResource(R.string.docs_copy_button),
                         style = MaterialTheme.typography.labelLarge,
-                        color = colors.accentGreen,
+                        color = colors.accent,
                         maxLines = 1,
                     )
                 }
@@ -518,7 +518,7 @@ internal fun DocsCodeBlockCard(
                 Text(
                     text = code,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     lineHeight = 20.sp,
                     color = colors.textPrimary,
                 )
@@ -536,8 +536,8 @@ internal fun DocsCalloutCard(
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = colors.accentGreenBg,
-        border = BorderStroke(1.dp, colors.accentGreenBorder),
+        color = colors.accentBg,
+        border = BorderStroke(1.dp, colors.accentBorder),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(
@@ -549,7 +549,7 @@ internal fun DocsCalloutCard(
                 modifier = Modifier
                     .width(4.dp)
                     .fillMaxHeight()
-                    .background(colors.accentGreen),
+                    .background(colors.accent),
             )
             DocsRichText(
                 text = text,
@@ -574,7 +574,7 @@ internal fun DocsLoadingState(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(color = colors.accentGreen)
+        CircularProgressIndicator(color = colors.accent)
     }
 }
 

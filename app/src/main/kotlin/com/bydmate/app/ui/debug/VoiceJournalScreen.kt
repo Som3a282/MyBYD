@@ -24,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -68,7 +67,7 @@ fun VoiceJournalScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.navyDark, colors.navyDeep)))
+            .background(colors.navyDark)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Row(
@@ -108,7 +107,7 @@ private fun VoiceJournalRow(entry: VoiceJournalEntry, timeFormat: SimpleDateForm
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(timeFormat.format(Date(entry.timestampMs)), fontSize = 12.sp, color = colors.textMuted)
+        Text(timeFormat.format(Date(entry.timestampMs)), fontSize = 13.sp, color = colors.textMuted)
         Text(
             text = stringResource(
                 when (entry.route) {
@@ -119,24 +118,24 @@ private fun VoiceJournalRow(entry: VoiceJournalEntry, timeFormat: SimpleDateForm
                 }
             ),
             color = colors.textPrimary,
-            fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(entry.transcript, color = colors.textPrimary, fontSize = 14.sp)
+            Text(entry.transcript, color = colors.textPrimary, fontSize = 15.sp)
             // Raw codes on purpose: the same strings the dump carries, so a screenshot and a
             // dump read alike.
             val codes = listOfNotNull(entry.command, entry.refusal).joinToString(" · ")
-            if (codes.isNotEmpty()) Text(codes, fontSize = 12.sp, color = colors.textMuted)
-            entry.reason?.let { Text(it, fontSize = 12.sp, color = colors.socRed) }
+            if (codes.isNotEmpty()) Text(codes, fontSize = 13.sp, color = colors.textMuted)
+            entry.reason?.let { Text(it, fontSize = 13.sp, color = colors.socRed) }
             val asr = entry.asrMs
             val dispatch = entry.dispatchMs
             if (asr != null && dispatch != null) {
-                Text(stringResource(R.string.voice_journal_timing, asr, dispatch), fontSize = 12.sp, color = colors.textMuted)
+                Text(stringResource(R.string.voice_journal_timing, asr, dispatch), fontSize = 13.sp, color = colors.textMuted)
             }
         }
         Text(
             text = if (entry.outcome == VoiceJournalEntry.Outcome.OK) "✓" else "✗",
-            color = if (entry.outcome == VoiceJournalEntry.Outcome.OK) colors.accentGreen else colors.socRed,
+            color = if (entry.outcome == VoiceJournalEntry.Outcome.OK) colors.socGreen else colors.socRed,
             fontSize = 16.sp, fontWeight = FontWeight.Bold,
         )
     }

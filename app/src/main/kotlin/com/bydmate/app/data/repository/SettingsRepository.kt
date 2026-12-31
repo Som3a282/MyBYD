@@ -1,5 +1,6 @@
 package com.bydmate.app.data.repository
 
+import com.bydmate.app.helper.offreport.LockSound
 import com.bydmate.app.domain.cost.EgyptTariffs
 import com.bydmate.app.data.backup.AutoBackupPeriod
 import com.bydmate.app.data.backup.BackupPart
@@ -155,6 +156,9 @@ open class SettingsRepository @Inject constructor(
         const val KEY_TG_BACKUP_CHAT_NAME = "tg_backup_chat_name"
         /** Power-off Telegram report (3.19): "true" = on, and its ReportField ids, comma separated. */
         const val KEY_TG_REPORT_OFF_ENABLED = "tg_report_off_enabled"
+        /** Chime from the outside speaker when the car is locked. */
+        const val KEY_LOCK_CHIME = "lock_chime_outside"
+        const val KEY_LOCK_SOUND = "lock_chime_sound"
         const val KEY_TG_REPORT_OFF_FIELDS = "tg_report_off_fields"
         /** One-shot flag: the odometer was added to a power-off choice saved before it existed. */
         const val KEY_TG_REPORT_ODOMETER_ADDED = "tg_report_odometer_added"
@@ -738,6 +742,14 @@ open class SettingsRepository @Inject constructor(
 
     /** «Отключить»: forgets the bot in one transaction. */
     suspend fun clearTgBackup() = saveTgBackup("", "", null, "")
+
+    suspend fun isLockChimeEnabled(): Boolean = getString(KEY_LOCK_CHIME, "false") == "true"
+
+    suspend fun setLockChimeEnabled(enabled: Boolean) = setString(KEY_LOCK_CHIME, enabled.toString())
+
+    suspend fun lockSound(): LockSound = LockSound.of(getString(KEY_LOCK_SOUND, "0").toIntOrNull())
+
+    suspend fun setLockSound(sound: LockSound) = setString(KEY_LOCK_SOUND, sound.code.toString())
 
     suspend fun isTgReportOffEnabled(): Boolean = getString(KEY_TG_REPORT_OFF_ENABLED, "false") == "true"
 

@@ -29,6 +29,8 @@ data class DayNightSignals(
     val lightLow: Int? = null,
     val androidNightMode: Boolean? = null,
     val isUiPlatformized: Boolean = false,
+    /** The clock says it can be night; keeps a head unit whose Android is always "night" light by day. */
+    val nightHours: Boolean = false,
 )
 
 /**
@@ -54,6 +56,8 @@ data class DayNightDecision(
  * Pure priority cascade deciding Day vs Night for DiLink head units:
  * 1. Manual user override (`DARK` / `LIGHT`)
  * 2. BYD `CarSettings.Global` (`sys_screen_mode`: 1=Day, 2=Night, 0=Auto -> `sys_day_or_night`)
+ *    An automatic "day" loses to Android's own sunset at night: BYD's value follows the light
+ *    around the car, so a lit station or garage reads as day at 2 a.m. (Sealion 06, measured).
  * 3. `autoservice` `Light.LIGHT_DAY_NIGHT_MODE_STATUS` (2=Day, 1=Night)
  * 4. Headlights fallback (`lightSide` / `lightLow`, valid bits 0 or 1 only)
  * 5. Android `UI_MODE_NIGHT_MASK` (ignored on UI7 where `ro.build.ui_platformized == 1`)
@@ -64,6 +68,8 @@ object DayNightResolver {
     private const val CAR_SCREEN_MODE_AUTO = 0
     private const val CAR_SCREEN_MODE_DAY = 1
     private const val CAR_SCREEN_MODE_NIGHT = 2
+    private const val NIGHT_FROM_HOUR = 16
+    private const val NIGHT_UNTIL_HOUR = 8
     private const val AUTOSERVICE_NIGHT = 1
     private const val AUTOSERVICE_DAY = 2
 
@@ -87,10 +93,20 @@ object DayNightResolver {
         CAR_SCREEN_MODE_DAY -> DayNightDecision(isDark = false, source = DayNightSource.CAR_SETTINGS_FIXED)
         CAR_SCREEN_MODE_NIGHT -> DayNightDecision(isDark = true, source = DayNightSource.CAR_SETTINGS_FIXED)
         CAR_SCREEN_MODE_AUTO -> signals.carDayOrNight?.let { isDay ->
-            DayNightDecision(isDark = !isDay, source = DayNightSource.CAR_SETTINGS_AUTO)
+            if (isDay && isAfterSunset(signals)) {
+                DayNightDecision(isDark = true, source = DayNightSource.ANDROID_UI_MODE)
+            } else {
+                DayNightDecision(isDark = !isDay, source = DayNightSource.CAR_SETTINGS_AUTO)
+            }
         }
         else -> null
     }
+
+    private fun isAfterSunset(signals: DayNightSignals): Boolean =
+        signals.nightHours && signals.androidNightMode == true && !signals.isUiPlatformized
+
+    /** Hours in which it can be dark outside at some time of the year. */
+    fun isNightHour(hour: Int): Boolean = hour >= NIGHT_FROM_HOUR || hour < NIGHT_UNTIL_HOUR
 
     private fun resolveAutoservice(value: Int?): DayNightDecision? = when (value) {
         AUTOSERVICE_DAY -> DayNightDecision(isDark = false, source = DayNightSource.AUTOSERVICE_FID)
